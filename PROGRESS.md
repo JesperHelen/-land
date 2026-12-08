@@ -377,3 +377,9 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   Kjell 1 och 2 = 6 fordon, Kjell 3 = 5 fordon (18 korta vändningar). Med beställarens körtider: 5 fordon alla,
   Kjell 3 även med dagens avgångstider. B4 4.11, PM 3.10, B5 (rad K3) uppdaterade; principskiss Kjell 3;
   "övriga linjer nedtonade" borttaget ur skisstexterna.
+- 2026-12-08: UA Kjell 1–3 räknas nu med beställarens körtider (beställaren: "kör på hans tider"): Norra +4/+2 min,
+  Östra +5 (skolturer +3, i Kjell 3 oförändrade), Västra +1; väglängd från OSRM. Vår modell som känslighet
+  (med_var_modell, tillagg_min_var_modell). Resultat: alla tre ryms med 5 fordon med justerade tider (Kjell 1: Södra
+  +2 min, Västra/Östra ≤4 min; Kjell 2: Västra/Östra ≤4 min; Kjell 3: Västra/Östra +3 min, eller dagens tider med 3
+  korta vändningar). Dagens tider: 7 / 6 / 5 fordon. Restid +313 / +335 / +288 resenärsmin. per vardag; fordonskm
+  +135 / +139 / +123 per vardag. B4 4.11, PM 3.10, B5 och sammanfattningar uppdaterade.

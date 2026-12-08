@@ -83,23 +83,26 @@
  "kjell1": {
   "linjer": {
    "N": {
-    "tillagg_min": 6.8,
+    "tillagg_min": 4.0,
+    "tillagg_min_var_modell": 6.8,
     "tillagg_km": 3.22,
-    "tidtabell_min": 32.8,
+    "tidtabell_min": 30.0,
     "km": 14.9,
     "turer_andrade": 22
    },
    "Ö skola": {
-    "tillagg_min": 7.3,
+    "tillagg_min": 3.0,
+    "tillagg_min_var_modell": 7.3,
     "tillagg_km": 2.98,
-    "tidtabell_min": 35.3,
+    "tidtabell_min": 31.0,
     "km": 17.3,
     "turer_andrade": 20
    },
    "Ö": {
-    "tillagg_min": 7.6,
+    "tillagg_min": 5.0,
+    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
-    "tidtabell_min": 30.6,
+    "tidtabell_min": 28.0,
     "km": 17.5,
     "turer_andrade": 20
    }
@@ -141,12 +144,12 @@
   "fler_fordon": 2,
   "fordonskm_vardag": 134.7,
   "fordonskm_ar": 35400,
-  "omloppstid_h": 78.47,
+  "omloppstid_h": 74.7,
   "vandningar_under_rek": 2,
   "min_vandtid": 1.0,
-  "resenarsminuter_vardag": 524.0,
-  "resor_kortare_vardag": 21.0,
-  "resor_langre_vardag": 82.0,
+  "resenarsminuter_vardag": 313.0,
+  "resor_kortare_vardag": 24.0,
+  "resor_langre_vardag": 81.0,
   "tackning": {
    "battre_klass_inv": 885,
    "samre_klass_inv": 438,
@@ -155,28 +158,28 @@
    "fler_avg_inv": 1048,
    "farre_avg_inv": 1110
   },
-  "centrum_jomala_kyrka_min": 11.0,
-  "centrum_maxinge_min": 16.5,
+  "centrum_jomala_kyrka_min": 9.9,
+  "centrum_maxinge_min": 14.6,
   "tider_alternativ": [
    {
     "kedjade_vo": false,
-    "fordon": 6,
-    "max_forskjutning_vo": 13.9
+    "fordon": 5,
+    "max_forskjutning_vo": 4.0
    },
    {
     "kedjade_vo": true,
     "fordon": 5,
-    "max_forskjutning_vo": 39.0
+    "max_forskjutning_vo": 10.0
    }
   ],
   "tider_justerade": {
-   "fordon": 6,
-   "fler_fordon": 1,
+   "fordon": 5,
+   "fler_fordon": 0,
    "fordonskm_vardag": 134.7,
    "kedjade_vo": false,
-   "omloppstid_h": 72.1,
+   "omloppstid_h": 61.67,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 5,
+   "vandningar_under_rek": 11,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -185,18 +188,18 @@
     },
     "S": {
      "turer_flyttade": 21,
-     "medel_min": 4.8,
-     "max_min": 4.8
+     "medel_min": 2.0,
+     "max_min": 2.0
     },
     "V": {
-     "turer_flyttade": 3,
-     "medel_min": 7.2,
-     "max_min": 13.9
+     "turer_flyttade": 1,
+     "medel_min": 4.0,
+     "max_min": 4.0
     },
     "Ö": {
-     "turer_flyttade": 5,
-     "medel_min": 5.0,
-     "max_min": 12.9
+     "turer_flyttade": 11,
+     "medel_min": 2.9,
+     "max_min": 3.0
     },
     "J": {
      "turer_flyttade": 0,
@@ -205,39 +208,43 @@
     }
    }
   },
-  "med_kjells_tider": {
+  "med_var_modell": {
    "fordon_dagens_avgangstider": 7,
-   "fordon_justerade_tider": 5,
-   "max_forskjutning_vo": 4.0
+   "fordon_justerade_tider": 6,
+   "max_forskjutning_vo": 13.9
   }
  },
  "kjell2": {
   "linjer": {
    "N": {
-    "tillagg_min": 4.8,
+    "tillagg_min": 2.0,
+    "tillagg_min_var_modell": 4.8,
     "tillagg_km": 3.0,
-    "tidtabell_min": 30.8,
+    "tidtabell_min": 28.0,
     "km": 14.7,
     "turer_andrade": 22
    },
    "Ö skola": {
-    "tillagg_min": 7.3,
+    "tillagg_min": 3.0,
+    "tillagg_min_var_modell": 7.3,
     "tillagg_km": 2.98,
-    "tidtabell_min": 35.3,
+    "tidtabell_min": 31.0,
     "km": 17.3,
     "turer_andrade": 20
    },
    "Ö": {
-    "tillagg_min": 7.6,
+    "tillagg_min": 5.0,
+    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
-    "tidtabell_min": 30.6,
+    "tidtabell_min": 28.0,
     "km": 17.5,
     "turer_andrade": 20
    },
    "V": {
-    "tillagg_min": 2.2,
+    "tillagg_min": 1.0,
+    "tillagg_min_var_modell": 2.2,
     "tillagg_km": 0.43,
-    "tidtabell_min": 29.2,
+    "tidtabell_min": 28.0,
     "km": 13.2,
     "turer_andrade": 20
    }
@@ -270,16 +277,16 @@
    "Ålands lyceum",
    "Centrum, Nygatan"
   ],
-  "fordon": 7,
-  "fler_fordon": 2,
+  "fordon": 6,
+  "fler_fordon": 1,
   "fordonskm_vardag": 138.5,
   "fordonskm_ar": 36400,
-  "omloppstid_h": 78.38,
-  "vandningar_under_rek": 3,
-  "min_vandtid": 0.8,
-  "resenarsminuter_vardag": 562.0,
-  "resor_kortare_vardag": 24.0,
-  "resor_langre_vardag": 98.0,
+  "omloppstid_h": 68.5,
+  "vandningar_under_rek": 2,
+  "min_vandtid": 1.0,
+  "resenarsminuter_vardag": 335.0,
+  "resor_kortare_vardag": 27.0,
+  "resor_langre_vardag": 96.0,
   "tackning": {
    "battre_klass_inv": 1065,
    "samre_klass_inv": 451,
@@ -316,28 +323,28 @@
    "Savoy",
    "Centrum, Nygatan"
   ],
-  "centrum_jomala_kyrka_min": 9.6,
-  "centrum_maxinge_min": 14.8,
+  "centrum_jomala_kyrka_min": 8.3,
+  "centrum_maxinge_min": 12.8,
   "tider_alternativ": [
    {
     "kedjade_vo": false,
-    "fordon": 6,
-    "max_forskjutning_vo": 13.9
+    "fordon": 5,
+    "max_forskjutning_vo": 4.0
    },
    {
     "kedjade_vo": true,
     "fordon": 5,
-    "max_forskjutning_vo": 61.4
+    "max_forskjutning_vo": 13.0
    }
   ],
   "tider_justerade": {
-   "fordon": 6,
-   "fler_fordon": 1,
+   "fordon": 5,
+   "fler_fordon": 0,
    "fordonskm_vardag": 138.5,
    "kedjade_vo": false,
-   "omloppstid_h": 73.05,
+   "omloppstid_h": 61.62,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 9,
+   "vandningar_under_rek": 20,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -345,19 +352,19 @@
      "max_min": 0.0
     },
     "S": {
-     "turer_flyttade": 21,
-     "medel_min": 2.8,
-     "max_min": 2.8
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
     },
     "V": {
      "turer_flyttade": 4,
-     "medel_min": 6.7,
-     "max_min": 13.9
+     "medel_min": 1.8,
+     "max_min": 4.0
     },
     "Ö": {
-     "turer_flyttade": 14,
-     "medel_min": 2.1,
-     "max_min": 6.7
+     "turer_flyttade": 11,
+     "medel_min": 3.3,
+     "max_min": 4.0
     },
     "J": {
      "turer_flyttade": 0,
@@ -366,32 +373,35 @@
     }
    }
   },
-  "med_kjells_tider": {
-   "fordon_dagens_avgangstider": 6,
-   "fordon_justerade_tider": 5,
-   "max_forskjutning_vo": 4.0
+  "med_var_modell": {
+   "fordon_dagens_avgangstider": 7,
+   "fordon_justerade_tider": 6,
+   "max_forskjutning_vo": 13.9
   }
  },
  "kjell3": {
   "linjer": {
    "N": {
-    "tillagg_min": 4.8,
+    "tillagg_min": 2.0,
+    "tillagg_min_var_modell": 4.8,
     "tillagg_km": 3.0,
-    "tidtabell_min": 30.8,
+    "tidtabell_min": 28.0,
     "km": 14.7,
     "turer_andrade": 22
    },
    "Ö": {
-    "tillagg_min": 7.6,
+    "tillagg_min": 5.0,
+    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
-    "tidtabell_min": 30.6,
+    "tidtabell_min": 28.0,
     "km": 17.5,
     "turer_andrade": 15
    },
    "V": {
-    "tillagg_min": 2.2,
+    "tillagg_min": 1.0,
+    "tillagg_min_var_modell": 2.2,
     "tillagg_km": 0.43,
-    "tidtabell_min": 29.2,
+    "tidtabell_min": 28.0,
     "km": 13.2,
     "turer_andrade": 20
    }
@@ -424,15 +434,15 @@
    "Ålands lyceum",
    "Centrum, Nygatan"
   ],
-  "fordon": 7,
-  "fler_fordon": 2,
+  "fordon": 5,
+  "fler_fordon": 0,
   "fordonskm_vardag": 123.4,
   "fordonskm_ar": 32600,
-  "omloppstid_h": 78.87,
-  "vandningar_under_rek": 2,
-  "min_vandtid": 0.8,
-  "resenarsminuter_vardag": 392.0,
-  "resor_kortare_vardag": 23.0,
+  "omloppstid_h": 61.57,
+  "vandningar_under_rek": 3,
+  "min_vandtid": 1.0,
+  "resenarsminuter_vardag": 288.0,
+  "resor_kortare_vardag": 26.0,
   "resor_langre_vardag": 89.0,
   "tackning": {
    "battre_klass_inv": 1021,
@@ -470,28 +480,28 @@
    "Savoy",
    "Centrum, Nygatan"
   ],
-  "centrum_jomala_kyrka_min": 9.6,
-  "centrum_maxinge_min": 14.8,
+  "centrum_jomala_kyrka_min": 8.3,
+  "centrum_maxinge_min": 12.8,
   "tider_alternativ": [
-   {
-    "kedjade_vo": false,
-    "fordon": 5,
-    "max_forskjutning_vo": 13.6
-   },
    {
     "kedjade_vo": true,
     "fordon": 5,
-    "max_forskjutning_vo": 33.9
+    "max_forskjutning_vo": 3.0
+   },
+   {
+    "kedjade_vo": false,
+    "fordon": 5,
+    "max_forskjutning_vo": 3.0
    }
   ],
   "tider_justerade": {
    "fordon": 5,
    "fler_fordon": 0,
    "fordonskm_vardag": 123.4,
-   "kedjade_vo": false,
-   "omloppstid_h": 64.23,
+   "kedjade_vo": true,
+   "omloppstid_h": 61.67,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 18,
+   "vandningar_under_rek": 2,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -499,19 +509,19 @@
      "max_min": 0.0
     },
     "S": {
-     "turer_flyttade": 21,
-     "medel_min": 2.8,
-     "max_min": 2.8
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
     },
     "V": {
-     "turer_flyttade": 14,
-     "medel_min": 3.4,
-     "max_min": 7.4
+     "turer_flyttade": 17,
+     "medel_min": 2.8,
+     "max_min": 3.0
     },
     "Ö": {
-     "turer_flyttade": 16,
-     "medel_min": 6.4,
-     "max_min": 13.6
+     "turer_flyttade": 17,
+     "medel_min": 3.0,
+     "max_min": 3.0
     },
     "J": {
      "turer_flyttade": 0,
@@ -520,10 +530,10 @@
     }
    }
   },
-  "med_kjells_tider": {
-   "fordon_dagens_avgangstider": 5,
+  "med_var_modell": {
+   "fordon_dagens_avgangstider": 7,
    "fordon_justerade_tider": 5,
-   "max_forskjutning_vo": 3.0
+   "max_forskjutning_vo": 13.6
   }
  },
  "norra_centrum_maxinge_idag_min": 8.0

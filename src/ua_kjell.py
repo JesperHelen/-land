@@ -16,12 +16,11 @@ via Hindersböle tas över av linje Östra, som på väg ut kör Nabben – Godb
   Kjell 3 (åtgärd 1, 2 och 3):         Som Kjell 2, men Östras fem skolturer via Strandnäs skola går som i dag; bara
                                        övriga 15 Östraturer kör via Hindersböle.
 
-  * Körtid: tilläggen (ny sträckning minus den som ersätts) räknas med samma modell för båda – OSRM per hållplatspar
-    med körriktning, × 1,05 + 0,3 min per uppehåll – och läggs på dagens tidtabelltid. Modellen är långsammare än
-    tidtabellen i tätort, så stadsdelsträckor kalibreras per linje (tidtabelltid / modelltid för dagens varv);
-    landsvägen norr om Bo-Bil kalibreras inte (Järsölinjen visar att modellen där snarare är något optimistisk).
-    Tidtabellens tid per delsträcka används inte för det som tas bort, eftersom reglertiden ligger ojämnt (mycket i
-    slutet av varvet).
+  * Körtid: beställarens bedömning (PM:et) läggs på dagens tidtabelltid – Norra +4 min (Kjell 1) / +2 min (Kjell 2, 3),
+    Östra +5 min (skolturer +3 i Kjell 1, 2 och oförändrade i Kjell 3), Västra +1 min (beställaren 2026-12-08: kör på
+    hans tider). Väglängden räknas med OSRM. Som känslighet räknas tilläggen även med vår modell: samma OSRM-modell
+    för ny och ersatt sträckning (× 1,05 + 0,3 min per uppehåll), stadsdelsträckor kalibrerade per linje mot
+    tidtabellen, landsvägen norr om Bo-Bil okalibrerad.
   * Omlopp: b4_omlopp.bygg_omlopp med de nya körtiderna, först med dagens avgångstider (pulsen), sedan med
     justerade avgångstider (beställaren 2026-12-08, se tidsoptimera).
   * Restid för dagens resenärer: OD-matrisen på restidsnätet (b4_natverk) med de ändrade mönstren. Resor till och från
@@ -197,17 +196,18 @@ def berakna():
     def delta(lin, gammal, ny):
         rg, rn = mod.rutt(list(gammal)), mod.rutt(list(ny))
         return kmin(lin, rn) - kmin(lin, rg), sum(x[2] for x in rn) - sum(x[2] for x in rg), rn
-    D_ = {k: {l: {m: delta(l, m, ny) for m, ny in d.items()} for l, d in s.items()} for k, s in sc.items()}
+    D_mod = {k: {l: {m: delta(l, m, ny) for m, ny in d.items()} for l, d in s.items()} for k, s in sc.items()}
     mod.spara()
+    # huvudberäkning med beställarens körtidstillägg (beställaren 2026-12-08); väglängden från OSRM
+    kj = lambda k, l, m: float(KJELL_TILLAGG[k]['Ö skola'] if (l == 'Ö' and SKOLA in m) else KJELL_TILLAGG[k].get(l, 0))
+    D_ = {k: {l: {m: (kj(k, l, m), dk, rn) for m, (dt, dk, rn) in d.items()} for l, d in s.items()}
+          for k, s in D_mod.items()}
 
     # --- omlopp med dagens avgångstider
-    def tt_for(k, kjell=False):
+    def tt_for(k, modell=False):
         tt = t.copy(); tt['delta'] = 0.0
-        for l, d in D_[k].items():
+        for l, d in (D_mod if modell else D_)[k].items():
             for m, (dt, dk, _) in d.items():
-                if kjell:
-                    kt = KJELL_TILLAGG[k]
-                    dt = kt['Ö skola'] if (l == 'Ö' and SKOLA in m) else kt.get(l, 0)
                 x = (tt.linje == l) & (tt.monster == m)
                 tt.loc[x, 'kortid'] += dt; tt.loc[x, 'ank'] += dt; tt.loc[x, 'km'] += dk; tt.loc[x, 'delta'] = dt
         return tt
@@ -284,7 +284,8 @@ def berakna():
                                      'Ö skola' not in linjer):
                     key = l if m == huvud[l] else 'Ö skola'
                     base = float(t[(t.linje == l) & (t.monster == m)].kortid.median())
-                    linjer[key] = {'tillagg_min': round(dt, 1), 'tillagg_km': round(dk, 2),
+                    linjer[key] = {'tillagg_min': round(dt, 1), 'tillagg_min_var_modell': round(D_mod[k][l][m][0], 1),
+                                   'tillagg_km': round(dk, 2),
                                    'tidtabell_min': round(base + dt, 1),
                                    'km': round(float(t[(t.linje == l) & (t.monster == m)].km.median()) + dk, 1),
                                    'turer_andrade': int(((tt.linje == l) & (tt.delta.abs() > 0.05)).sum())}
@@ -316,12 +317,12 @@ def berakna():
                                 'fordonskm_vardag': round(no['km'] - nt0['km'], 1), 'kedjade_vo': kedja,
                                 'omloppstid_h': no['omloppstid_h'], 'min_vandtid': no['min_vandtid'],
                                 'vandningar_under_rek': no['vandningar_under_rek'], 'forskjutning': st}
-        # känslighet: Kjells egna körtidstillägg
-        tk = tt_for(k, kjell=True)
+        # känslighet: körtidstilläggen enligt vår modell
+        tk = tt_for(k, modell=True)
         alt_k = sorted(((x[1]['fordon'], max(x[3]['V']['max_min'], x[3]['Ö']['max_min']))
                         for x in (tidsoptimera(tk, pl0, kedja_vo=kd) for kd in (True, False))),
                        key=lambda a: (a[1] > MAX_SKIFT_VO + 0.05, a[0], a[1]))
-        r['med_kjells_tider'] = {'fordon_dagens_avgangstider': O.nyckeltal(O.bygg_omlopp(tk))['fordon'],
+        r['med_var_modell'] = {'fordon_dagens_avgangstider': O.nyckeltal(O.bygg_omlopp(tk))['fordon'],
                                  'fordon_justerade_tider': alt_k[0][0], 'max_forskjutning_vo': alt_k[0][1]}
         res[k] = r; planer[k] = po; turer_[k] = u
     res['norra_centrum_maxinge_idag_min'] = round(sum(nat.akt[p] for p in zip(n0[:n0.index(MX)], n0[1:n0.index(MX) + 1])), 1)
