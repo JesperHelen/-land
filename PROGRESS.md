@@ -383,3 +383,5 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   +2 min, Västra/Östra ≤4 min; Kjell 2: Västra/Östra ≤4 min; Kjell 3: Västra/Östra +3 min, eller dagens tider med 3
   korta vändningar). Dagens tider: 7 / 6 / 5 fordon. Restid +313 / +335 / +288 resenärsmin. per vardag; fordonskm
   +135 / +139 / +123 per vardag. B4 4.11, PM 3.10, B5 och sammanfattningar uppdaterade.
+- 2026-12-08: UA Kjell: vår körtidsmodell borttagen helt (beställaren: kör bara på Kjells tider) – ur ua_kjell.py
+  (kalibrering, känslighet) och ur B4, PM och B5. Resultaten oförändrade.

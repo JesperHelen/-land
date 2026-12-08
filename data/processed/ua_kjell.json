@@ -3,11 +3,6 @@
   "fordon": 5,
   "km": 1287.0
  },
- "kalibrering": {
-  "N": 0.683,
-  "Ö": 0.827,
-  "V": 0.903
- },
  "tidtabell_idag": {
   "N": {
    "min": 26.0,
@@ -84,7 +79,6 @@
   "linjer": {
    "N": {
     "tillagg_min": 4.0,
-    "tillagg_min_var_modell": 6.8,
     "tillagg_km": 3.22,
     "tidtabell_min": 30.0,
     "km": 14.9,
@@ -92,7 +86,6 @@
    },
    "Ö skola": {
     "tillagg_min": 3.0,
-    "tillagg_min_var_modell": 7.3,
     "tillagg_km": 2.98,
     "tidtabell_min": 31.0,
     "km": 17.3,
@@ -100,7 +93,6 @@
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
     "tidtabell_min": 28.0,
     "km": 17.5,
@@ -207,18 +199,12 @@
      "max_min": 0.0
     }
    }
-  },
-  "med_var_modell": {
-   "fordon_dagens_avgangstider": 7,
-   "fordon_justerade_tider": 6,
-   "max_forskjutning_vo": 13.9
   }
  },
  "kjell2": {
   "linjer": {
    "N": {
     "tillagg_min": 2.0,
-    "tillagg_min_var_modell": 4.8,
     "tillagg_km": 3.0,
     "tidtabell_min": 28.0,
     "km": 14.7,
@@ -226,7 +212,6 @@
    },
    "Ö skola": {
     "tillagg_min": 3.0,
-    "tillagg_min_var_modell": 7.3,
     "tillagg_km": 2.98,
     "tidtabell_min": 31.0,
     "km": 17.3,
@@ -234,7 +219,6 @@
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
     "tidtabell_min": 28.0,
     "km": 17.5,
@@ -242,7 +226,6 @@
    },
    "V": {
     "tillagg_min": 1.0,
-    "tillagg_min_var_modell": 2.2,
     "tillagg_km": 0.43,
     "tidtabell_min": 28.0,
     "km": 13.2,
@@ -372,18 +355,12 @@
      "max_min": 0.0
     }
    }
-  },
-  "med_var_modell": {
-   "fordon_dagens_avgangstider": 7,
-   "fordon_justerade_tider": 6,
-   "max_forskjutning_vo": 13.9
   }
  },
  "kjell3": {
   "linjer": {
    "N": {
     "tillagg_min": 2.0,
-    "tillagg_min_var_modell": 4.8,
     "tillagg_km": 3.0,
     "tidtabell_min": 28.0,
     "km": 14.7,
@@ -391,7 +368,6 @@
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_min_var_modell": 7.6,
     "tillagg_km": 3.25,
     "tidtabell_min": 28.0,
     "km": 17.5,
@@ -399,7 +375,6 @@
    },
    "V": {
     "tillagg_min": 1.0,
-    "tillagg_min_var_modell": 2.2,
     "tillagg_km": 0.43,
     "tidtabell_min": 28.0,
     "km": 13.2,
@@ -529,11 +504,6 @@
      "max_min": 0.0
     }
    }
-  },
-  "med_var_modell": {
-   "fordon_dagens_avgangstider": 7,
-   "fordon_justerade_tider": 5,
-   "max_forskjutning_vo": 13.6
   }
  },
  "norra_centrum_maxinge_idag_min": 8.0

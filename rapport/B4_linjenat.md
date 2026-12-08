@@ -1086,23 +1086,18 @@ Hindersböle. Ej skalenlig.*
 *Principskiss UA Kjell 3. Som Kjell 2, men Östras skolturer kör som i dag (streckat). Ej skalenlig.*
 
 **Körtider.** Beräkningen bygger på beställarens körtidsbedömning (PM:et), som läggs på dagens tidtabelltid.
-Väglängden är räknad längs gatunätet (OSRM). Som kontroll har tilläggen också räknats med vår egen modell: samma
-OSRM-modell för den nya och den ersatta sträckningen, stadsdelsträckor kalibrerade mot dagens tidtabell.
+Väglängden är räknad längs gatunätet (OSRM).
 
-*Tabell. Tidtabelltid per varv: beställarens bedömning (används) och vår modell (känslighet).*
+*Tabell. Tidtabelltid och längd per varv.*
 
-| Linje | I dag | Beställaren (används) | Vår modell | Längd (OSRM) |
-|---|---|---|---|---|
-| Norra via Polishuset (Kjell 1) | 26 min | 30 min | 32,8 min | 14,9 km (+3,2) |
-| Norra via Österleden (Kjell 2, 3) | 26 min | 28 min | 30,8 min | 14,7 km (+3,0) |
-| Östra via Hindersböle | 23 min | 28 min | 30,6 min | +3,3 km |
-| Östra skolturer via Hindersböle (Kjell 1, 2) | 28 min | 31 min | 35,3 min | +3,0 km |
-| Västra ut via Polishuset (Kjell 2, 3) | 27 min | 28 min | 29,2 min | 13,2 km (+0,4) |
-| Södra | 23 min | 23 min | 23 min | – |
-
-Bedömningarna stämmer i storleksordning. Vår modell ger 2–3 minuter mer för Norra och Östra och cirka 1 minut mer
-för Västra. Längderna stämmer väl, utom för Östra: beställaren anger +1,9 km, men slingan Vikingagränd –
-Lemlandsvägen är ensam drygt 2 km.
+| Linje | I dag | Med förslaget | Längd |
+|---|---|---|---|
+| Norra via Polishuset (Kjell 1) | 26 min | 30 min | 14,9 km (+3,2) |
+| Norra via Österleden (Kjell 2, 3) | 26 min | 28 min | 14,7 km (+3,0) |
+| Östra via Hindersböle | 23 min | 28 min | +3,3 km |
+| Östra skolturer via Hindersböle (Kjell 1, 2) | 28 min | 31 min | +3,0 km |
+| Västra ut via Polishuset (Kjell 2, 3) | 27 min | 28 min | 13,2 km (+0,4) |
+| Södra | 23 min | 23 min | – |
 
 **Resultat.**
 
@@ -1129,11 +1124,8 @@ Lemlandsvägen är ensam drygt 2 km.
   - Kjell 1: cirka 890 invånare får bättre och 440 sämre turtäthetsklass.
   - Kjell 2 och 3: cirka 1 050 bättre och 450 sämre. Sämre får bland andra boende vid Hindersböle (Östra i stället
     för Norra och Östra, i Kjell 3 bara 15 turer) och längs Västra utfarten (bara södergående stadstrafik).
-- **Känslighet – vår modell:** med 2–3 minuter längre körtider kräver Kjell 1 och 2 en sjätte buss även med
-  justerade avgångstider. Kjell 3 ryms med 5 bussar, men bara om Västra/Östra förskjuts upp till 14 minuter och med
-  18 korta vändningar.
 
-*Tabell. UA Kjell 1, 2 och 3 (typvardag, beställarens körtider).*
+*Tabell. UA Kjell 1, 2 och 3 (typvardag).*
 
 | | UA Kjell 1 | UA Kjell 2 | UA Kjell 3 |
 |---|---|---|---|
@@ -1141,23 +1133,21 @@ Lemlandsvägen är ensam drygt 2 km.
 | Fordon, dagens avgångstider | 7 (+2) | 6 (+1) | **5 (±0)** |
 | Fordon, justerade avgångstider | **5 (±0)** | **5 (±0)** | **5 (±0)** |
 | Förskjutna avgångar | Södra 2 min; 12 Västra/Östra 3–4 min | 15 Västra/Östra högst 4 min | Västra/Östra 3 min (eller inga) |
-| Fordon med vår modells körtider (justerade tider) | 6 | 6 | 5 (mycket tätt) |
 | Fordonskm per vardag / år | +135 / cirka +35 400 | +139 / cirka +36 400 | +123 / cirka +32 600 |
 | Centrum – Jomala kyrka / Centrum – Maxinge | 10 / 15 min | 8 / 13 min | 8 / 13 min |
 | Restid dagens resenärer, resenärsminuter per vardag | +313 | +335 | +288 |
 | Invånare med bättre / sämre turtäthetsklass | 885 / 438 | 1 065 / 451 | 1 021 / 451 |
 
-**Bedömning.** Med beställarens körtider ger alla tre förslagen Jomala kyrkby linje Norra varje halvtimme utan fler
-bussar, till cirka +125–140 fordonskm per vardag (+10 %). Kjell 3 är bäst: kortast körtider, minst fordonskm och
-minst restidsförlust, och det ryms även med dagens avgångstider. Med 3 minuters förskjutning av Västra/Östra får
-alla vändningar dessutom minst 2 minuter. Marginalen är liten: blir körtiderna 2–3 minuter längre, som vår modell
-anger, krävs en sjätte buss i Kjell 1 och 2, och Kjell 3 blir mycket tät. Körtiderna på Godbyvägen – kyrkbyn och i
-Hindersböle bör därför provköras före genomförande. Nackdelarna är desamma i alla tre: Centrum – Maxinge blir 5–7
-minuter längre, och Hindersböle och Västra utfarten får färre turer.
+**Bedömning.** Alla tre förslagen ger Jomala kyrkby linje Norra varje halvtimme utan fler bussar, till cirka
++125–140 fordonskm per vardag (+10 %). Kjell 3 är bäst: kortast körtider, minst fordonskm och minst restidsförlust,
+och det ryms även med dagens avgångstider. Med 3 minuters förskjutning av Västra/Östra får alla vändningar dessutom
+minst 2 minuter. Marginalerna är små, så körtiderna på Godbyvägen – kyrkbyn och i Hindersböle bör provköras före
+genomförande. Nackdelarna är desamma i alla tre: Centrum – Maxinge blir 5–7 minuter längre, och Hindersböle och
+Västra utfarten får färre turer.
 
 ![Figur 4.27](../output/kartor/kjell_omlopp.png)
 
-*Figur 4.27. Omlopp i dag och med UA Kjell 1, 2 och 3 med justerade avgångstider (beställarens körtider). Skrafferat:
+*Figur 4.27. Omlopp i dag och med UA Kjell 1, 2 och 3 med justerade avgångstider. Skrafferat:
 förlängd körtid; prickad ram: avgår senare än i dag.*
 
 ## 4.12 Systemeffekter per UA

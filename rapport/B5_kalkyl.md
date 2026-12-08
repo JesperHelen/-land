@@ -35,7 +35,7 @@
 >   - UA Kjell 2 (Norra via Österleden, Västra ut via Polishuset): +139 fordonskm per vardag, cirka +36 400 per år;
 >     med justerade avgångstider inga fler fordon (med dagens tider ett till);
 >   - UA Kjell 3 (som Kjell 2, Östras skolturer som i dag): +123 fordonskm per vardag, cirka +32 600 per år; inga fler
->     fordon, även med dagens avgångstider. Beräkningarna bygger på beställarens körtider.
+>     fordon, även med dagens avgångstider.
 >
 > Kilometrarna är vägavstånd längs gatunätet (OSRM).
 
