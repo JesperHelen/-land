@@ -358,3 +358,6 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   intervall), iterativt; Kjell 2 med Västra/Östra högst 15 min senare. Kjell 1: 5 fordon (Södra +4,7 min, Västra/Östra
   upp till ~25 min senare på eftermiddagen). Kjell 2: 6 fordon (Södra +4,7, 17 V/Ö-turer i medel 5–7 min). Rapporter
   och B5 uppdaterade; omloppsfiguren visar de justerade tiderna.
+- 2026-12-08: UA Kjell, justerade tider: omloppsblocken från dagens omlopp behålls (ua_kjell.kedjeplan) – Norra/Södra
+  mitt på dagen samlat på ett omlopp (som 205), det andra (som 204) med långt uppehåll mitt på dagen (beställaren).
+  Endast Västra/Östra i Kjell 2 byggs om (minst 2 min även vid byte inom paret). Fordon oförändrat: 5 respektive 6.

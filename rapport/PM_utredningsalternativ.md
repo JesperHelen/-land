@@ -828,6 +828,8 @@ till Centrum.
   - **Kjell 1 ryms med dagens 5 bussar.** Södra avgår 4–5 minuter efter Norra, och Västra/Östra förskjuts lika mycket
     på båda bussarna (upp till cirka 25 minuter på eftermiddagen).
   - **Kjell 2 kräver 6 bussar (+1).**
+  - Omloppsblocken behålls: Norra/Södra mitt på dagen körs samlat av ett omlopp, så att det andra får ett långt
+    uppehåll mitt på dagen i stället för flera korta.
   - Centrumpulsen luckras upp, eftersom linjerna inte längre avgår samtidigt.
 - **Kostnad:** +143 respektive +198 fordonskm per vardag.
 - **Restid:** cirka 450 respektive 520 resenärsminuter längre per vardag för dagens resenärer. Centrum – Maxinge tar

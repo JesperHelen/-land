@@ -239,6 +239,24 @@ def berakna():
     return res, pl0, po1, po2, u1, u2
 
 
+def kedjeplan(ut):
+    """Omloppsplan i b4_omlopp-format (buss, nasta, vand_efter, genomgang) för en given tilldelning av turer till bussar."""
+    import b4_omlopp as O
+    gen = set(map(tuple, O.NORMPAR))
+    d = ut.sort_values(['buss', 'avg']).reset_index(drop=True)
+    forsta = d.groupby('buss').avg.min().sort_values()
+    d['buss'] = d.buss.map({b: i + 1 for i, b in enumerate(forsta.index)})
+    d = d.sort_values(['buss', 'avg']).reset_index(drop=True)
+    nasta = np.full(len(d), -1)
+    for _, g in d.groupby('buss'):
+        ix = g.index.to_numpy(); nasta[ix[:-1]] = ix[1:]
+    d['nasta'] = nasta
+    d['vand_efter'] = [d.avg[j] - d.ank[i] if j >= 0 else np.nan for i, j in enumerate(nasta)]
+    d['genomgang'] = [bool(j >= 0 and (d.linje[i], d.linje[j]) in gen and d.avg[j] - d.ank[i] <= O.DEPA_GRANS)
+                      for i, j in enumerate(nasta)]
+    return d
+
+
 def tidsoptimera(tt, pl0, kedja_vo=True):
     """Justerade avgångstider: kedjor enligt dagens omlopp med minst VAND_OPT min vändtid (se modulens docstring)."""
     import b4_omlopp as O
@@ -271,8 +289,18 @@ def tidsoptimera(tt, pl0, kedja_vo=True):
             skift[x.trip_id] = dep - x.avg
     ut = tt.copy(); ut['skift'] = ut.trip_id.map(skift).fillna(0.0)
     ut['avg'] = ut.avg + ut.skift; ut['ank'] = ut.avg + ut.kortid
-    pl = O.bygg_omlopp(ut); nt = O.nyckeltal(pl)
-    pl['skift'] = pl.trip_id.map(ut.set_index('trip_id').skift)
+    # omloppen: dagens block behålls (Norra/Södra mitt på dagen samlat på ett omlopp, långt uppehåll för det andra,
+    # beställaren 2026-12-08); bara grupper som inte ryms i dagens kedjor (Västra/Östra i Kjell 2) byggs om
+    buss = pl0.set_index('trip_id').buss.astype(int)
+    fast = ut.linje.isin(set().union(*grupper) | {'J'})
+    tilldel = ut.loc[fast, 'trip_id'].map(buss)
+    rest = ut[~fast]
+    if len(rest):
+        pr = O.bygg_omlopp(rest, min_vand=VAND_OPT, genomgang_min=VAND_OPT)
+        for tid_, b in zip(pr.trip_id, pr.buss):
+            tilldel[ut.index[ut.trip_id == tid_][0]] = 100 + b
+    pl = kedjeplan(ut.assign(buss=tilldel.reindex(ut.index).to_numpy()))
+    nt = O.nyckeltal(pl)
     stat = {l: {'turer_flyttade': int((ut[ut.linje == l].skift > 0.05).sum()),
                 'medel_min': round(float(ut[(ut.linje == l) & (ut.skift > 0.05)].skift.mean()), 1)
                 if (ut[ut.linje == l].skift > 0.05).any() else 0.0,

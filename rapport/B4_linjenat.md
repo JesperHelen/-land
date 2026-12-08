@@ -1088,7 +1088,9 @@ Hindersböle. Ej skalenlig; övriga linjer nedtonade.*
   - en Östra-tur på cirka 30 minuter hinner inte tillbaka till Västras avgång.
 - **Omlopp med justerade avgångstider (figur 4.27):** beställaren tillåter att avgångstiderna ändras för att minimera
   antalet bussar (2026-12-08). Bussarna följer dagens omlopp (Norra ↔ Södra, Västra ↔ Östra), och nästa tur avgår
-  när bussen har kommit in plus minst 2 minuters vändtid.
+  när bussen har kommit in plus minst 2 minuters vändtid. Omloppsblocken behålls: Norra/Södra mitt på dagen körs
+  samlat av ett omlopp (som dagens 205), och det andra (som dagens 204) får ett långt uppehåll mitt på dagen i
+  stället för flera korta. Södra från omkring kl. 13 avgår när bussen kommit in från Norra.
   - **Kjell 1 ryms då med dagens 5 bussar.** Norra går som i dag, och Södra avgår 4–5 minuter efter Norra (:24/:54 i
     stället för :20/:50). Västra och Östra förskjuts lika mycket på båda bussarna, så att intervallen förblir jämna:
     lite på förmiddagen och upp till cirka 25 minuter på eftermiddagen och kvällen (i medel cirka 15 minuter).

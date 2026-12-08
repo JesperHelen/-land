@@ -226,8 +226,8 @@
    "fordon": 6,
    "fler_fordon": 1,
    "fordonskm_vardag": 198.3,
-   "omloppstid_h": 73.44,
-   "min_vandtid": 0.7,
+   "omloppstid_h": 73.84,
+   "min_vandtid": 1.0,
    "vandningar_under_rek": 8,
    "forskjutning": {
     "N": {
