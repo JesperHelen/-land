@@ -15,8 +15,12 @@ Lemlandsvägen – Kalmsta. Vikingagränd utgår.
 
   * Väglängd och körtid: oförändrade delsträckor enligt tidtabellen och dagens segment (OSRM); nya delsträckor med OSRM
     per delsträcka (bearings vid hållplatserna), busstid = OSRM-tid × 1,05 + 0,3 min per uppehåll (som b4_ua8_jomala).
-  * Omlopp: b4_omlopp.bygg_omlopp med samma avgångstider i centrum (pulsen) och de nya körtiderna; byte mellan
-    linjegrupper straffas så att förarna växlar inom paren. Fler fordon redovisas om tidtabellen kräver det.
+  * Omlopp: b4_omlopp.bygg_omlopp med de nya körtiderna; byte mellan linjegrupper straffas så att förarna växlar inom
+    paren. Först med dagens avgångstider (pulsen), sedan med justerade avgångstider (beställaren 2026-12-08: tiderna
+    får ändras för att minimera antalet bussar, se tidsoptimera): bussarna följer dagens omlopp (Norra ↔ Södra,
+    Västra ↔ Östra) och nästa tur avgår när bussen kommit in plus minst VAND_OPT min. Västra/Östra förskjuts lika
+    mycket på båda bussarna (kumulativt maximum), så att intervallen förblir jämna. Räcker inte det (Kjell 2) får
+    Västra/Östra-turer avgå högst MAX_SKIFT_VO min senare och omloppen byggs om med minsta antal fordon.
   * Restid för dagens resenärer: OD-matrisen på restidsnätet (b4_natverk) med de ändrade mönstren. Resor till och från
     Jomala kyrkby finns inte i stadstrafikens data och ingår inte.
   * Turtäthet: unika turer inom 400 m (a2-metoden) före och efter; invånare (50 m-punkter) med bättre/sämre klass.
@@ -49,6 +53,8 @@ BEAR = {STRH: '0,60', BBN: '0,60', DKN: '0,60', VHN: '0,60', FHN: '0,60', JKN: '
         FHS: '180,60', VHS: '180,60', MX: '180,45'}
 OSRM_FAKTOR, UPPEHALL = 1.05, 0.3
 BYTE_GRUPP_STRAFF = 30.0
+VAND_OPT = 2.0                      # min vändtid vid justerade avgångstider
+MAX_SKIFT_VO = 15.0                 # min – största förskjutning för Västra/Östra när kedjan inte räcker
 
 
 def _osrm(a, b, ba='', bb=''):
@@ -222,8 +228,56 @@ def berakna():
     res['kjell1']['centrum_maxinge_min'] = round(tid(norra['1'][1][:norra['1'][0].index(MX)]), 1)
     res['kjell2']['centrum_maxinge_min'] = round(tid(norra['2'][1][:norra['2'][0].index(MX)]), 1)
     res['norra_centrum_maxinge_idag_min'] = round(tid(r_n0[:n0.index(MX)]), 1)
+    po1, no1, u1, s1 = tidsoptimera(t1, pl0, kedja_vo=True)
+    po2, no2, u2, s2 = tidsoptimera(t2, pl0, kedja_vo=False)
+    for k, (no, st) in (('kjell1', (no1, s1)), ('kjell2', (no2, s2))):
+        res[k]['tider_justerade'] = {'fordon': no['fordon'], 'fler_fordon': no['fordon'] - nt0['fordon'],
+                                     'fordonskm_vardag': round(no['km'] - nt0['km'], 1),
+                                     'omloppstid_h': no['omloppstid_h'], 'min_vandtid': no['min_vandtid'],
+                                     'vandningar_under_rek': no['vandningar_under_rek'], 'forskjutning': st}
     json.dump(res, open(P / 'ua_kjell.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
-    return res, pl0, pl1, pl2, t1, t2
+    return res, pl0, po1, po2, u1, u2
+
+
+def tidsoptimera(tt, pl0, kedja_vo=True):
+    """Justerade avgångstider: kedjor enligt dagens omlopp med minst VAND_OPT min vändtid (se modulens docstring)."""
+    import b4_omlopp as O
+    kt = tt.set_index('trip_id')
+    skift = pd.Series(0.0, index=kt.index)
+    grupper = [{'N', 'S'}] + ([{'V', 'Ö'}] if kedja_vo else [])
+    kedjor = [d for _, d in pl0.sort_values(['buss', 'avg']).groupby('buss')
+              if any(set(d.linje) <= gr for gr in grupper)]
+    for _ in range(30):                                             # kedjorna + lika förskjutning per linje, tills stabilt
+        fore = skift.copy()
+        for d in kedjor:
+            klar = -1e9
+            for x in d.itertuples():
+                dep = max(x.avg + skift[x.trip_id], klar + VAND_OPT)
+                skift[x.trip_id] = dep - x.avg; klar = dep + kt.at[x.trip_id, 'kortid']
+        for lin in set().union(*grupper):
+            ids = tt.loc[tt.linje == lin].sort_values('avg').trip_id
+            skift[ids] = skift[ids].cummax().to_numpy()
+        if (skift - fore).abs().max() < 1e-6:
+            break
+    if not kedja_vo:                                                # Västra/Östra: högst MAX_SKIFT_VO min senare
+        bussar = []
+        for x in tt[tt.linje.isin(['V', 'Ö'])].sort_values('avg').itertuples():
+            kand = [(i, k) for i, k in enumerate(bussar) if k + VAND_OPT <= x.avg + MAX_SKIFT_VO]
+            if kand:
+                i, k = min(kand, key=lambda c: max(c[1] + VAND_OPT, x.avg))
+                dep = max(x.avg, k + VAND_OPT); bussar[i] = dep + x.kortid
+            else:
+                dep = x.avg; bussar.append(dep + x.kortid)
+            skift[x.trip_id] = dep - x.avg
+    ut = tt.copy(); ut['skift'] = ut.trip_id.map(skift).fillna(0.0)
+    ut['avg'] = ut.avg + ut.skift; ut['ank'] = ut.avg + ut.kortid
+    pl = O.bygg_omlopp(ut); nt = O.nyckeltal(pl)
+    pl['skift'] = pl.trip_id.map(ut.set_index('trip_id').skift)
+    stat = {l: {'turer_flyttade': int((ut[ut.linje == l].skift > 0.05).sum()),
+                'medel_min': round(float(ut[(ut.linje == l) & (ut.skift > 0.05)].skift.mean()), 1)
+                if (ut[ut.linje == l].skift > 0.05).any() else 0.0,
+                'max_min': round(float(ut[ut.linje == l].skift.max()), 1)} for l in 'NSVÖJ'}
+    return pl, nt, ut, stat
 
 
 # ---------------------------------------------------------------- principskisser (samma format som a0_principskiss)
@@ -276,14 +330,17 @@ def skisser():
 
 def omloppsfigur(pl0, pl1, pl2, t1, t2):
     import b4_omlopp as O
-    fig, axs = plt.subplots(3, 1, figsize=(11.4, 9.4), gridspec_kw={'height_ratios': [5, 6, 6]})
+    fig, axs = plt.subplots(3, 1, figsize=(11.4, 9.0), gridspec_kw={'height_ratios': [5, 5, 6]})
     O.rita_omlopp(axs[0], pl0, titel='I dag – 5 bussar', t0=6 * 60 + 10)
     andr = lambda tt: set(tt.loc[tt.delta > 0, 'trip_id'])
-    O.rita_omlopp(axs[1], pl1.assign(omlopp=np.nan), titel=f'UA Kjell 1: {pl1.buss.nunique()} bussar',
-                  andrade=andr(t1), t0=6 * 60 + 10)
-    O.rita_omlopp(axs[2], pl2.assign(omlopp=np.nan), titel=f'UA Kjell 2: {pl2.buss.nunique()} bussar',
-                  andrade=andr(t2), t0=6 * 60 + 10)
-    O.omlopp_forklaring(fig)
+    O.rita_omlopp(axs[1], pl1.assign(omlopp=np.nan),
+                  titel=f'UA Kjell 1, justerade avgångstider: {pl1.buss.nunique()} bussar', andrade=andr(t1),
+                  t0=6 * 60 + 10)
+    O.rita_omlopp(axs[2], pl2.assign(omlopp=np.nan),
+                  titel=f'UA Kjell 2, justerade avgångstider: {pl2.buss.nunique()} bussar', andrade=andr(t2),
+                  t0=6 * 60 + 10)
+    O.omlopp_forklaring(fig, extra=[Patch(facecolor='none', edgecolor='#1f1f1e', ls=(0, (1, 1)),
+                                          label='Avgår senare än i dag')])
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     ut = C.KARTOR / 'kjell_omlopp.png'
     K.fullnamn_fig(fig); fig.savefig(ut, dpi=200, bbox_inches='tight'); plt.close(fig)

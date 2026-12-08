@@ -112,7 +112,8 @@ def main():
         for sid, x, namn in (('K1', 'kjell1', 'UA Kjell 1 Norra till Jomala kyrkby via Polishuset'),
                              ('K2', 'kjell2', 'UA Kjell 2 Norra via Nabben, Västra via Polishuset')):
             rader.append({'scenario': sid, 'namn': namn, 'huvudalternativ': False,
-                          'fordon': uk[x]['fordon'], 'delta_fordon': uk[x]['fler_fordon'],
+                          'fordon': uk[x]['tider_justerade']['fordon'],
+                          'delta_fordon': uk[x]['tider_justerade']['fler_fordon'],
                           'fordonskm_vardag': round(se['idag']['omlopp']['km'] + uk[x]['fordonskm_vardag'], 1),
                           'delta_km_vardag': uk[x]['fordonskm_vardag'], 'delta_km_ar': uk[x]['fordonskm_ar'],
                           'ny_tackning_inv': uk[x]['tackning']['ny_tackning_inv'],

@@ -104,7 +104,42 @@
    "farre_avg_inv": 1107
   },
   "centrum_jomala_kyrka_min": 13.4,
-  "centrum_maxinge_min": 20.4
+  "centrum_maxinge_min": 20.4,
+  "tider_justerade": {
+   "fordon": 5,
+   "fler_fordon": 0,
+   "fordonskm_vardag": 142.9,
+   "omloppstid_h": 62.55,
+   "min_vandtid": 1.0,
+   "vandningar_under_rek": 2,
+   "forskjutning": {
+    "N": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    },
+    "S": {
+     "turer_flyttade": 21,
+     "medel_min": 4.7,
+     "max_min": 4.7
+    },
+    "V": {
+     "turer_flyttade": 19,
+     "medel_min": 16.0,
+     "max_min": 25.8
+    },
+    "Ö": {
+     "turer_flyttade": 18,
+     "medel_min": 14.6,
+     "max_min": 24.4
+    },
+    "J": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    }
+   }
+  }
  },
  "kjell2": {
   "norra": [
@@ -186,7 +221,42 @@
    "farre_avg_inv": 935
   },
   "centrum_jomala_kyrka_min": 13.4,
-  "centrum_maxinge_min": 20.5
+  "centrum_maxinge_min": 20.5,
+  "tider_justerade": {
+   "fordon": 6,
+   "fler_fordon": 1,
+   "fordonskm_vardag": 198.3,
+   "omloppstid_h": 73.44,
+   "min_vandtid": 0.7,
+   "vandningar_under_rek": 8,
+   "forskjutning": {
+    "N": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    },
+    "S": {
+     "turer_flyttade": 21,
+     "medel_min": 4.7,
+     "max_min": 4.7
+    },
+    "V": {
+     "turer_flyttade": 3,
+     "medel_min": 6.8,
+     "max_min": 11.7
+    },
+    "Ö": {
+     "turer_flyttade": 14,
+     "medel_min": 5.3,
+     "max_min": 7.5
+    },
+    "J": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    }
+   }
+  }
  },
  "norra_centrum_maxinge_idag_min": 8.0
 }

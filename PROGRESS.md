@@ -353,3 +353,8 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   +143 fordonskm/vardag, restid +447; K2 8 fordon, +198, restid +522. Principskisser skiss_kjell1–2 (samma format som
   dagens skiss), omlopp kjell_omlopp.png. B4 4.11 (4.12–4.14 omnumrerade), PM 3.10 + slutsats 13, B5.
   Principskissmodulen: bas() tar maxinge/sviby-parametrar.
+- 2026-12-08: UA Kjell med justerade avgångstider (beställaren: tiderna får ändras för att minimera bussarna),
+  ua_kjell.tidsoptimera: kedjor enligt dagens omlopp, minst 2 min vändtid, lika förskjutning per linje (jämna
+  intervall), iterativt; Kjell 2 med Västra/Östra högst 15 min senare. Kjell 1: 5 fordon (Södra +4,7 min, Västra/Östra
+  upp till ~25 min senare på eftermiddagen). Kjell 2: 6 fordon (Södra +4,7, 17 V/Ö-turer i medel 5–7 min). Rapporter
+  och B5 uppdaterade; omloppsfiguren visar de justerade tiderna.
