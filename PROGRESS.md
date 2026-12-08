@@ -385,3 +385,4 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   +135 / +139 / +123 per vardag. B4 4.11, PM 3.10, B5 och sammanfattningar uppdaterade.
 - 2026-12-08: UA Kjell: vår körtidsmodell borttagen helt (beställaren: kör bara på Kjells tider) – ur ua_kjell.py
   (kalibrering, känslighet) och ur B4, PM och B5. Resultaten oförändrade.
+- 2026-12-08: Principskisser UA Kjell: ingen stjärna för Bo-Bil och ingen "Ny hållplats" i teckenförklaringen. Kryss heter nu "Borttagna hållplatser" i teckenförklaringen (UA 3-skissen, Bo-Bil-kartan).

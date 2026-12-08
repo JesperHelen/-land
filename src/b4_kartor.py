@@ -238,7 +238,7 @@ def fig_bobil():
            Line2D([], [], color='#2b1838', lw=0, marker='$→$', markersize=9, label='Körriktning'),
            Line2D([], [], color=GRA, lw=1.8, ls=(0, (1, 1.5)), label='Körväg som utgår'),
            Line2D([], [], marker='*', ls='', color=BLA, markeredgecolor='white', markersize=11, label='Bo-Bil, ny hållplats'),
-           Line2D([], [], marker='X', ls='', color=GRA, markeredgecolor='white', markersize=7, label='Vikingagränd, utgår'),
+           Line2D([], [], marker='X', ls='', color=GRA, markeredgecolor='white', markersize=7, label='Borttagna hållplatser'),
            Patch(facecolor=to_rgba(BATTRE, 0.32), edgecolor=BATTRE, label='Bättre tillgänglighet'),
            Patch(facecolor=to_rgba(SAMRE, 0.32), edgecolor=SAMRE, label='Sämre tillgänglighet')]
     K.teckenforklaring(ax, hnd, loc='lower right')

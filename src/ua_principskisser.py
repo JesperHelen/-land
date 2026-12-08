@@ -106,14 +106,19 @@ def kryss(ax, xy, text, dx=0.4, dy=0.0, ha='left'):
     etikett(ax, xy, text, dx=dx, dy=dy, ha=ha)
 
 
-def spara(fig, ax, hnd, namn, loc='lower left'):
+def spara(fig, ax, hnd, namn, loc='lower left', ny_hpl=True, borttagna=False):
     """Teckenförklaring: alla linjer i sina färger (som dagens principskiss) plus UA:ts egna poster."""
     from config import NAMN_LINJE
     bas_h = [Line2D([], [], color=F[l], lw=4, label=NAMN_LINJE[l]) for l in ('V', 'Ö', 'N', 'S', 'J')]
     namn_bas = {h.get_label() for h in bas_h}
     extra = [h for h in hnd if h.get_label() not in namn_bas]
-    alla = bas_h + extra + [Line2D([], [], marker='*', ls='', color=BLA, markeredgecolor='white', markersize=13,
-                                   label='Ny hållplats')]
+    alla = bas_h + extra
+    if ny_hpl:
+        alla.append(Line2D([], [], marker='*', ls='', color=BLA, markeredgecolor='white', markersize=13,
+                           label='Ny hållplats'))
+    if borttagna:
+        alla.append(Line2D([], [], marker='X', ls='', color='#55534e', markeredgecolor='white', markersize=9,
+                           label='Borttagna hållplatser'))
     K.teckenforklaring(ax, alla, loc=loc)
     return K.spara(fig, namn)
 
@@ -156,8 +161,8 @@ def ua3():
     linje(ax, [(5.65, 12.6), (5.65, 9.05), (4.75, 9.05)], N, 'en', z=4.2)              # Maxinge – Doktorsvägen
     full(ax, ['N_hem'])
     stjarna(ax, bobil, 'Bo-Bil', dx=0.45)
-    kryss(ax, (6.3, 10.6), 'Vikingagränd (utgår)', dx=-0.8, dy=-0.55, ha='right')
-    return spara(fig, ax, [L(N, 'Norra')], 'skiss_ua3.png')
+    kryss(ax, (6.3, 10.6), 'Vikingagränd', dx=-0.8, dy=-0.55, ha='right')
+    return spara(fig, ax, [L(N, 'Norra')], 'skiss_ua3.png', borttagna=True)
 
 
 def ua4():

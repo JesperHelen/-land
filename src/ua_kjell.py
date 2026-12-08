@@ -383,7 +383,7 @@ def tidsoptimera(tt, pl0, kedja_vo=True):
 
 # ---------------------------------------------------------------- principskisser (samma format som a0_principskiss)
 def skisser():
-    from ua_principskisser import F, bas, full, linje, ny_skiss, spara, stjarna, L
+    from ua_principskisser import F, bas, full, linje, ny_skiss, spara, L
     from a0_principskiss import andpunkt, etikett, hpl
     N_, O_, V_ = F['N'], F['Ö'], F['V']
     kyrka = (6.6, 15.4)
@@ -394,7 +394,6 @@ def skisser():
         linje(ax, [kyrka, (5.65, 15.4), (5.65, 9.05), (4.75, 9.05)], N_, 'en', z=4.4)
         full(ax, ['N_hem'])
         andpunkt(ax, kyrka, 'N', N_); etikett(ax, kyrka, 'Jomala kyrkby', dx=0.5)
-        stjarna(ax, (6.6, 11.6), 'Bo-Bil', dx=0.45)
         hpl(ax, (6.6, 13.8)); etikett(ax, (6.6, 13.8), 'Vikingahallen', dx=0.35)
         etikett(ax, (6.6, 12.7), 'Godbyvägen', dx=0.35)
         hpl(ax, (5.65, 12.6)); etikett(ax, (5.65, 12.6), 'Maxinge', dx=-0.35, ha='right')
@@ -432,7 +431,7 @@ def skisser():
             linje(ax, [(4.45, 8.45), (4.45, 6.9), (5.05, 5.75)], V_, 'en', z=4.2)               # hem som i dag
             full(ax, ['V_sviby', 'V_mockelo', 'V_slinga'])
             hpl(ax, (5.6, 7.0)); etikett(ax, (5.6, 7.0), 'Polishuset', dx=-0.3, ha='right', dy=0.0)
-        ut.append(spara(fig, ax, [h_skol], f'skiss_kjell{nr}.png'))
+        ut.append(spara(fig, ax, [h_skol], f'skiss_kjell{nr}.png', ny_hpl=False))
     return ut
 
 
