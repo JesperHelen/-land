@@ -343,3 +343,6 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   halvtimme 06:20–20:50, en buss: 6 fordon, +424 fordonskm/vardag (+113 300/år, +33 %), restid −69, kyrkbyn
   29 → 59 avg. B: varannan tur hem via Jomala skola – Vesterkalmare – Nabben (30,3 min), 6 fordon men ~2 min
   vändtid, +460 fordonskm, Vesterkalmare ~90 inv. Österkalmare ryms inte. Ringlinjen och Norra via kyrkbyn förkastade.
+- 2026-12-08: Principskisser per UA (src/ua_principskisser.py → output/kartor/skiss_ua1–8.png) i samma stil som
+  a0_principskiss: dagens nät nedtonat, UA:ts ändring i linjefärg med körriktning, ny hållplats = stjärna, utgår =
+  kryss. Inlagda först i varje UA-avsnitt i B4 (4.2–4.10) och PM (3.1–3.9).

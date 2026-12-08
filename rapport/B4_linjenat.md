@@ -182,6 +182,10 @@ bussen och kör tillbaka mot Norrgårdsvägen. Söder om vändpunkten bor cirka 
 närmaste hållplats. Det är det största av de områden i kapitel 3 som bara kan nås med ändrad linjesträckning.
 UA 1a och 1b förlänger linje Västra till en ny hållplats, *Möckelö Strand ny*, cirka 700 m söder om dagens vändpunkt.
 
+![Principskiss UA 1](../output/kartor/skiss_ua1.png)
+
+*Principskiss UA 1. Linje Västra till Möckelö Strand ny via dagens vägar (UA 1a, fram och tillbaka) eller via förlängd Norrgårdsvägen (UA 1b, streckad), med Västra och Östra sammanslagna. Ej skalenlig; övriga linjer nedtonade.*
+
 - **Syfte:** ge invånarna söder om Möckelö Strand en hållplats inom 400 m. Den nya hållplatsen når 178 av dem.
 - **I dag:** Möckelö Strand har 20 avgångar per vardag med linje Västra och cirka 5 påstigande per vardag (höst 2026).
 - **Två vägval:**
@@ -282,6 +286,10 @@ samma väg. Sträckan är cirka 1,8 km lång och saknar hållplats. Invånarna l
 än 400 m till närmaste hållplats, trots att bussen passerar dem. UA 2 lägger hållplatsen N2 från kapitel 3 där
 bussen redan kör.
 
+![Principskiss UA 2](../output/kartor/skiss_ua2.png)
+
+*Principskiss UA 2. Ny hållplats N2 på linje Östra mellan Österkullagatan och Kalmarnäs vändplan. Ej skalenlig; övriga linjer nedtonade.*
+
 - **Syfte:** 58 invånare får en hållplats inom 400 m utan att körvägen ändras.
 - **I dag:** Kalmarnäs vändplan har 21 avgångar per vardag (linje Östra och landsbygdslinje 5) och cirka 10
   påstigande per vardag. Österkullagatan har cirka 2.
@@ -323,6 +331,10 @@ bussen kan bara stanna där när den kör söderut. I dag kör bussen därför f
 rondellen norr om hållplatsen och stannar vid Maxinge på väg söderut. Enligt beställaren måste bussen ofta vänta
 vid Nya Godbyvägen. UA 3 låter linje Norra stanna vid Bo-Bil på Godbyvägen, där landsbygdslinjerna redan stannar,
 i stället för vid Vikingagränd.
+
+![Principskiss UA 3](../output/kartor/skiss_ua3.png)
+
+*Principskiss UA 3. Norras norra slinga körs baklänges: Nabben – Hindersböle – Bo-Bil – Maxinge – Doktorsvägen. Vikingagränd utgår. Ej skalenlig; övriga linjer nedtonade.*
 
 - **Syfte:** linje Norras avgångar vid Bo-Bil, och om möjligt en jämnare körtid.
 - **I dag:**
@@ -499,6 +511,10 @@ För 1a behövs en vändmöjlighet vid den nya hållplatsen.
 **Introduktion.** Mariehamns flygplats har vardagar sex flyg till och från Stockholm-Arlanda och Åbo, men ingen
 busslinje når terminalen i dag. Närmaste hållplats är Posten på Flygfältsvägen, cirka 800 m längs vägen från
 terminalen. Där stannar linje Västra och landsbygdslinjerna 1 och 4. UA 4 leder linje Västra upp till terminalen.
+
+![Principskiss UA 4](../output/kartor/skiss_ua4.png)
+
+*Principskiss UA 4. Linje Västra via flygplatsen, med Västra och Östra sammanslagna. Ej skalenlig; övriga linjer nedtonade.*
 
 - **Syfte:** kollektivtrafik till och från flyget. Resenären ska kunna vara på flygplatsen 2–1,5 timmar före
   avgång och åka därifrån cirka 30 minuter efter landning (beställaren).
@@ -714,6 +730,10 @@ och att linje Norra kör rakt på Västra utfarten. Enligt operatören sparar de
 stor skillnad. För de flesta är det inte långt att gå till hållplatserna på Västra utfarten, t.ex. för den som ska
 till Maxinge.
 
+![Principskiss UA 5](../output/kartor/skiss_ua5.png)
+
+*Principskiss UA 5. Linje Västra tar svängen via Cedersvägen, och linje Norra kör rakt på Västra utfarten. Ej skalenlig; övriga linjer nedtonade.*
+
 - **Syfte:** mer marginal för linje Norra, som i dag har 4 minuter i centrum före bytet till linje Södra.
 - **I dag:** svängens tre hållplatser har 22 avgångar per vardag med linje Norra, men tillsammans bara cirka 1
   påstigande per vardag.
@@ -833,6 +853,10 @@ Norragatan – Centrum, med 22 turer per vardag. Den som åker ut från centrum 
 hemresan går hela varvet runt. Maxinge, den tredje största målpunkten (avsnitt 1.5), ligger tidigt i slingan, så
 den som åker hem från Maxinge till centrum på eftermiddagen får åka via Hindersböle, Nabben och Sjukhuset.
 
+![Principskiss UA 6](../output/kartor/skiss_ua6.png)
+
+*Principskiss UA 6. Linje Norra i båda riktningarna. Ej skalenlig; övriga linjer nedtonade.*
+
 - **Syfte:** kortare restid åt båda hållen och dubbel turtäthet längs Norra.
 - **Prövas:** linje Norra kör även moturs, med samma 22 turer per vardag som i dag (var 30:e minut).
 - **Det som avgör:** hur mycket restiden kortas för dagens resenärer, och vad det extra fordonet ger i turtäthet.
@@ -896,6 +920,10 @@ cirka 22 resenärer på per vardag, varav 11 på Norra, 5 på Södra, 4 på Väs
 Norra stiger cirka 3,6 på vid Maxinge, troligen personer som slutar arbetet, och de flesta av dem ska
 till centrum. Med dagens enkelriktade Norra åker de hela varvet runt.
 
+![Principskiss UA 7](../output/kartor/skiss_ua7.png)
+
+*Principskiss UA 7. Efter kl. 18 kör Norra åt båda hållen i stället för Västra; Västras få kvällsresor blir anropsstyrda (prickad). Ej skalenlig; övriga linjer nedtonade.*
+
 - **Syfte:** kortare restid för kvällens resenärer på Norra, utan fler bussar och utan fler fordonskilometer.
 - **Prövas:** omlopp 208 kör Norra moturs i stället för Västra efter kl. 18 (18:40, 19:40, 20:40). Norra går då åt
   båda hållen varje timme på kvällen, medurs :20 och moturs :40. Östra körs som i dag, och Västras få
@@ -954,6 +982,10 @@ anropsstyrd. Cirklarna visar påstigande efter kl. 18.*
 Mariehamn och tillbaka (beställaren 2026-11-26). Kyrkbyn trafikeras bara av landsbygdslinjerna 2–4, med 14 avgångar
 per vardag och riktning på oregelbundna tider. Vesterkalmare och Österkalmare saknar kollektivtrafik nästan helt.
 Ett extra fordon godtas, om omloppen optimeras om.
+
+![Principskiss UA 8](../output/kartor/skiss_ua8.png)
+
+*Principskiss UA 8. Jomalapendeln Centrum – Jomala kyrka varje halvtimme (A) och varannan tur hem via Vesterkalmare (B, streckad). Ej skalenlig; övriga linjer nedtonade.*
 
 - **Syfte:** en enkel och tät förbindelse kyrkbyn – Mariehamn åt båda hållen hela dagen.
 - **Krav:** en tur under 27 minuter, så att en buss kan köra varje halvtimme.
