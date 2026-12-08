@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Principskisser per utredningsalternativ (UA 1–8) i samma stil som a0_principskiss (grova drag, ej skalenlig).
 
-Dagens nät ritas nedtonat; det som UA:t ändrar ritas i linjens färg med körriktning. Ny hållplats = stjärna,
+Hela nätet ritas i linjernas färger med körriktning (som dagens principskiss); det som UA:t ändrar ritas ovanpå. Ny hållplats = stjärna,
 hållplats som utgår = kryss.
 Utdata: output/kartor/skiss_ua1.png … skiss_ua8.png
 """

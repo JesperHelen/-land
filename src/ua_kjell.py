@@ -1,30 +1,33 @@
 # -*- coding: utf-8 -*-
-"""UA Kjell 1 och 2 – beställarens förslag för Jomala (Excelfilen "Förslag Jomala", 2026-12-08).
+"""UA Kjell 1–3 – beställarens förslag för Jomala (Excelfilen "Förslag Jomala" och PM:et "Att nå Jomala kyrkby",
+2026-12-08).
 
-Gemensamt för båda: linje Norra kör Godbyvägen norrut via Bo-Bil till Jomala kyrkby och kommer tillbaka på Nya
-Godbyvägen söderut, förbi Maxinge (hållplatsen på västra sidan nås i rätt riktning) – Hjortronstigen – Doktorsvägen –
-Sjukhuset – Yrkesgymnasiet – Centrum. Norras slinga via Hindersböle tas över av linje Östra, som på väg ut kör
-Nabben – Bolstavägen – Lillåkersvägen – Högbackagatan – Backebergs sportfält – Hindersbölevägen – Örtvägen –
-Lemlandsvägen – Kalmsta. Vikingagränd utgår.
+Gemensamt (PM:ets åtgärd 1): linje Norra kör Godbyvägen norrut via Bo-Bil till Jomala kyrkby och tillbaka på Nya
+Godbyvägen söderut till Maxinge – Hjortronstigen – Doktorsvägen – Sjukhuset – Yrkesgymnasiet – Centrum. Norras slinga
+via Hindersböle tas över av linje Östra, som på väg ut kör Nabben – Godbyvägen – Vikingagränd – Bolstavägen …
+Örtvägen – Lemlandsvägen – Kalmsta. Ingen hållplats utgår.
 
-  Kjell 1 (förslag A): Norra kör som i dag ut via Polishuset – Strandgränd – Musikinstitutet – Vedhuggsvägen och därifrån
-                       Godbyvägen norrut.
-  Kjell 2 (förslag B): Norra kör ut den östra vägen (som Östra) till Nabben och direkt upp på Godbyvägen. Linje Västra
-                       tar över stråket Doktorsvägen – Vedhuggsvägen – Musikinstitutet – Strandgränd – Polishuset på väg
-                       in till Centrum (i stället för Tekniska verken – Ålandsplan – Savoy, som Östra fortsatt trafikerar).
+  Kjell 1 (förslag A, åtgärd 1):       Norra kör som i dag ut via Polishuset – Vedhuggsvägen och därifrån Godbyvägen.
+                                       Alla Östraturer kör via Hindersböle; skolturerna kör från Strandnäs skola direkt
+                                       upp på Godbyvägen.
+  Kjell 2 (förslag B, åtgärd 1 och 3): Norra kör Österleden direkt upp på Godbyvägen. Västra kör ut via Polishuset –
+                                       Strandgränd – Musikinstitutet – Vedhuggsvägen – Sjukhuset till Sviby bro och hem
+                                       som i dag; Västra utfarten trafikeras då bara söderut.
+  Kjell 3 (åtgärd 1, 2 och 3):         Som Kjell 2, men Östras fem skolturer via Strandnäs skola går som i dag; bara
+                                       övriga 15 Östraturer kör via Hindersböle.
 
-  * Väglängd och körtid: oförändrade delsträckor enligt tidtabellen och dagens segment (OSRM); nya delsträckor med OSRM
-    per delsträcka (bearings vid hållplatserna), busstid = OSRM-tid × 1,05 + 0,3 min per uppehåll (som b4_ua8_jomala).
-  * Omlopp: b4_omlopp.bygg_omlopp med de nya körtiderna; byte mellan linjegrupper straffas så att förarna växlar inom
-    paren. Först med dagens avgångstider (pulsen), sedan med justerade avgångstider (beställaren 2026-12-08: tiderna
-    får ändras för att minimera antalet bussar, se tidsoptimera): bussarna följer dagens omlopp (Norra ↔ Södra,
-    Västra ↔ Östra) och nästa tur avgår när bussen kommit in plus minst VAND_OPT min. Västra/Östra förskjuts lika
-    mycket på båda bussarna (kumulativt maximum), så att intervallen förblir jämna. Räcker inte det (Kjell 2) får
-    Västra/Östra-turer avgå högst MAX_SKIFT_VO min senare och omloppen byggs om med minsta antal fordon.
+  * Körtid: tilläggen (ny sträckning minus den som ersätts) räknas med samma modell för båda – OSRM per hållplatspar
+    med körriktning, × 1,05 + 0,3 min per uppehåll – och läggs på dagens tidtabelltid. Modellen är långsammare än
+    tidtabellen i tätort, så stadsdelsträckor kalibreras per linje (tidtabelltid / modelltid för dagens varv);
+    landsvägen norr om Bo-Bil kalibreras inte (Järsölinjen visar att modellen där snarare är något optimistisk).
+    Tidtabellens tid per delsträcka används inte för det som tas bort, eftersom reglertiden ligger ojämnt (mycket i
+    slutet av varvet).
+  * Omlopp: b4_omlopp.bygg_omlopp med de nya körtiderna, först med dagens avgångstider (pulsen), sedan med
+    justerade avgångstider (beställaren 2026-12-08, se tidsoptimera).
   * Restid för dagens resenärer: OD-matrisen på restidsnätet (b4_natverk) med de ändrade mönstren. Resor till och från
     Jomala kyrkby finns inte i stadstrafikens data och ingår inte.
   * Turtäthet: unika turer inom 400 m (a2-metoden) före och efter; invånare (50 m-punkter) med bättre/sämre klass.
-Utdata: data/processed/ua_kjell.json, output/kartor/skiss_kjell1.png, skiss_kjell2.png, kjell_omlopp.png
+Utdata: data/processed/ua_kjell.json, output/kartor/skiss_kjell1–3.png, kjell_omlopp.png
 """
 import json
 import sys
@@ -47,32 +50,29 @@ BBN = '9025302000003502'                                    # Bo-Bil (norrut)
 DKN, VHN, FHN, JKN = '9025302000006401', '9025302000054302', '9025302000018502', '9025302000018702'
 JKS, FHS, VHS = '9025302000018701', '9025302000018501', '9025302000054301'
 MX, NAB_UT, KAL_UT = '9025302000031201', '9025302000032402', '9025302000019502'
-SJ2 = '9025302000039602'                                    # Sjukhuset (andra sidan)
+SJ, SVIBY, VEDH = '9025302000039601', '9025302000046102', '9025302000062001'
+VIK, SKOLA = '9025302000063201', '9025302000044501'          # Vikingagränd, Strandnäs skola södra
 JOMALA = [STRH, BBN, DKN, VHN, FHN, JKN, JKS, FHS, VHS, MX]
+LANDSVAG = set(JOMALA) - {STRH}                             # okalibrerade delsträckor (båda ändar här)
 BEAR = {STRH: '0,60', BBN: '0,60', DKN: '0,60', VHN: '0,60', FHN: '0,60', JKN: '0,60', JKS: '180,60',
         FHS: '180,60', VHS: '180,60', MX: '180,45'}
 OSRM_FAKTOR, UPPEHALL = 1.05, 0.3
 BYTE_GRUPP_STRAFF = 30.0
 VAND_OPT = 2.0                      # min vändtid vid justerade avgångstider
 MAX_SKIFT_VO = 15.0                 # min – största förskjutning för Västra/Östra när kedjan inte räcker
-
-
-def _osrm(a, b, ba='', bb=''):
-    import requests
-    import s01_vagdragning as V
-    from pyproj import Transformer
-    till = Transformer.from_crs(C.CRS_METRISK, C.CRS_WGS84, always_xy=True)
-    fran = Transformer.from_crs(C.CRS_WGS84, C.CRS_METRISK, always_xy=True)
-    u = f'{V.OSRM_URL}/route/v1/driving/' + ';'.join('%.6f,%.6f' % till.transform(*p) for p in (a, b))
-    r = requests.get(u, params={'overview': 'full', 'geometries': 'geojson', 'continue_straight': 'true',
-                                'bearings': f'{ba};{bb}'}, timeout=30).json()
-    rt = r['routes'][0]; c = np.array(rt['geometry']['coordinates']); time.sleep(0.3)
-    X, Y = fran.transform(c[:, 0], c[:, 1])
-    return np.column_stack([X, Y]), rt['distance'] / 1000, rt['duration'] / 60 * OSRM_FAKTOR + UPPEHALL
+CACHE = C.ROT / 'data' / 'interim' / 'ua_kjell_osrm.json'
+# Kjells egna bedömningar (PM "Att nå Jomala kyrkby"): tidtabelltid (min) och längd (km)
+KJELL_PM = {'idag': {'N': (26, 12.1), 'S': (23, 9.9), 'V': (27, 13.1), 'Ö': (23, 12.9)},
+            'kjell1': {'N': (30, 15.1), 'Ö': (28, 14.8)},
+            'kjell2': {'N': (28, 14.9), 'V': (28, 13.2), 'Ö': (28, 14.8)},
+            'kjell3': {'N': (28, 14.9), 'V': (28, 13.2), 'Ö': (28, 14.8)}}
+# Kjells tillägg (min) per linje; 'Ö skola' = Östras skolturer via Strandnäs skola (genväg: 3 i stället för 5 min)
+KJELL_TILLAGG = {'kjell1': {'N': 4, 'Ö': 5, 'Ö skola': 3}, 'kjell2': {'N': 2, 'Ö': 5, 'Ö skola': 3, 'V': 1},
+                 'kjell3': {'N': 2, 'Ö': 5, 'Ö skola': 0, 'V': 1}}
 
 
 class Nat:
-    """Hjälp: delsträckor med väglängd och körtid – dagens (tidtabell + segment) eller nya (OSRM)."""
+    """Dagens hållplatser, segmentgeometri och tidtabellens tid per delsträcka."""
 
     def __init__(self):
         import b4_natverk as N
@@ -83,20 +83,88 @@ class Nat:
         for m in N.monster():
             for k, (a, b) in enumerate(zip(m['stopp'][:-1], m['stopp'][1:])):
                 self.akt.setdefault((a, b), float(m['akt'][k]))
-        self.cache = {}
 
     def xy(self, s):
         return tuple(self.H.loc[s, ['x', 'y']])
 
-    def del_(self, a, b, ny=False):
-        if not ny and (a, b) in self.sg and (a, b) in self.akt:
-            return self.sg[(a, b)], self.L(self.sg[(a, b)]) / 1000, self.akt[(a, b)]
-        if (a, b) not in self.cache:
-            self.cache[(a, b)] = _osrm(self.xy(a), self.xy(b), BEAR.get(a, ''), BEAR.get(b, ''))
-        return self.cache[(a, b)]
 
-    def rutt(self, seq, ny=()):
-        return [self.del_(a, b, ny=(i in ny)) for i, (a, b) in enumerate(zip(seq[:-1], seq[1:]))]
+class Modell:
+    """OSRM per hållplatspar med körriktning (ur segmentgeometrin eller BEAR), busstid = OSRM × 1,05 + 0,3 min.
+    Där körriktningen ger en omväg prövas utan riktning i ena/båda ändar och kortaste väg väljs (utom BEAR-hållplatser)."""
+
+    def __init__(self, nat, extra_geo=()):
+        self.nat = nat
+        self.geo = {k: np.asarray(g) for k, g in nat.sg.items()}
+        for a, b, g in extra_geo:
+            self.geo.setdefault((a, b), np.asarray(g))
+        self.cache = json.load(open(CACHE)) if CACHE.exists() else {}
+
+    def _riktning(self, seq, i):
+        s = seq[i]
+        if s in BEAR:
+            return BEAR[s]
+        def head(g, start):
+            p, q = (g[0], g[min(len(g) - 1, 3)]) if start else (g[max(0, len(g) - 4)], g[-1])
+            return int(round(np.degrees(np.arctan2(q[0] - p[0], q[1] - p[1])) % 360))
+        if i + 1 < len(seq) and (s, seq[i + 1]) in self.geo:
+            return '%d,50' % head(self.geo[(s, seq[i + 1])], True)
+        if i > 0 and (seq[i - 1], s) in self.geo:
+            return '%d,50' % head(self.geo[(seq[i - 1], s)], False)
+        return ''
+
+    def _leg(self, a, b, ba, bb):
+        k = '|'.join((a, b, ba, bb))
+        if k not in self.cache:
+            import requests
+            import s01_vagdragning as V
+            from pyproj import Transformer
+            till = Transformer.from_crs(C.CRS_METRISK, C.CRS_WGS84, always_xy=True)
+            u = f'{V.OSRM_URL}/route/v1/driving/' + ';'.join('%.6f,%.6f' % till.transform(*self.nat.xy(s)) for s in (a, b))
+            fast = a in BEAR or b in BEAR
+            best = None
+            for x, y in ((ba, bb),) if fast else ((ba, bb), (ba, ''), ('', bb), ('', '')):
+                r = requests.get(u, params={'overview': 'false', 'continue_straight': 'true', 'bearings': f'{x};{y}'},
+                                 timeout=30).json()
+                time.sleep(0.15)
+                if r.get('code') != 'Ok':
+                    continue
+                c = (r['routes'][0]['distance'] / 1000, r['routes'][0]['duration'] / 60 * OSRM_FAKTOR + UPPEHALL)
+                if best is None or c[0] < best[0] - 0.02:
+                    best = c
+            self.cache[k] = best
+        return self.cache[k]
+
+    def rutt(self, seq):
+        """[(a, b, km, min)] per delsträcka."""
+        return [(a, b, *self._leg(a, b, self._riktning(seq, i), self._riktning(seq, i + 1)))
+                for i, (a, b) in enumerate(zip(seq[:-1], seq[1:]))]
+
+    def spara(self):
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        json.dump(self.cache, open(CACHE, 'w'))
+
+
+def scenarier(n0, o_mon, v0, svans):
+    """Nya mönster per scenario: {linje: {gammalt mönster (tuple): nytt mönster (list)}}."""
+    iv = n0.index(VEDH)
+    slinga = [VIK] + n0[n0.index('9025302000063301'):n0.index('9025302000061701') + 1]   # Vikingagränd … Lemlandsv.
+    nA = n0[:iv + 1] + JOMALA + svans[1:]
+    nB = [n0[0], STRH] + JOMALA[1:] + svans[1:]                                       # Österleden direkt
+    vB = n0[:iv + 1] + [SJ] + v0[v0.index(SVIBY):]
+
+    def ostra(m, skol_kvar):
+        m = list(m)
+        if skol_kvar and SKOLA in m:
+            return m
+        ik = m.index(KAL_UT)
+        return [m[0], SKOLA if m[1] == SKOLA else NAB_UT] + slinga + m[ik:]
+    ut = {}
+    for nr, (nn, vv, skol) in {'1': (nA, None, False), '2': (nB, vB, False), '3': (nB, vB, True)}.items():
+        d = {'N': {tuple(n0): nn}, 'Ö': {m: ostra(m, skol) for m in o_mon}}
+        if vv:
+            d['V'] = {tuple(v0): vv}
+        ut['kjell' + nr] = d
+    return ut
 
 
 def berakna():
@@ -108,135 +176,157 @@ def berakna():
     import tackningsytor as T
     nat = Nat(); H = nat.H
     lm = V.monster_per_linje()
-    n0 = list(lm['N'][0][0]); o0 = list(lm['Ö'][0][0]); v0 = list(lm['V'][0][0])
+    n0 = list(lm['N'][0][0]); v0 = list(lm['V'][0][0])
     u3 = json.load(open(P / 'b4_ua3_slinga.json', encoding='utf-8')); k3 = u3['stopp_ny'].index(MX)
     svans = u3['stopp_ny'][k3:]                                     # Maxinge – Hjortronstigen – … – Sjukhuset – … – Centrum
-    svans_del = [(np.array(g), nat.L(np.array(g)) / 1000, a) for g, a in zip(u3['geometri_ny'][k3:], u3['akt_ny'][k3:])]
-
-    # --- Norra
-    iv = n0.index('9025302000062001')                               # Vedhuggsvägen
-    nA = n0[:iv + 1] + JOMALA
-    rA = nat.rutt(n0[:iv + 1]) + nat.rutt([n0[iv]] + JOMALA, ny=range(99))
-    nB = [o0[0], NAB_UT] + JOMALA
-    rB = nat.rutt([o0[0], NAB_UT]) + nat.rutt([NAB_UT] + JOMALA, ny=range(99))
-    norra = {k: (st + svans[1:], r + svans_del) for k, (st, r) in {'1': (nA, rA), '2': (nB, rB)}.items()}
-    # --- Östra: slingan via Hindersböle på väg ut (Nabben – Bolstavägen … Lemlandsvägen – Kalmsta)
-    i12, i18 = n0.index('9025302000063301'), n0.index('9025302000061701')
-    slinga = n0[i12:i18 + 1]
-    o_ny = [o0[0], NAB_UT] + slinga + o0[2:]
-    r_o = (nat.rutt([o0[0], NAB_UT]) + nat.rutt([NAB_UT, slinga[0]], ny=[0]) + nat.rutt(slinga)
-           + nat.rutt([slinga[-1], KAL_UT], ny=[0]) + nat.rutt(o0[2:]))
-    # --- Västra (Kjell 2): in via Sjukhuset – Doktorsvägen – Polishuset i stället för Tekniska verken – Ålandsplan
-    i18v = v0.index('9025302000055901')
-    upp = n0[:n0.index('9025302000061601') + 1][::-1]               # Doktorsvägen 1A … Polishuset – Centrum
-    v_ny = v0[:i18v + 1] + [SJ2] + upp
-    r_v = nat.rutt(v0[:i18v + 1]) + nat.rutt([v0[i18v], SJ2] + upp, ny=range(99))
-
-    langd = lambda r: sum(x[1] for x in r); tid = lambda r: sum(x[2] for x in r)
-    r_n0, r_o0, r_v0 = nat.rutt(n0), nat.rutt(o0), nat.rutt(v0)
-    d = {'N1': (tid(norra['1'][1]) - tid(r_n0), langd(norra['1'][1]) - langd(r_n0)),
-         'N2': (tid(norra['2'][1]) - tid(r_n0), langd(norra['2'][1]) - langd(r_n0)),
-         'Ö': (tid(r_o) - tid(r_o0), langd(r_o) - langd(r_o0)),
-         'V': (tid(r_v) - tid(r_v0), langd(r_v) - langd(r_v0))}
-
-    # --- omlopp
+    mod = Modell(nat, zip(u3['stopp_ny'][:-1], u3['stopp_ny'][1:], u3['geometri_ny']))
     O.ANNAT_BYTE_STRAFF = BYTE_GRUPP_STRAFF
     t = O.turer(); pl0 = O.omlopp_operator(t); nt0 = O.nyckeltal(pl0)
-    def omlopp(andr):
+    o_mon = list(dict.fromkeys(t.loc[t.linje == 'Ö', 'monster']))
+    sc = scenarier(n0, o_mon, v0, svans)
+
+    # --- kalibrering per linje: tidtabelltid / modelltid för dagens huvudmönster
+    huvud = {l: t[t.linje == l].monster.value_counts().index[0] for l in 'NÖV'}
+    tt_tid = {l: float(t[(t.linje == l) & (t.monster == huvud[l])].kortid.median()) for l in 'NÖV'}
+    tt_km = {l: float(t[(t.linje == l) & (t.monster == huvud[l])].km.median()) for l in 'NÖV'}
+    kal = {l: tt_tid[l] / sum(x[3] for x in mod.rutt(list(huvud[l]))) for l in 'NÖV'}
+
+    def kmin(lin, r):
+        return sum(x[3] * (1.0 if (x[0] in LANDSVAG and x[1] in LANDSVAG) else kal[lin]) for x in r)
+
+    def delta(lin, gammal, ny):
+        rg, rn = mod.rutt(list(gammal)), mod.rutt(list(ny))
+        return kmin(lin, rn) - kmin(lin, rg), sum(x[2] for x in rn) - sum(x[2] for x in rg), rn
+    D_ = {k: {l: {m: delta(l, m, ny) for m, ny in d.items()} for l, d in s.items()} for k, s in sc.items()}
+    mod.spara()
+
+    # --- omlopp med dagens avgångstider
+    def tt_for(k, kjell=False):
         tt = t.copy(); tt['delta'] = 0.0
-        for lin, (dt, dk) in andr.items():
-            m = tt.linje == lin
-            tt.loc[m, 'kortid'] += dt; tt.loc[m, 'ank'] += dt; tt.loc[m, 'km'] += dk; tt.loc[m, 'delta'] = dt
-        pl = O.bygg_omlopp(tt); return pl, O.nyckeltal(pl), tt
-    pl1, nt1, t1 = omlopp({'N': d['N1'], 'Ö': d['Ö']})
-    pl2, nt2, t2 = omlopp({'N': d['N2'], 'Ö': d['Ö'], 'V': d['V']})
+        for l, d in D_[k].items():
+            for m, (dt, dk, _) in d.items():
+                if kjell:
+                    kt = KJELL_TILLAGG[k]
+                    dt = kt['Ö skola'] if (l == 'Ö' and SKOLA in m) else kt.get(l, 0)
+                x = (tt.linje == l) & (tt.monster == m)
+                tt.loc[x, 'kortid'] += dt; tt.loc[x, 'ank'] += dt; tt.loc[x, 'km'] += dk; tt.loc[x, 'delta'] = dt
+        return tt
 
     # --- restid
     zoner = list(pd.read_csv(P / 'a1_restider_min.csv', index_col=0).index)
     mon0 = N.monster(); nat0 = N.Nat(mon0, zoner); fak = N.dagsfaktor()
     om = D.hallplatsomraden()['omrade']
-    def byt(mon, lin, stopp, r):
-        huvud = max([m for m in mon if m['linje'] == lin], key=lambda m: len(m['turer']))
+
+    def nya_monster(k):
         ut = []
-        for m in mon:
-            if m['linje'] != lin:
-                ut.append(m)
-            elif m is huvud or (lin == 'Ö' and tuple(m['stopp'][:3]) == tuple(o0[:3])):
-                st = stopp if m is huvud else [o0[0], NAB_UT] + slinga + list(m['stopp'][2:])
-                rr = r if m is huvud else (r_o[:1 + len(slinga) + 1] + [(None, 0, a) for a in m['akt'][2:]])
-                ut.append({**m, 'stopp': tuple(st), 'zoner': tuple(om.reindex(st).fillna('?')),
-                           'akt': np.array([x[2] for x in rr])})
-            else:
-                ut.append(m)
+        for m in mon0:
+            d = D_[k].get(m['linje'], {})
+            if tuple(m['stopp']) not in d:
+                ut.append(m); continue
+            ny = sc[k][m['linje']][tuple(m['stopp'])]
+            dt, _, rn = d[tuple(m['stopp'])]
+            gam = {(a, b): float(x) for a, b, x in zip(m['stopp'][:-1], m['stopp'][1:], m['akt'])}
+            fast = [gam.get((x[0], x[1])) for x in rn]
+            mal = float(np.sum(m['akt'])) + dt                       # dagens tid + tillägget
+            rest = mal - sum(f for f in fast if f is not None)
+            nya = [x[3] for x, f in zip(rn, fast) if f is None]
+            s = max(rest, 0.3 * len(nya)) / max(sum(nya), 1e-6)
+            akt = np.array([f if f is not None else x[3] * s for x, f in zip(rn, fast)])
+            ut.append({**m, 'stopp': tuple(ny), 'zoner': tuple(om.reindex(ny).fillna('?')), 'akt': akt})
         return ut
+
     def effekt(mon1):
         j = N.jamfor(nat0, N.Nat(mon1, zoner))
-        v = lambda k: round(float((j['FM'][k] + j['EM'][k]) / 2 * fak), 0)
+        v = lambda x: round(float((j['FM'][x] + j['EM'][x]) / 2 * fak), 0)
         return {'resenarsminuter_vardag': v('resenarsminuter_h'), 'resor_kortare_vardag': v('resor_kortare_h'),
                 'resor_langre_vardag': v('resor_langre_h')}
-    m1 = byt(byt(mon0, 'N', *norra['1']), 'Ö', o_ny, r_o)
-    m2 = byt(byt(byt(mon0, 'N', *norra['2']), 'Ö', o_ny, r_o), 'V', v_ny, r_v)
 
     # --- turtäthet (unika turer inom 400 m)
     hpl0 = F.hallplatser_med_avgangar()
     pkt = pd.read_csv(P / 'a2_delpunkter.csv.gz')
-    tur = {l: frozenset(t.loc[t.linje == l, 'trip_id']) for l in 'NÖV'}
     typ = type(next(iter(hpl0.turer.iloc[0]))) if len(hpl0.turer.iloc[0]) else str
-    tur = {l: frozenset(typ(x) for x in v) for l, v in tur.items()}
-    def hpl_med(andr):
-        h = hpl0.copy(); h['turer'] = h.turer.astype(object)
-        for lin, gamla, nya in andr:
-            for s in set(gamla) - set(nya):
-                if s in h.index:
-                    h.at[s, 'turer'] = frozenset(h.at[s, 'turer'] - tur[lin])
-            for s in set(nya) - set(gamla):
-                if s in h.index:
-                    h.at[s, 'turer'] = frozenset(h.at[s, 'turer'] | tur[lin])
-        return h
     a0, _ = T.avgangar_inom(pkt, hpl0)
     kl = lambda a: np.array([T.klass(x) for x in a])
     k0 = kl(a0)
-    def tack(h):
+
+    def tack(k):
+        h = hpl0.copy(); h['turer'] = h.turer.astype(object)
+        for l, d in sc[k].items():
+            for m, ny in d.items():
+                tur = frozenset(typ(x) for x in t.loc[(t.linje == l) & (t.monster == m), 'trip_id'])
+                for s in set(m) - set(ny):
+                    if s in h.index:
+                        h.at[s, 'turer'] = frozenset(h.at[s, 'turer'] - tur)
+                for s in set(ny) - set(m):
+                    if s in h.index:
+                        h.at[s, 'turer'] = frozenset(h.at[s, 'turer'] | tur)
         a1, _ = T.avgangar_inom(pkt, h); k1 = kl(a1); b = pkt.bef.to_numpy()
         return {'battre_klass_inv': round(float(b[k1 > k0].sum())), 'samre_klass_inv': round(float(b[k1 < k0].sum())),
                 'ny_tackning_inv': round(float(b[(a0 == 0) & (a1 > 0)].sum())),
                 'forlorad_tackning_inv': round(float(b[(a0 > 0) & (a1 == 0)].sum())),
                 'fler_avg_inv': round(float(b[a1 > a0].sum())), 'farre_avg_inv': round(float(b[a1 < a0].sum()))}
-    h1 = hpl_med([('N', n0, norra['1'][0]), ('Ö', o0, o_ny)])
-    h2 = hpl_med([('N', n0, norra['2'][0]), ('Ö', o0, o_ny), ('V', v0, v_ny)])
-    nm = lambda seq: [H.loc[s, 'namn'] for s in seq]
 
-    def rad(nt, tt, mon1, h, extra):
-        return {'fordon': nt['fordon'], 'fler_fordon': nt['fordon'] - nt0['fordon'],
-                'fordonskm_vardag': round(nt['km'] - nt0['km'], 1),
-                'fordonskm_ar': int(round((nt['km'] - nt0['km']) * 250 + 5 * 52 * extra, -2)),
-                'omloppstid_h': nt['omloppstid_h'], 'vandningar_under_rek': nt['vandningar_under_rek'],
-                'min_vandtid': nt['min_vandtid'], **effekt(mon1), 'tackning': tack(h)}
+    nm = lambda seq: [H.loc[s, 'namn'] for s in seq]
     res = {'idag': {'fordon': nt0['fordon'], 'km': nt0['km']},
-           'norra_idag_min': round(tid(r_n0), 1), 'ostra_idag_min': round(tid(r_o0), 1),
-           'vastra_idag_min': round(tid(r_v0), 1),
-           'delta': {k: {'min_per_tur': round(v[0], 1), 'km_per_tur': round(v[1], 2)} for k, v in d.items()},
-           'kjell1': {'norra': nm(norra['1'][0]), 'norra_min': round(tid(norra['1'][1]), 1),
-                      'norra_km': round(langd(norra['1'][1]), 1), 'ostra': nm(o_ny),
-                      **rad(nt1, t1, m1, h1, d['N1'][1] + d['Ö'][1])},
-           'kjell2': {'norra': nm(norra['2'][0]), 'norra_min': round(tid(norra['2'][1]), 1),
-                      'norra_km': round(langd(norra['2'][1]), 1), 'vastra': nm(v_ny),
-                      **rad(nt2, t2, m2, h2, d['N2'][1] + d['Ö'][1] + d['V'][1])}}
-    i_jk = norra['1'][0].index(JKN)
-    res['kjell1']['centrum_jomala_kyrka_min'] = round(tid(norra['1'][1][:i_jk]), 1)
-    res['kjell2']['centrum_jomala_kyrka_min'] = round(tid(norra['2'][1][:norra['2'][0].index(JKN)]), 1)
-    res['kjell1']['centrum_maxinge_min'] = round(tid(norra['1'][1][:norra['1'][0].index(MX)]), 1)
-    res['kjell2']['centrum_maxinge_min'] = round(tid(norra['2'][1][:norra['2'][0].index(MX)]), 1)
-    res['norra_centrum_maxinge_idag_min'] = round(tid(r_n0[:n0.index(MX)]), 1)
-    po1, no1, u1, s1 = tidsoptimera(t1, pl0, kedja_vo=True)
-    po2, no2, u2, s2 = tidsoptimera(t2, pl0, kedja_vo=False)
-    for k, (no, st) in (('kjell1', (no1, s1)), ('kjell2', (no2, s2))):
-        res[k]['tider_justerade'] = {'fordon': no['fordon'], 'fler_fordon': no['fordon'] - nt0['fordon'],
-                                     'fordonskm_vardag': round(no['km'] - nt0['km'], 1),
-                                     'omloppstid_h': no['omloppstid_h'], 'min_vandtid': no['min_vandtid'],
-                                     'vandningar_under_rek': no['vandningar_under_rek'], 'forskjutning': st}
+           'kalibrering': {l: round(v, 3) for l, v in kal.items()},
+           'tidtabell_idag': {l: {'min': tt_tid[l], 'km': round(tt_km[l], 2)} for l in 'NÖV'},
+           'kjell_pm': KJELL_PM}
+    planer, turer_ = {}, {}
+    for k in sc:
+        tt = tt_for(k)
+        pl = O.bygg_omlopp(tt); nt = O.nyckeltal(pl)
+        linjer = {}
+        for l, d in D_[k].items():
+            for m, (dt, dk, rn) in d.items():
+                n_tur = int(((t.linje == l) & (t.monster == m)).sum())
+                namn = l if m == huvud[l] else f'{l} {nm(m)[1]}{" (skoltur)" if SKOLA in m else ""} ×{n_tur}'
+                if m == huvud[l] or (l == 'Ö' and SKOLA in m and m[1] == SKOLA and abs(dt) > 0.05 and
+                                     'Ö skola' not in linjer):
+                    key = l if m == huvud[l] else 'Ö skola'
+                    base = float(t[(t.linje == l) & (t.monster == m)].kortid.median())
+                    linjer[key] = {'tillagg_min': round(dt, 1), 'tillagg_km': round(dk, 2),
+                                   'tidtabell_min': round(base + dt, 1),
+                                   'km': round(float(t[(t.linje == l) & (t.monster == m)].km.median()) + dk, 1),
+                                   'turer_andrade': int(((tt.linje == l) & (tt.delta.abs() > 0.05)).sum())}
+        dkm = nt['km'] - nt0['km']
+        sat = sum(d[huvud[l]][1] for l, d in D_[k].items() if huvud[l] in d)
+        r = {'linjer': linjer, 'norra': nm(sc[k]['N'][tuple(n0)]),
+             'fordon': nt['fordon'], 'fler_fordon': nt['fordon'] - nt0['fordon'],
+             'fordonskm_vardag': round(dkm, 1), 'fordonskm_ar': int(round(dkm * 250 + 5 * 52 * sat, -2)),
+             'omloppstid_h': nt['omloppstid_h'], 'vandningar_under_rek': nt['vandningar_under_rek'],
+             'min_vandtid': nt['min_vandtid'], **effekt(nya_monster(k)), 'tackning': tack(k)}
+        if 'V' in sc[k]:
+            r['vastra'] = nm(sc[k]['V'][tuple(v0)])
+        ny = sc[k]['N'][tuple(n0)]
+        # restid i den nya tidtabellen (som nya_monster): dagens tid där sträckan finns, kalibrerad modell annars
+        mm = [m for m in nya_monster(k) if m['linje'] == 'N'][0]
+        cum = np.r_[0, np.cumsum(mm['akt'])]
+        r['centrum_jomala_kyrka_min'] = round(float(cum[ny.index(JKN)]), 1)
+        r['centrum_maxinge_min'] = round(float(cum[ny.index(MX)]), 1)
+        # justerade avgångstider: pröva kedjade Västra/Östra och begränsad förskjutning, välj färst fordon
+        alt = []
+        for kedja in (True, False):
+            po, no, u, st = tidsoptimera(tt, pl0, kedja_vo=kedja)
+            alt.append((no['fordon'], max(st['V']['max_min'], st['Ö']['max_min']), kedja, po, no, u, st))
+        # en kedja vars förskjutning växer under dagen (Västra + Östra längre än en timme) godtas inte
+        alt.sort(key=lambda x: (x[1] > MAX_SKIFT_VO + 0.05, x[0], x[1]))
+        r['tider_alternativ'] = [{'kedjade_vo': a[2], 'fordon': a[0], 'max_forskjutning_vo': a[1]} for a in alt]
+        _, _, kedja, po, no, u, st = alt[0]
+        r['tider_justerade'] = {'fordon': no['fordon'], 'fler_fordon': no['fordon'] - nt0['fordon'],
+                                'fordonskm_vardag': round(no['km'] - nt0['km'], 1), 'kedjade_vo': kedja,
+                                'omloppstid_h': no['omloppstid_h'], 'min_vandtid': no['min_vandtid'],
+                                'vandningar_under_rek': no['vandningar_under_rek'], 'forskjutning': st}
+        # känslighet: Kjells egna körtidstillägg
+        tk = tt_for(k, kjell=True)
+        alt_k = sorted(((x[1]['fordon'], max(x[3]['V']['max_min'], x[3]['Ö']['max_min']))
+                        for x in (tidsoptimera(tk, pl0, kedja_vo=kd) for kd in (True, False))),
+                       key=lambda a: (a[1] > MAX_SKIFT_VO + 0.05, a[0], a[1]))
+        r['med_kjells_tider'] = {'fordon_dagens_avgangstider': O.nyckeltal(O.bygg_omlopp(tk))['fordon'],
+                                 'fordon_justerade_tider': alt_k[0][0], 'max_forskjutning_vo': alt_k[0][1]}
+        res[k] = r; planer[k] = po; turer_[k] = u
+    res['norra_centrum_maxinge_idag_min'] = round(sum(nat.akt[p] for p in zip(n0[:n0.index(MX)], n0[1:n0.index(MX) + 1])), 1)
     json.dump(res, open(P / 'ua_kjell.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
-    return res, pl0, po1, po2, u1, u2
+    return res, pl0, planer, turer_
 
 
 def kedjeplan(ut):
@@ -327,55 +417,61 @@ def skisser():
         hpl(ax, (5.65, 12.6)); etikett(ax, (5.65, 12.6), 'Maxinge', dx=-0.35, ha='right')
         etikett(ax, (5.65, 14.0), 'Nya Godbyvägen', dx=-0.35, ha='right')
 
-    def ostra(ax):
+    def ostra(ax, skol):
+        """Östra ut via Godbyvägen – Vikingagränd – Hindersböle – Lemlandsvägen; skol: 'genvag' eller 'idag'."""
         linje(ax, [(5.95, 5.75), (6.25, 8.45), (7.05, 8.45), (7.05, 10.6), (7.45, 10.6), (7.6, 9.9), (7.7, 9.3),
                    (7.7, 8.45), (10.2, 8.45)], O_, 'en', z=4.3)
         full(ax, ['O_kalm', 'O_knut', 'O_hem', 'O_hem2'])
+        hpl(ax, (7.25, 10.6)); etikett(ax, (7.25, 10.6), 'Vikingagränd', dx=0.35, dy=0.3)
+        streck = dict(color=O_, lw=2.0, ls=(0, (2, 1.6)), zorder=4.35)
+        if skol == 'genvag':                     # Strandnäs skola och direkt upp på Godbyvägen
+            ax.plot([6.8, 6.8, 7.05], [8.45, 9.05, 9.05], **streck)
+        else:                                    # skolturerna som i dag: via skolan och Nabben direkt mot Kalmsta
+            ax.plot([6.8, 6.8, 7.0, 7.0], [8.45, 9.05, 9.05, 8.45], **streck)
+            ax.plot([7.05, 7.7], [8.45, 8.45], **streck)
+        return L(O_, 'Östra skolturer' + (' (som i dag)' if skol == 'idag' else ''), ls=(0, (2, 1.6)), lw=2)
 
     ut = []
-    for nr, titel in (('1', 'UA Kjell 1 – Norra till Jomala kyrkby via Polishuset (principskiss)'),
-                      ('2', 'UA Kjell 2 – Norra till Jomala kyrkby via Nabben, Västra via Polishuset (principskiss)')):
+    titlar = {'1': 'UA Kjell 1 – Norra till Jomala kyrkby via Polishuset (principskiss)',
+              '2': 'UA Kjell 2 – Norra till Jomala kyrkby via Österleden, Västra ut via Polishuset (principskiss)',
+              '3': 'UA Kjell 3 – som Kjell 2, Östras skolturer som i dag (principskiss)'}
+    for nr, titel in titlar.items():
         fig, ax = ny_skiss(titel, ylim=(-1.4, 16.2), figsize=(8.2, 12.6))
-        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr == '2' else []), maxinge=False, andpunkter='VÖSJ',
-            sviby=(3.1, 12.95))
-        ostra(ax)
+        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr != '1' else []), maxinge=False,
+            andpunkter='VÖSJ', sviby=(3.1, 12.95))
+        h_skol = ostra(ax, 'idag' if nr == '3' else 'genvag')
         if nr == '1':
             jomala(ax, [(5.65, 5.75), (5.65, 8.1), (6.6, 8.6)])
-            hnd = [L(N_, 'Norra'), L(O_, 'Östra')]
         else:
             jomala(ax, [(6.15, 5.75), (6.45, 8.3), (6.6, 8.6)])
-            linje(ax, [(5.05, 5.75), (4.45, 6.9), (4.45, 8.45)], V_, 'en', z=4.2)              # Västra ut som i dag
-            linje(ax, [(4.45, 8.45), (5.25, 8.45), (5.25, 6.2), (5.45, 5.75)], V_, 'en', z=4.25)  # in via Polishuset
+            etikett(ax, (6.35, 7.2), 'Österleden', dx=0.3)
+            linje(ax, [(5.6, 5.75), (5.6, 8.0), (5.1, 8.45), (4.45, 8.45)], V_, 'en', z=4.25)   # ut via Polishuset
+            linje(ax, [(4.45, 8.45), (4.45, 6.9), (5.05, 5.75)], V_, 'en', z=4.2)               # hem som i dag
             full(ax, ['V_sviby', 'V_mockelo', 'V_slinga'])
-            etikett(ax, (5.25, 7.3), 'Polishuset', dx=0.3)
-            hnd = [L(N_, 'Norra'), L(O_, 'Östra'), L(V_, 'Västra')]
-        ax.scatter([6.15], [10.2], s=120, marker='X', color='#55534e', edgecolor='white', lw=0.8, zorder=14)
-        hnd.append(Line2D([], [], marker='X', ls='', color='#55534e', markeredgecolor='white', markersize=9,
-                          label='Vikingagränd utgår'))
-        ut.append(spara(fig, ax, hnd, f'skiss_kjell{nr}.png'))
+            hpl(ax, (5.6, 7.0)); etikett(ax, (5.6, 7.0), 'Polishuset', dx=-0.3, ha='right', dy=0.0)
+        ut.append(spara(fig, ax, [h_skol], f'skiss_kjell{nr}.png'))
     return ut
 
 
-def omloppsfigur(pl0, pl1, pl2, t1, t2):
+def omloppsfigur(pl0, planer, turer_):
     import b4_omlopp as O
-    fig, axs = plt.subplots(3, 1, figsize=(11.4, 9.0), gridspec_kw={'height_ratios': [5, 5, 6]})
+    fig, axs = plt.subplots(4, 1, figsize=(11.4, 12.0), gridspec_kw={'height_ratios': [5, 6, 6, 5]})
     O.rita_omlopp(axs[0], pl0, titel='I dag – 5 bussar', t0=6 * 60 + 10)
-    andr = lambda tt: set(tt.loc[tt.delta > 0, 'trip_id'])
-    O.rita_omlopp(axs[1], pl1.assign(omlopp=np.nan),
-                  titel=f'UA Kjell 1, justerade avgångstider: {pl1.buss.nunique()} bussar', andrade=andr(t1),
-                  t0=6 * 60 + 10)
-    O.rita_omlopp(axs[2], pl2.assign(omlopp=np.nan),
-                  titel=f'UA Kjell 2, justerade avgångstider: {pl2.buss.nunique()} bussar', andrade=andr(t2),
-                  t0=6 * 60 + 10)
+    andr = lambda tt: set(tt.loc[tt.delta.abs() > 0.05, 'trip_id'])
+    for ax, nr in zip(axs[1:], '123'):
+        pl = planer['kjell' + nr]
+        O.rita_omlopp(ax, pl.assign(omlopp=np.nan),
+                      titel=f'UA Kjell {nr}, justerade avgångstider: {pl.buss.nunique()} bussar',
+                      andrade=andr(turer_['kjell' + nr]), t0=6 * 60 + 10)
     O.omlopp_forklaring(fig, extra=[Patch(facecolor='none', edgecolor='#1f1f1e', ls=(0, (1, 1)),
                                           label='Avgår senare än i dag')])
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     ut = C.KARTOR / 'kjell_omlopp.png'
     K.fullnamn_fig(fig); fig.savefig(ut, dpi=200, bbox_inches='tight'); plt.close(fig)
     return ut
 
 
 if __name__ == '__main__':
-    r, pl0, pl1, pl2, t1, t2 = berakna()
-    print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
-    print(skisser()); print(omloppsfigur(pl0, pl1, pl2, t1, t2))
+    r, pl0, planer, turer_ = berakna()
+    print(json.dumps({k: v for k, v in r.items()}, ensure_ascii=False, indent=1, default=float))
+    print(skisser()); print(omloppsfigur(pl0, planer, turer_))

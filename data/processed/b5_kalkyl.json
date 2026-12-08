@@ -229,25 +229,37 @@
    "scenario": "K1",
    "namn": "UA Kjell 1 Norra till Jomala kyrkby via Polishuset",
    "huvudalternativ": false,
-   "fordon": 5,
-   "delta_fordon": 0,
-   "fordonskm_vardag": 1429.9,
-   "delta_km_vardag": 142.9,
-   "delta_km_ar": 37500,
+   "fordon": 6,
+   "delta_fordon": 1,
+   "fordonskm_vardag": 1421.7,
+   "delta_km_vardag": 134.7,
+   "delta_km_ar": 35400,
    "ny_tackning_inv": 0,
-   "battre_inv": 658
+   "battre_inv": 885
   },
   {
    "scenario": "K2",
-   "namn": "UA Kjell 2 Norra via Nabben, Västra via Polishuset",
+   "namn": "UA Kjell 2 Norra via Österleden, Västra ut via Polishuset",
    "huvudalternativ": false,
    "fordon": 6,
    "delta_fordon": 1,
-   "fordonskm_vardag": 1485.3,
-   "delta_km_vardag": 198.3,
-   "delta_km_ar": 52000,
+   "fordonskm_vardag": 1425.5,
+   "delta_km_vardag": 138.5,
+   "delta_km_ar": 36400,
    "ny_tackning_inv": 0,
-   "battre_inv": 908
+   "battre_inv": 1065
+  },
+  {
+   "scenario": "K3",
+   "namn": "UA Kjell 3 som Kjell 2, Östras skolturer som i dag",
+   "huvudalternativ": false,
+   "fordon": 5,
+   "delta_fordon": 0,
+   "fordonskm_vardag": 1410.4,
+   "delta_km_vardag": 123.4,
+   "delta_km_ar": 32600,
+   "ny_tackning_inv": 0,
+   "battre_inv": 1021
   }
  ],
  "flyg_extraturer": [

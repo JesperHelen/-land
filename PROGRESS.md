@@ -364,3 +364,16 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
 - 2026-12-08: Principskisserna (UA 1–8 och UA Kjell 1–2) visar nu hela nätet som dagens principskiss: alla linjer i
   sina färger med körriktning, ändpunkter med bokstav och Östras skolturer – inget nedtonat (beställaren). UA:ts
   ändring ritas ovanpå; ny hållplats = stjärna, utgår = kryss. Teckenförklaringen listar alla linjer.
+- 2026-12-08: UA Kjell 1–3 enligt beställarens PM "Att nå Jomala kyrkby" (åtgärd 1–3). Kjell 3 ny (= åtgärd 1+2+3:
+  Östras fem skolturer som i dag). Rättat: Västra i Kjell 2/3 kör UT via Polishuset – Vedhuggsvägen – Sjukhuset – Sviby
+  bro och hem som i dag (tidigare in via Polishuset, +7,2 min – fel), Norra i Kjell 2/3 kör Österleden direkt (utan
+  Nabben), Vikingagränd behålls (Östra), Östras skolturer i Kjell 1/2 kör från skolan direkt upp på Godbyvägen.
+  Körtidstillägg nu = modell(ny sträckning) − modell(ersatt sträckning), OSRM per hållplatspar (kortaste av
+  riktningsvarianterna, cache data/interim/ua_kjell_osrm.json), stadsdelsträckor kalibrerade per linje mot
+  tidtabellen (Norra 0,68, Östra 0,83, Västra 0,90), landsväg norr om Bo-Bil okalibrerad. Tidigare svans från
+  b4_ua3_slinga (jämn hastighet) underskattade Sjukhuset – Centrum.
+  Jämförelse med beställaren: Norra 32,8/30,8 min (beställaren 30/28), Östra 30,6 (28), Västra 29,2 (28); längder
+  stämmer (Östra +3,3 km mot 1,9). Justerade tider (Västra/Östra högst 15 min senare, glidande kedja godtas inte):
+  Kjell 1 och 2 = 6 fordon, Kjell 3 = 5 fordon (18 korta vändningar). Med beställarens körtider: 5 fordon alla,
+  Kjell 3 även med dagens avgångstider. B4 4.11, PM 3.10, B5 (rad K3) uppdaterade; principskiss Kjell 3;
+  "övriga linjer nedtonade" borttaget ur skisstexterna.

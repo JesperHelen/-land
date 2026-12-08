@@ -3,28 +3,107 @@
   "fordon": 5,
   "km": 1287.0
  },
- "norra_idag_min": 25.2,
- "ostra_idag_min": 23.4,
- "vastra_idag_min": 26.0,
- "delta": {
-  "N1": {
-   "min_per_tur": 6.7,
-   "km_per_tur": 3.95
-  },
-  "N2": {
-   "min_per_tur": 6.7,
-   "km_per_tur": 4.58
+ "kalibrering": {
+  "N": 0.683,
+  "Ö": 0.827,
+  "V": 0.903
+ },
+ "tidtabell_idag": {
+  "N": {
+   "min": 26.0,
+   "km": 11.66
   },
   "Ö": {
-   "min_per_tur": 6.3,
-   "km_per_tur": 2.79
+   "min": 23.0,
+   "km": 14.27
   },
   "V": {
-   "min_per_tur": 7.2,
-   "km_per_tur": 2.08
+   "min": 27.0,
+   "km": 12.8
+  }
+ },
+ "kjell_pm": {
+  "idag": {
+   "N": [
+    26,
+    12.1
+   ],
+   "S": [
+    23,
+    9.9
+   ],
+   "V": [
+    27,
+    13.1
+   ],
+   "Ö": [
+    23,
+    12.9
+   ]
+  },
+  "kjell1": {
+   "N": [
+    30,
+    15.1
+   ],
+   "Ö": [
+    28,
+    14.8
+   ]
+  },
+  "kjell2": {
+   "N": [
+    28,
+    14.9
+   ],
+   "V": [
+    28,
+    13.2
+   ],
+   "Ö": [
+    28,
+    14.8
+   ]
+  },
+  "kjell3": {
+   "N": [
+    28,
+    14.9
+   ],
+   "V": [
+    28,
+    13.2
+   ],
+   "Ö": [
+    28,
+    14.8
+   ]
   }
  },
  "kjell1": {
+  "linjer": {
+   "N": {
+    "tillagg_min": 6.8,
+    "tillagg_km": 3.22,
+    "tidtabell_min": 32.8,
+    "km": 14.9,
+    "turer_andrade": 22
+   },
+   "Ö skola": {
+    "tillagg_min": 7.3,
+    "tillagg_km": 2.98,
+    "tidtabell_min": 35.3,
+    "km": 17.3,
+    "turer_andrade": 20
+   },
+   "Ö": {
+    "tillagg_min": 7.6,
+    "tillagg_km": 3.25,
+    "tidtabell_min": 30.6,
+    "km": 17.5,
+    "turer_andrade": 20
+   }
+  },
   "norra": [
    "Centrum, Nygatan",
    "Polishuset",
@@ -58,60 +137,46 @@
    "Ålands lyceum",
    "Centrum, Nygatan"
   ],
-  "norra_min": 31.8,
-  "norra_km": 15.6,
-  "ostra": [
-   "Centrum, Nygatan",
-   "Nabben",
-   "Bolstavägen",
-   "Lillåkersvägen",
-   "Högbackagatan",
-   "Backebergs sportfält",
-   "Hindersbölevägen",
-   "Örtvägen",
-   "Lemlandsvägen",
-   "Kalmsta",
-   "Solberget",
-   "Österkullagatan",
-   "Kalmarnäs vändplan",
-   "Österkullagatan",
-   "Solberget södra",
-   "Kalmsta",
-   "Nabben",
-   "Sjukhuset",
-   "Västra macken",
-   "Tekniska verken",
-   "Ålandsplan",
-   "Savoy",
-   "Centrum, Nygatan"
-  ],
   "fordon": 7,
   "fler_fordon": 2,
-  "fordonskm_vardag": 142.9,
-  "fordonskm_ar": 37500,
-  "omloppstid_h": 74.87,
+  "fordonskm_vardag": 134.7,
+  "fordonskm_ar": 35400,
+  "omloppstid_h": 78.47,
   "vandningar_under_rek": 2,
-  "min_vandtid": 0.7,
-  "resenarsminuter_vardag": 447.0,
-  "resor_kortare_vardag": 25.0,
-  "resor_langre_vardag": 74.0,
+  "min_vandtid": 1.0,
+  "resenarsminuter_vardag": 524.0,
+  "resor_kortare_vardag": 21.0,
+  "resor_langre_vardag": 82.0,
   "tackning": {
-   "battre_klass_inv": 658,
-   "samre_klass_inv": 461,
+   "battre_klass_inv": 885,
+   "samre_klass_inv": 438,
    "ny_tackning_inv": 0,
-   "forlorad_tackning_inv": 23,
-   "fler_avg_inv": 814,
-   "farre_avg_inv": 1107
+   "forlorad_tackning_inv": 0,
+   "fler_avg_inv": 1048,
+   "farre_avg_inv": 1110
   },
-  "centrum_jomala_kyrka_min": 13.4,
-  "centrum_maxinge_min": 20.4,
+  "centrum_jomala_kyrka_min": 11.0,
+  "centrum_maxinge_min": 16.5,
+  "tider_alternativ": [
+   {
+    "kedjade_vo": false,
+    "fordon": 6,
+    "max_forskjutning_vo": 13.9
+   },
+   {
+    "kedjade_vo": true,
+    "fordon": 5,
+    "max_forskjutning_vo": 39.0
+   }
+  ],
   "tider_justerade": {
-   "fordon": 5,
-   "fler_fordon": 0,
-   "fordonskm_vardag": 142.9,
-   "omloppstid_h": 62.55,
+   "fordon": 6,
+   "fler_fordon": 1,
+   "fordonskm_vardag": 134.7,
+   "kedjade_vo": false,
+   "omloppstid_h": 72.1,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 2,
+   "vandningar_under_rek": 5,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -120,18 +185,18 @@
     },
     "S": {
      "turer_flyttade": 21,
-     "medel_min": 4.7,
-     "max_min": 4.7
+     "medel_min": 4.8,
+     "max_min": 4.8
     },
     "V": {
-     "turer_flyttade": 19,
-     "medel_min": 16.0,
-     "max_min": 25.8
+     "turer_flyttade": 3,
+     "medel_min": 7.2,
+     "max_min": 13.9
     },
     "Ö": {
-     "turer_flyttade": 18,
-     "medel_min": 14.6,
-     "max_min": 24.4
+     "turer_flyttade": 5,
+     "medel_min": 5.0,
+     "max_min": 12.9
     },
     "J": {
      "turer_flyttade": 0,
@@ -139,12 +204,46 @@
      "max_min": 0.0
     }
    }
+  },
+  "med_kjells_tider": {
+   "fordon_dagens_avgangstider": 7,
+   "fordon_justerade_tider": 5,
+   "max_forskjutning_vo": 4.0
   }
  },
  "kjell2": {
+  "linjer": {
+   "N": {
+    "tillagg_min": 4.8,
+    "tillagg_km": 3.0,
+    "tidtabell_min": 30.8,
+    "km": 14.7,
+    "turer_andrade": 22
+   },
+   "Ö skola": {
+    "tillagg_min": 7.3,
+    "tillagg_km": 2.98,
+    "tidtabell_min": 35.3,
+    "km": 17.3,
+    "turer_andrade": 20
+   },
+   "Ö": {
+    "tillagg_min": 7.6,
+    "tillagg_km": 3.25,
+    "tidtabell_min": 30.6,
+    "km": 17.5,
+    "turer_andrade": 20
+   },
+   "V": {
+    "tillagg_min": 2.2,
+    "tillagg_km": 0.43,
+    "tidtabell_min": 29.2,
+    "km": 13.2,
+    "turer_andrade": 20
+   }
+  },
   "norra": [
    "Centrum, Nygatan",
-   "Nabben",
    "Strandnäs hotell",
    "Bo-Bil",
    "Dalkarbyvägen vsk.",
@@ -171,13 +270,32 @@
    "Ålands lyceum",
    "Centrum, Nygatan"
   ],
-  "norra_min": 31.9,
-  "norra_km": 16.2,
+  "fordon": 7,
+  "fler_fordon": 2,
+  "fordonskm_vardag": 138.5,
+  "fordonskm_ar": 36400,
+  "omloppstid_h": 78.38,
+  "vandningar_under_rek": 3,
+  "min_vandtid": 0.8,
+  "resenarsminuter_vardag": 562.0,
+  "resor_kortare_vardag": 24.0,
+  "resor_langre_vardag": 98.0,
+  "tackning": {
+   "battre_klass_inv": 1065,
+   "samre_klass_inv": 451,
+   "ny_tackning_inv": 0,
+   "forlorad_tackning_inv": 0,
+   "fler_avg_inv": 1391,
+   "farre_avg_inv": 1419
+  },
   "vastra": [
    "Centrum, Nygatan",
-   "Ålandsplan",
-   "Tekniska verken",
-   "Västra macken",
+   "Polishuset",
+   "Strandgränd",
+   "Hotell & Restaurangskolan",
+   "Musikinstitutet",
+   "Vedhuggsvägen",
+   "Sjukhuset",
    "Sviby bro",
    "Lönnhagsvägen",
    "Norrgårdsvägen",
@@ -193,42 +311,33 @@
    "Kasbrinken",
    "Åsvägen",
    "Västra macken",
-   "Sjukhuset",
-   "Doktorsvägen 1A",
-   "Vedhuggsvägen",
-   "Musikinstitutet",
-   "Hotell & Restaurangskolan",
-   "Strandgränd",
-   "Polishuset",
+   "Tekniska verken",
+   "Ålandsplan",
+   "Savoy",
    "Centrum, Nygatan"
   ],
-  "fordon": 8,
-  "fler_fordon": 3,
-  "fordonskm_vardag": 198.3,
-  "fordonskm_ar": 52000,
-  "omloppstid_h": 87.31,
-  "vandningar_under_rek": 2,
-  "min_vandtid": 0.7,
-  "resenarsminuter_vardag": 522.0,
-  "resor_kortare_vardag": 28.0,
-  "resor_langre_vardag": 90.0,
-  "tackning": {
-   "battre_klass_inv": 908,
-   "samre_klass_inv": 116,
-   "ny_tackning_inv": 0,
-   "forlorad_tackning_inv": 23,
-   "fler_avg_inv": 1364,
-   "farre_avg_inv": 935
-  },
-  "centrum_jomala_kyrka_min": 13.4,
-  "centrum_maxinge_min": 20.5,
+  "centrum_jomala_kyrka_min": 9.6,
+  "centrum_maxinge_min": 14.8,
+  "tider_alternativ": [
+   {
+    "kedjade_vo": false,
+    "fordon": 6,
+    "max_forskjutning_vo": 13.9
+   },
+   {
+    "kedjade_vo": true,
+    "fordon": 5,
+    "max_forskjutning_vo": 61.4
+   }
+  ],
   "tider_justerade": {
    "fordon": 6,
    "fler_fordon": 1,
-   "fordonskm_vardag": 198.3,
-   "omloppstid_h": 73.84,
+   "fordonskm_vardag": 138.5,
+   "kedjade_vo": false,
+   "omloppstid_h": 73.05,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 8,
+   "vandningar_under_rek": 9,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -237,18 +346,18 @@
     },
     "S": {
      "turer_flyttade": 21,
-     "medel_min": 4.7,
-     "max_min": 4.7
+     "medel_min": 2.8,
+     "max_min": 2.8
     },
     "V": {
-     "turer_flyttade": 3,
-     "medel_min": 6.8,
-     "max_min": 11.7
+     "turer_flyttade": 4,
+     "medel_min": 6.7,
+     "max_min": 13.9
     },
     "Ö": {
      "turer_flyttade": 14,
-     "medel_min": 5.3,
-     "max_min": 7.5
+     "medel_min": 2.1,
+     "max_min": 6.7
     },
     "J": {
      "turer_flyttade": 0,
@@ -256,6 +365,165 @@
      "max_min": 0.0
     }
    }
+  },
+  "med_kjells_tider": {
+   "fordon_dagens_avgangstider": 6,
+   "fordon_justerade_tider": 5,
+   "max_forskjutning_vo": 4.0
+  }
+ },
+ "kjell3": {
+  "linjer": {
+   "N": {
+    "tillagg_min": 4.8,
+    "tillagg_km": 3.0,
+    "tidtabell_min": 30.8,
+    "km": 14.7,
+    "turer_andrade": 22
+   },
+   "Ö": {
+    "tillagg_min": 7.6,
+    "tillagg_km": 3.25,
+    "tidtabell_min": 30.6,
+    "km": 17.5,
+    "turer_andrade": 15
+   },
+   "V": {
+    "tillagg_min": 2.2,
+    "tillagg_km": 0.43,
+    "tidtabell_min": 29.2,
+    "km": 13.2,
+    "turer_andrade": 20
+   }
+  },
+  "norra": [
+   "Centrum, Nygatan",
+   "Strandnäs hotell",
+   "Bo-Bil",
+   "Dalkarbyvägen vsk.",
+   "Vikingahallen",
+   "Jomala församlingshem",
+   "Jomala kyrka",
+   "Jomala kyrka",
+   "Jomala församlingshem",
+   "Vikingahallen",
+   "Maxinge",
+   "Hjortronstigen",
+   "Uppgårdsvägen 10",
+   "Doktorsvägen 1B/1C",
+   "Doktorsvägen 1A",
+   "Sjukhuset",
+   "Stenhuggarvägen",
+   "Cedersvägen",
+   "Klintvägen",
+   "Elverksgatan",
+   "Räddningsverket",
+   "Yrkesgymnasiet",
+   "Idrottsgården",
+   "Norragatan",
+   "Ålands lyceum",
+   "Centrum, Nygatan"
+  ],
+  "fordon": 7,
+  "fler_fordon": 2,
+  "fordonskm_vardag": 123.4,
+  "fordonskm_ar": 32600,
+  "omloppstid_h": 78.87,
+  "vandningar_under_rek": 2,
+  "min_vandtid": 0.8,
+  "resenarsminuter_vardag": 392.0,
+  "resor_kortare_vardag": 23.0,
+  "resor_langre_vardag": 89.0,
+  "tackning": {
+   "battre_klass_inv": 1021,
+   "samre_klass_inv": 451,
+   "ny_tackning_inv": 0,
+   "forlorad_tackning_inv": 0,
+   "fler_avg_inv": 1391,
+   "farre_avg_inv": 1417
+  },
+  "vastra": [
+   "Centrum, Nygatan",
+   "Polishuset",
+   "Strandgränd",
+   "Hotell & Restaurangskolan",
+   "Musikinstitutet",
+   "Vedhuggsvägen",
+   "Sjukhuset",
+   "Sviby bro",
+   "Lönnhagsvägen",
+   "Norrgårdsvägen",
+   "Möckelö Strand",
+   "Norrgårdsvägen",
+   "Lönnhagsvägen",
+   "Posten",
+   "Källarvägen",
+   "Dalkullavägen",
+   "Kasbergsvägen",
+   "Länsmansgränd",
+   "Åbrinken",
+   "Kasbrinken",
+   "Åsvägen",
+   "Västra macken",
+   "Tekniska verken",
+   "Ålandsplan",
+   "Savoy",
+   "Centrum, Nygatan"
+  ],
+  "centrum_jomala_kyrka_min": 9.6,
+  "centrum_maxinge_min": 14.8,
+  "tider_alternativ": [
+   {
+    "kedjade_vo": false,
+    "fordon": 5,
+    "max_forskjutning_vo": 13.6
+   },
+   {
+    "kedjade_vo": true,
+    "fordon": 5,
+    "max_forskjutning_vo": 33.9
+   }
+  ],
+  "tider_justerade": {
+   "fordon": 5,
+   "fler_fordon": 0,
+   "fordonskm_vardag": 123.4,
+   "kedjade_vo": false,
+   "omloppstid_h": 64.23,
+   "min_vandtid": 1.0,
+   "vandningar_under_rek": 18,
+   "forskjutning": {
+    "N": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    },
+    "S": {
+     "turer_flyttade": 21,
+     "medel_min": 2.8,
+     "max_min": 2.8
+    },
+    "V": {
+     "turer_flyttade": 14,
+     "medel_min": 3.4,
+     "max_min": 7.4
+    },
+    "Ö": {
+     "turer_flyttade": 16,
+     "medel_min": 6.4,
+     "max_min": 13.6
+    },
+    "J": {
+     "turer_flyttade": 0,
+     "medel_min": 0.0,
+     "max_min": 0.0
+    }
+   }
+  },
+  "med_kjells_tider": {
+   "fordon_dagens_avgangstider": 5,
+   "fordon_justerade_tider": 5,
+   "max_forskjutning_vo": 3.0
   }
  },
  "norra_centrum_maxinge_idag_min": 8.0

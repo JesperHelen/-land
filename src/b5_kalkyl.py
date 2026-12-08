@@ -56,7 +56,7 @@ KORT_FIG = {'1a': 'UA 1a alla turer', '1a_ryms': 'UA 1a dagens tidtabell', '1a_V
             '4_VO_sol': 'UA 4 + Solberget indragen', '4_Y': 'UA 4Y flygturerna',
             EXTRA: 'UA 4 extra turer för flygen', '5': 'UA 5 ★ Västra + Östra', '5_ryms': 'UA 5 dagens drift', '6': 'UA 6 Norra båda riktningar', '7': 'UA 7 kväll: Norra båda håll', '8A': 'UA 8A Jomalapendeln',
             '8B': 'UA 8B Jomalapendeln + Vesterkalmare',
-            'K1': 'UA Kjell 1', 'K2': 'UA Kjell 2',
+            'K1': 'UA Kjell 1', 'K2': 'UA Kjell 2', 'K3': 'UA Kjell 3',
             '5_N': 'UA 5 bara Norra rakt på'}
 
 
@@ -107,10 +107,11 @@ def main():
                           'delta_km_vardag': u8[x]['fordonskm_vardag'], 'delta_km_ar': u8[x]['fordonskm_ar'],
                           'ny_tackning_inv': u8[x]['tackning_kyrkbyn']['invanare_utan_stadsbuss_idag'],
                           'battre_inv': u8[x]['tackning_kyrkbyn']['invanare_battre_klass']})
-    if (P / 'ua_kjell.json').exists():                     # UA Kjell 1 och 2 (beställarens förslag för Jomala)
+    if (P / 'ua_kjell.json').exists():                     # UA Kjell 1–3 (beställarens förslag för Jomala)
         uk = json.load(open(P / 'ua_kjell.json', encoding='utf-8'))
         for sid, x, namn in (('K1', 'kjell1', 'UA Kjell 1 Norra till Jomala kyrkby via Polishuset'),
-                             ('K2', 'kjell2', 'UA Kjell 2 Norra via Nabben, Västra via Polishuset')):
+                             ('K2', 'kjell2', 'UA Kjell 2 Norra via Österleden, Västra ut via Polishuset'),
+                             ('K3', 'kjell3', 'UA Kjell 3 som Kjell 2, Östras skolturer som i dag')):
             rader.append({'scenario': sid, 'namn': namn, 'huvudalternativ': False,
                           'fordon': uk[x]['tider_justerade']['fordon'],
                           'delta_fordon': uk[x]['tider_justerade']['fler_fordon'],
@@ -133,7 +134,7 @@ def main():
 
 
 def figur(df):
-    ordning = ['1a', '1a_ryms', '1a_VO', '1b', '2', '3', '4', '4_VO', '4_VO_sol', '4_Y', EXTRA, '5', '5_ryms', '5_N', '6', '7', '8A', '8B', 'K1', 'K2']
+    ordning = ['1a', '1a_ryms', '1a_VO', '1b', '2', '3', '4', '4_VO', '4_VO_sol', '4_Y', EXTRA, '5', '5_ryms', '5_N', '6', '7', '8A', '8B', 'K1', 'K2', 'K3']
     ordning = [o for o in ordning if o in set(df.scenario)]
     d = df.set_index('scenario').loc[ordning]
     fig, ax = plt.subplots(figsize=(8.6, 6.2))
