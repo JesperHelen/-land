@@ -346,3 +346,10 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
 - 2026-12-08: Principskisser per UA (src/ua_principskisser.py → output/kartor/skiss_ua1–8.png) i samma stil som
   a0_principskiss: dagens nät nedtonat, UA:ts ändring i linjefärg med körriktning, ny hållplats = stjärna, utgår =
   kryss. Inlagda först i varje UA-avsnitt i B4 (4.2–4.10) och PM (3.1–3.9).
+- 2026-12-08: UA Kjell 1 och 2 – beställarens förslag A och B ur Excelfilen "Förslag Jomala" (src/ua_kjell.py).
+  Norra Godbyvägen norrut via Bo-Bil till Jomala kyrkby och tillbaka Nya Godbyvägen – Maxinge – Doktorsvägen –
+  Sjukhuset; Östra tar Hindersböleslingan; Vikingagränd utgår. Kjell 1: Norra ut via Polishuset. Kjell 2: Norra ut
+  via Nabben, Västra in via Polishuset. Norra 32 min (+6,7), Östra +6,3, Västra +7,2 (K2). Pulsen bryts: K1 7 fordon,
+  +143 fordonskm/vardag, restid +447; K2 8 fordon, +198, restid +522. Principskisser skiss_kjell1–2 (samma format som
+  dagens skiss), omlopp kjell_omlopp.png. B4 4.11 (4.12–4.14 omnumrerade), PM 3.10 + slutsats 13, B5.
+  Principskissmodulen: bas() tar maxinge/sviby-parametrar.

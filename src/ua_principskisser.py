@@ -61,7 +61,7 @@ def ny_skiss(titel, ylim=(-1.4, 13.6), figsize=(8.2, 10.6)):
     return fig, ax
 
 
-def bas(ax, utan=(), etiketter=True):
+def bas(ax, utan=(), etiketter=True, maxinge=True, sviby=(4.3, 12.95)):
     """Dagens nät nedtonat (utan körriktning), utom nycklarna i utan."""
     for k, (l, pts, _, z) in BAS.items():
         if k not in utan:
@@ -71,9 +71,10 @@ def bas(ax, utan=(), etiketter=True):
     hpl(ax, (5.6, 5.5), stor=True); etikett(ax, (5.6, 5.5), 'Centrum', dx=0.55)
     for n, (xy, dx, dy, ha) in HPL.items():
         hpl(ax, xy); etikett(ax, xy, n, dx=dx, dy=dy, ha=ha)
-    etikett(ax, (4.3, 12.4), 'Sviby', dy=0.55, ha='center')
+    etikett(ax, sviby, 'Sviby', ha='center')
     etikett(ax, (0.8, 6.2), 'Möckelö', dx=0.45)
-    etikett(ax, (5.65, 12.6), 'Maxinge', dx=0.45)
+    if maxinge:
+        etikett(ax, (5.65, 12.6), 'Maxinge', dx=0.45)
     etikett(ax, (10.2, 6.2), 'Kalmarnäs', dx=-0.45, ha='right')
 
 

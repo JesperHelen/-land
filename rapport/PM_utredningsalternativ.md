@@ -40,6 +40,8 @@ Linjerna och utredningsalternativens körvägar följer gatunätet (OSRM, OpenSt
 | **UA 6 – Linje Norra i båda riktningarna** (kräver extra buss) | Norra även moturs, var 30:e minut | 22 turer till | Restid −164 resenärsmin. per vardag; 888 inv. får minst 30 avg./vardag | +257 km, ja (+1 fordon) | – |
 | **UA 7 – Kvällstrafik efter efterfrågan** | Norra åt båda hållen efter kl. 18 i stället för Västra | 3 turer flyttas | Restid −16 resenärsmin. per kväll; cirka 4 Västra-resenärer per kväll får anropsstyrd resa | −3 km, nej | – |
 | **UA 8 – Jomalapendeln** (kräver extra buss) | Pendel Centrum – Maxinge – Jomala kyrkby varje halvtimme (25,9 min) | 30 turer | Kyrkbyn 29 → 59 avg./vardag, 12 min till centrum; restid −69 resenärsmin. per vardag | +424 km, ja (+1 fordon) | – |
+| **UA Kjell 1 – Norra till Jomala kyrkby via Polishuset** (kräver extra bussar) | Norra via kyrkbyn, Östra via Hindersböle | Alla turer | Restid +447 resenärsmin. per vardag; 658 / 461 inv. bättre / sämre | +143 km, ja (+2 fordon) | – |
+| **UA Kjell 2 – Norra till Jomala kyrkby via Nabben, Västra via Polishuset** (kräver extra bussar) | Som Kjell 1, Västra in via Polishuset | Alla turer | Restid +522 resenärsmin. per vardag; 908 / 116 inv. bättre / sämre | +198 km, ja (+3 fordon) | – |
 
 I UA 1a, 1b och 4 kör samma fyra Västra-turer som i dag, eftersom deras varv saknar marginal i operatörens omlopp:
 
@@ -190,6 +192,8 @@ varje stapel en tur.*
 | UA 6 – Linje Norra i båda riktningarna (kräver extra buss) | – | Kräver ett extra fordon (22 turer moturs) | 888 inv. får minst 30 avg./vardag; restid −164 resenärsmin. per vardag | +257 km, +1 fordon |
 | UA 7 – Kvällstrafik efter efterfrågan | – | ★ Ryms; omlopp 208 kör Östra/Norra moturs efter kl. 18 | Restid −16 resenärsmin. per kväll; cirka 4 Västra-resenärer per kväll får anropsstyrd resa | −3 km, inga fler fordon |
 | UA 8 – Jomalapendeln (kräver extra buss) | 25,9 min per tur | En buss kör pendeln varje halvtimme (6 bussar) | Kyrkbyn 252 inv. 29 → 59 avg./vardag; restid −69 resenärsmin. per vardag | +424 km, +1 fordon (B via Vesterkalmare +460 km, +1) |
+| UA Kjell 1 – Norra till Jomala kyrkby via Polishuset (kräver extra bussar) | Norra +6,7, Östra +6,3 min | Kräver 7 bussar | 658 / 461; restid +447 resenärsmin. per vardag | +143 km, +2 fordon |
+| UA Kjell 2 – Norra till Jomala kyrkby via Nabben, Västra via Polishuset (kräver extra bussar) | Norra +6,7, Östra +6,3, Västra +7,2 min | Kräver 8 bussar | 908 / 116; restid +522 resenärsmin. per vardag | +198 km, +3 fordon |
 
 ### 3.1 UA 1a och UA 1b – Möckelö Strand ny
 
@@ -799,6 +803,40 @@ landsbygdslinjerna.
 
 *Figur 10i. Omlopp i dag, med A och med B (P = Jomalapendeln).*
 
+### 3.10 UA Kjell 1 och 2 – beställarens förslag för Jomala (kräver extra bussar)
+
+**Introduktion.** Beställarens två skisser (Excelfilen "Förslag Jomala") låter linje Norra köra till Jomala kyrkby:
+Godbyvägen norrut via Bo-Bil och tillbaka på Nya Godbyvägen förbi Maxinge – Doktorsvägen – Sjukhuset. Norras slinga
+via Hindersböle tas över av Östra på väg ut mot Kalmsta, och Vikingagränd utgår. I UA Kjell 1 kör Norra som i dag ut
+via Polishuset. I UA Kjell 2 kör Norra ut via Nabben, och Västra tar över stråket Doktorsvägen – Polishuset på väg in
+till Centrum.
+
+![Principskiss UA Kjell 1](../output/kartor/skiss_kjell1.png)
+
+*Principskiss UA Kjell 1. Norra till Jomala kyrkby via Polishuset; Östra via Hindersböle.*
+
+![Principskiss UA Kjell 2](../output/kartor/skiss_kjell2.png)
+
+*Principskiss UA Kjell 2. Norra till Jomala kyrkby via Nabben; Västra in via Polishuset; Östra via Hindersböle.*
+
+**Resultat.**
+- **Körtid:** Norras varv blir cirka 32 i stället för 26 minuter, och Östra blir 6 minuter längre. I Kjell 2 blir
+  också Västra 7 minuter längre.
+- **Omlopp:** turerna hinner inte tillbaka till nästa avgång i halvtimmespulsen, så Kjell 1 kräver 7 bussar (+2) och
+  Kjell 2 8 bussar (+3).
+- **Kostnad:** +143 respektive +198 fordonskm per vardag.
+- **Restid:** cirka 450 respektive 520 resenärsminuter längre per vardag för dagens resenärer. Centrum – Maxinge tar
+  20 i stället för 8 minuter.
+- **Kyrkbyn:** Centrum – Jomala kyrka tar cirka 13 minuter med Norra.
+
+**Bedömning.** Förslagen ger kyrkbyn linje Norra men kräver två eller tre extra bussar och ger längre restid för
+dagens resenärer. För att rymmas måste Norras varv hållas under cirka 28 minuter och Östras under cirka 27.
+Jomalapendeln (UA 8) ger kyrkbyn halvtimmestrafik med en extra buss utan att ändra Norra och Östra.
+
+![UA Kjell, omlopp](../output/kartor/kjell_omlopp.png)
+
+*Figur 10j. Omlopp i dag och med UA Kjell 1 och 2.*
+
 ## 4 Systemeffekter
 
 Systemeffekterna redovisas för varje UA för sig (figur 11, 12 och 12b). Täckningen gäller invånarna i
@@ -885,9 +923,11 @@ lördagstrafiken.
 | UA 7 kvällstrafik: Norra åt båda hållen efter kl. 18 i stället för Västra | 5 | Nej | −3 | −900 |
 | UA 8A Jomalapendeln varje halvtimme (kräver extra buss) | 6 | **Ja, +1** | +424 | +113 300 |
 | UA 8B Jomalapendeln, varannan tur via Vesterkalmare (kräver extra buss) | 6 | **Ja, +1** | +460 | +122 900 |
+| UA Kjell 1 Norra till Jomala kyrkby via Polishuset (kräver extra bussar) | 7 | **Ja, +2** | +143 | +37 500 |
+| UA Kjell 2 Norra via Nabben, Västra via Polishuset (kräver extra bussar) | 8 | **Ja, +3** | +198 | +52 000 |
 
 Alla huvudalternativ ryms med dagens fem fordon. Bara de uteslutna driftformerna, där alla turer på linje Västra
-förlängs med dagens tidtabell, kräver ett sjätte fordon. UA 6 och UA 8 prövas utanför ramen och kräver ett extra fordon.
+förlängs med dagens tidtabell, kräver ett sjätte fordon. UA 6, UA 8 och UA Kjell prövas utanför ramen och kräver extra fordon.
 
 **Förlängningen av Norrgårdsvägen (UA 1b)** ger 19 fordonskm färre per vardag än UA 1a (cirka 5 000 per år),
 och båda ger 16 av 20 turer med fem fordon. Vägen ger dessutom:
@@ -953,6 +993,10 @@ fler fordon.*
     extra buss. Kyrkbyn får 59 i stället för 29 avgångar per vardag och 12 minuter till centrum, och dagens
     resenärer vinner cirka 69 resenärsminuter per vardag. Kostnaden är +424 fordonskm per vardag (+33 % per år).
     Vesterkalmare ryms bara som varannan tur med mycket kort vändtid, och Österkalmare ryms inte.
+
+13. **UA Kjell 1 och 2** (beställarens förslag för Jomala) ger kyrkbyn linje Norra, men Norra blir cirka 32 och Östra
+    cirka 30 minuter, längre än halvtimmespulsen tillåter. Förslagen kräver två respektive tre extra bussar,
+    +143 respektive +198 fordonskm per vardag, och Centrum – Maxinge tar 20 i stället för 8 minuter.
 
 ## 7 Osäkerheter och fortsatt arbete
 

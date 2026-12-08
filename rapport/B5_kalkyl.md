@@ -30,6 +30,10 @@
 > - **UA 8 – Jomalapendeln (kräver extra buss):** pendel Centrum – Maxinge – Jomala kyrkby varje halvtimme:
 >   +424 fordonskm per vardag, cirka +113 000 per år (+33 %), och ett extra fordon. Med varannan tur via
 >   Vesterkalmare +460 fordonskm per vardag.
+>   - UA Kjell 1 (Norra till Jomala kyrkby via Polishuset, Östra via Hindersböle): +143 fordonskm per vardag, cirka
+>     +37 500 per år, och två extra fordon;
+>   - UA Kjell 2 (som Kjell 1, Västra in via Polishuset): +198 fordonskm per vardag, cirka +52 000 per år, och tre
+>     extra fordon.
 >
 > Kilometrarna är vägavstånd längs gatunätet (OSRM).
 
@@ -68,6 +72,8 @@ Varje UA för sig.*
 | UA 7 kvällstrafik: Norra åt båda hållen efter kl. 18 i stället för Västra | 5 | Nej | −3 | −900 |
 | UA 8A Jomalapendeln varje halvtimme (kräver extra buss) | 6 | **Ja, +1** | +424 | +113 300 |
 | UA 8B Jomalapendeln, varannan tur via Vesterkalmare (kräver extra buss) | 6 | **Ja, +1** | +460 | +122 900 |
+| UA Kjell 1 Norra till Jomala kyrkby via Polishuset (kräver extra bussar) | 7 | **Ja, +2** | +143 | +37 500 |
+| UA Kjell 2 Norra via Nabben, Västra via Polishuset (kräver extra bussar) | 8 | **Ja, +3** | +198 | +52 000 |
 
 **Extra turer för flygen (UA 4).** Tre flyg nås inte av dagens Västra-turer. De extra turerna är Västra-turer via
 flygplatsen (32 minuter, 14,5 km längs vägarna) och körs av ett fordon som står stilla, så inget extra fordon

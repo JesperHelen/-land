@@ -35,6 +35,8 @@
 > | UA 6 – Linje Norra i båda riktningarna (kräver extra buss) | Norra även moturs, var 30:e minut | 22 turer till | 6 (ja, +1) | +257 | – |
 > | UA 7 – Kvällstrafik efter efterfrågan | Norra åt båda hållen efter kl. 18 i stället för Västra | 3 turer flyttas | 5 (nej) | −3 | – |
 > | UA 8 – Jomalapendeln, stadsbuss till Jomala kyrkby (kräver extra buss) | Pendel Centrum – Maxinge – Jomala kyrkby varje halvtimme | 30 turer | 6 (ja, +1) | +424 | – |
+> | UA Kjell 1 – Norra till Jomala kyrkby via Polishuset, Östra via Hindersböle (kräver extra bussar) | Alla turer | 22 Norra + 20 Östra | 7 (ja, +2) | +143 | – |
+> | UA Kjell 2 – Norra till Jomala kyrkby via Nabben, Västra via Polishuset (kräver extra bussar) | Alla turer | 22 Norra + 20 Östra + 20 Västra | 8 (ja, +3) | +198 | – |
 >
 > I UA 1a, 1b och 4 kör fyra Västra-turer som i dag, eftersom deras varv saknar marginal i operatörens omlopp:
 >
@@ -1049,7 +1051,75 @@ körriktningen.*
 
 *Figur 4.26. Omlopp i dag, med A och med B (P = Jomalapendeln).*
 
-## 4.11 Systemeffekter per UA
+## 4.11 UA Kjell 1 och 2 – beställarens förslag för Jomala (kräver extra bussar)
+
+**Introduktion.** Beställaren har skissat två förslag för att ge Jomala kyrkby stadstrafik (Excelfilen "Förslag
+Jomala", förslag A och B). Båda låter linje Norra köra till kyrkbyn och lämna över slingan via Hindersböle till
+linje Östra.
+
+- **Norra:** kör Godbyvägen norrut via Bo-Bil till Jomala kyrkby och kommer tillbaka på Nya Godbyvägen söderut, förbi
+  Maxinge (hållplatsen nås i rätt riktning) – Hjortronstigen – Doktorsvägen – Sjukhuset – Yrkesgymnasiet – Centrum.
+- **Östra:** tar över Norras slinga på väg ut: Nabben – Bolstavägen – Lillåkersvägen – Högbackagatan – Backebergs
+  sportfält – Hindersbölevägen – Örtvägen – Lemlandsvägen – Kalmsta. Vikingagränd utgår.
+- **UA Kjell 1 (förslag A):** Norra kör som i dag ut via Polishuset – Strandgränd – Musikinstitutet – Vedhuggsvägen och
+  därifrån Godbyvägen norrut.
+- **UA Kjell 2 (förslag B):** Norra kör ut den östra vägen via Nabben direkt upp på Godbyvägen. Linje Västra tar över
+  stråket Doktorsvägen – Vedhuggsvägen – Musikinstitutet – Strandgränd – Polishuset på väg in till Centrum, i stället
+  för Tekniska verken – Ålandsplan – Savoy (där Östra fortsatt kör).
+
+![Principskiss UA Kjell 1](../output/kartor/skiss_kjell1.png)
+
+*Principskiss UA Kjell 1. Norra till Jomala kyrkby via Polishuset; Östra via Hindersböle. Ej skalenlig; övriga
+linjer nedtonade.*
+
+![Principskiss UA Kjell 2](../output/kartor/skiss_kjell2.png)
+
+*Principskiss UA Kjell 2. Norra till Jomala kyrkby via Nabben; Västra in till Centrum via Polishuset; Östra via
+Hindersböle. Ej skalenlig; övriga linjer nedtonade.*
+
+**Resultat.**
+
+- **Körtid:** Norras varv blir cirka 32 i stället för 26 minuter (+6,7 minuter, +4,0 km i Kjell 1 och +4,6 km i
+  Kjell 2). Östra blir 6,3 minuter längre av slingan via Hindersböle, och i Kjell 2 blir Västra 7,2 minuter längre.
+  Centrum – Jomala kyrka tar cirka 13 minuter med Norra.
+- **Omlopp (figur 4.27):** Kjell 1 kräver 7 bussar (+2) och Kjell 2 8 bussar (+3). Orsaken är halvtimmespulsen i
+  centrum: en Norra-tur på 32 minuter hinner inte tillbaka till nästa Södra-avgång en halvtimme senare. På samma
+  sätt hinner en Östra-tur på cirka 30 minuter inte tillbaka till Västras avgång med minst 1 minuts vändtid. Paren
+  Norra/Södra och Västra/Östra behöver därför en buss till vardera, och i Kjell 2 ännu en för Västra.
+- **Kostnad:**
+  - Kjell 1: +143 fordonskm per vardag (cirka +37 500 per år) och 2 fordon till;
+  - Kjell 2: +198 fordonskm per vardag (cirka +52 000 per år) och 3 fordon till.
+- **Restid för dagens resenärer:** cirka 450 (Kjell 1) respektive 520 (Kjell 2) resenärsminuter längre per vardag.
+  Den största förlusten är Centrum – Maxinge, som tar 20 i stället för 8 minuter, eftersom bussen kör via kyrkbyn
+  först. Resor till och från kyrkbyn finns inte i stadstrafikens data och ingår inte.
+- **Turtäthet:**
+  - Kjell 1: cirka 660 invånare får bättre och 460 sämre turtäthetsklass. Bland dem som får sämre finns de vid
+    Hindersböle som i dag har både Norra och Östra.
+  - Kjell 2: cirka 910 bättre och 120 sämre.
+  - I båda förslagen förlorar 23 invånare vid Vikingagränd hållplatsen inom 400 m.
+
+*Tabell. UA Kjell 1 och 2 (typvardag).*
+
+| | UA Kjell 1 | UA Kjell 2 |
+|---|---|---|
+| Norras varv | 32 min (+6,7) | 32 min (+6,7) |
+| Östra / Västra | +6,3 min / som i dag | +6,3 min / +7,2 min |
+| Fordon | 7 (+2) | 8 (+3) |
+| Fordonskm per vardag / år | +143 / cirka +37 500 | +198 / cirka +52 000 |
+| Centrum – Maxinge | 8 → 20 min | 8 → 20 min |
+| Restid dagens resenärer, resenärsminuter per vardag | +447 | +522 |
+| Invånare med bättre / sämre turtäthetsklass | 658 / 461 | 908 / 116 |
+
+**Bedömning.** Förslagen ger Jomala kyrkby linje Norra, men gör både Norra och Östra längre än halvtimmespulsen
+tillåter. De kräver därför två respektive tre extra bussar, och dagens resenärer till Maxinge får betydligt längre
+restid. För att rymmas med en extra buss måste Norras varv hållas under cirka 28 minuter och Östras under cirka
+27. Jomalapendeln (UA 8) ger kyrkbyn halvtimmestrafik med en extra buss utan att ändra Norra och Östra.
+
+![Figur 4.27](../output/kartor/kjell_omlopp.png)
+
+*Figur 4.27. Omlopp i dag och med UA Kjell 1 och 2. Skrafferat: förlängd körtid.*
+
+## 4.12 Systemeffekter per UA
 
 Varje UA har prövats för sig mot dagens nät (figur 4.13 och 4.14). Täckningen gäller invånarna i
 Mariehamn (14 821). UA 4 redovisas i tabell 4.4 och UA 5 i tabell 4.6 och 4.7.
@@ -1153,7 +1223,7 @@ huvudalternativen. Kostnaden (fordonskilometer och fordon) sammanfattas i kapite
 *Figur 4.14. Turtäthet inom 400 m i dag och med alternativet, inzoomat per UA. Grön ram anger bättre och
 röd ram sämre klass än i dag.*
 
-## 4.12 Fortsatt arbete
+## 4.13 Fortsatt arbete
 
 Nästa leverans ska redovisa följande:
 
@@ -1175,7 +1245,7 @@ Nästa leverans ska redovisa följande:
    från Cedersvägen till Västra utfarten och välj mellan Västra i svängen och bara Norra rakt på. Pröva UA 5
    tillsammans med UA 1b eller UA 4.
 
-## 4.13 Osäkerheter
+## 4.14 Osäkerheter
 
 - **Omloppen** är operatörens, enligt påstigandedatan från hösten 2026, med beställarens rättelser av omlopp
   204, 205 och 208 och kvällens omlopp sammanslagna med dagens (avsnitt 4.1). Förarnas raster ingår inte. Driftformerna där omloppen byggs om (UA 2 och 3, dagens tidtabell) använder omlopp som är
