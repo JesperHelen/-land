@@ -336,7 +336,7 @@ def skisser():
     for nr, titel in (('1', 'UA Kjell 1 – Norra till Jomala kyrkby via Polishuset (principskiss)'),
                       ('2', 'UA Kjell 2 – Norra till Jomala kyrkby via Nabben, Västra via Polishuset (principskiss)')):
         fig, ax = ny_skiss(titel, ylim=(-1.4, 16.2), figsize=(8.2, 12.6))
-        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr == '2' else []), maxinge=False,
+        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr == '2' else []), maxinge=False, andpunkter='VÖSJ',
             sviby=(3.1, 12.95))
         ostra(ax)
         if nr == '1':

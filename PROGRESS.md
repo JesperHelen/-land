@@ -361,3 +361,6 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
 - 2026-12-08: UA Kjell, justerade tider: omloppsblocken från dagens omlopp behålls (ua_kjell.kedjeplan) – Norra/Södra
   mitt på dagen samlat på ett omlopp (som 205), det andra (som 204) med långt uppehåll mitt på dagen (beställaren).
   Endast Västra/Östra i Kjell 2 byggs om (minst 2 min även vid byte inom paret). Fordon oförändrat: 5 respektive 6.
+- 2026-12-08: Principskisserna (UA 1–8 och UA Kjell 1–2) visar nu hela nätet som dagens principskiss: alla linjer i
+  sina färger med körriktning, ändpunkter med bokstav och Östras skolturer – inget nedtonat (beställaren). UA:ts
+  ändring ritas ovanpå; ny hållplats = stjärna, utgår = kryss. Teckenförklaringen listar alla linjer.

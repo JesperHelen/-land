@@ -61,21 +61,32 @@ def ny_skiss(titel, ylim=(-1.4, 13.6), figsize=(8.2, 10.6)):
     return fig, ax
 
 
-def bas(ax, utan=(), etiketter=True, maxinge=True, sviby=(4.3, 12.95)):
-    """Dagens nät nedtonat (utan körriktning), utom nycklarna i utan."""
-    for k, (l, pts, _, z) in BAS.items():
+ANDPUNKT = {'V': ((0.8, 6.2), 'Möckelö', 0.45, 'left'), 'N': ((5.65, 12.6), 'Maxinge', 0.45, 'left'),
+            'Ö': ((10.2, 6.2), 'Kalmarnäs', -0.45, 'right'), 'S': ((6.5, 3.9), None, 0, 'left'),
+            'J': ((5.55, -0.6), 'Järsö', 0.45, 'left')}
+
+
+def bas(ax, utan=(), etiketter=True, maxinge=True, sviby=(4.3, 12.95), andpunkter='VNÖSJ', skolturer=True):
+    """Dagens nät i linjernas färger och med körriktning (som a0_principskiss), utom nycklarna i utan."""
+    for k, (l, pts, p, z) in BAS.items():
         if k not in utan:
-            linje(ax, pts, ljus(F[l]), pilar=None, lw=3.2, z=z - 1)
+            linje(ax, pts, F[l], pilar=p, z=z)
+    if skolturer and 'O_ut' not in utan:
+        ax.plot([6.55, 6.55, 7.0, 7.0], [8.45, 9.15, 9.15, 8.45], color=F['Ö'], lw=2.0, ls=(0, (2, 1.6)), zorder=3.5)
+    for l in andpunkter:
+        xy, namn, dx, ha = ANDPUNKT[l]
+        andpunkt(ax, xy, l, F[l])
     if not etiketter:
         return
     hpl(ax, (5.6, 5.5), stor=True); etikett(ax, (5.6, 5.5), 'Centrum', dx=0.55)
     for n, (xy, dx, dy, ha) in HPL.items():
         hpl(ax, xy); etikett(ax, xy, n, dx=dx, dy=dy, ha=ha)
     etikett(ax, sviby, 'Sviby', ha='center')
-    etikett(ax, (0.8, 6.2), 'Möckelö', dx=0.45)
-    if maxinge:
+    for l, (xy, namn, dx, ha) in ANDPUNKT.items():
+        if namn and (l in andpunkter or namn == 'Möckelö') and (namn != 'Maxinge' or maxinge):
+            etikett(ax, xy, namn, dx=dx, ha=ha)
+    if maxinge and 'N' not in andpunkter:
         etikett(ax, (5.65, 12.6), 'Maxinge', dx=0.45)
-    etikett(ax, (10.2, 6.2), 'Kalmarnäs', dx=-0.45, ha='right')
 
 
 def full(ax, nycklar, pilar=None):
@@ -96,10 +107,14 @@ def kryss(ax, xy, text, dx=0.4, dy=0.0, ha='left'):
 
 
 def spara(fig, ax, hnd, namn, loc='lower left'):
-    hnd = hnd + [Line2D([], [], color=ljus('#555555'), lw=3.2, label='Övriga linjer i dag'),
-                 Line2D([], [], marker='*', ls='', color=BLA, markeredgecolor='white', markersize=13,
-                        label='Ny hållplats')]
-    K.teckenforklaring(ax, hnd, loc=loc)
+    """Teckenförklaring: alla linjer i sina färger (som dagens principskiss) plus UA:ts egna poster."""
+    from config import NAMN_LINJE
+    bas_h = [Line2D([], [], color=F[l], lw=4, label=NAMN_LINJE[l]) for l in ('V', 'Ö', 'N', 'S', 'J')]
+    namn_bas = {h.get_label() for h in bas_h}
+    extra = [h for h in hnd if h.get_label() not in namn_bas]
+    alla = bas_h + extra + [Line2D([], [], marker='*', ls='', color=BLA, markeredgecolor='white', markersize=13,
+                                   label='Ny hållplats')]
+    K.teckenforklaring(ax, alla, loc=loc)
     return K.spara(fig, namn)
 
 
@@ -134,7 +149,7 @@ def ua2():
 
 def ua3():
     fig, ax = ny_skiss('UA 3 – Norra via Bo-Bil, norra slingan baklänges (principskiss)')
-    bas(ax, utan=['N_upp', 'N_max', 'N_slinga'])
+    bas(ax, utan=['N_upp', 'N_max', 'N_slinga'], andpunkter='VÖSJ')
     bobil = (6.55, 11.7)
     linje(ax, [(5.65, 5.75), (5.65, 8.0), (7.6, 8.95)], N, 'en', z=4.3)                 # Polishuset – Vedhuggsvägen
     linje(ax, [(7.6, 8.95), (7.6, 9.4), (7.3, 9.9), (7.0, 10.6), bobil, (5.65, 12.6)], N, 'en', z=4.3)
@@ -171,8 +186,8 @@ def ua5():
 
 def ua6(titel='UA 6 – Norra i båda riktningarna (principskiss)', namn='skiss_ua6.png', kvall=False):
     fig, ax = ny_skiss(titel)
-    utan = ['V_centrum', 'V_sviby', 'V_mockelo', 'V_slinga'] if kvall else []
-    bas(ax, utan=utan)
+    utan = ['N_upp', 'N_max', 'N_slinga', 'N_hem'] + (['V_centrum', 'V_sviby', 'V_mockelo', 'V_slinga'] if kvall else [])
+    bas(ax, utan=utan, andpunkter='NÖSJ' if kvall else 'VNÖSJ')
     full(ax, ['N_upp', 'N_max', 'N_slinga', 'N_hem'], pilar='bada')
     hnd = [L(N, 'Norra, åt båda hållen')]
     if kvall:
