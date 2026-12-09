@@ -391,3 +391,8 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   (söder om Maxinge, mellan Nya Godbyvägen och Godbyvägen) passeras inte av någon linje och utgår (kryss i skisserna,
   "Borttagna hållplatser"). Östra +2,8 km (skolturer +2,2). Fordon oförändrat (5 med justerade tider; Kjell 3 även
   dagens). Fordonskm +124 / +128 / +117 per vardag; restid +411 / +436 / +379; 23 inv. förlorar hållplats.
+- 2026-12-09: UA Kjell följer nu beställarens åtgärder i ordning och med hans namn (åtgärderna är kumulativa enligt
+  PM:ets tabeller): Kjell 1 – Östra linjen tar Hindersböleslingan (åtgärd 1); Kjell 2 – Skolturerna görs separata
+  (åtgärd 1+2, NY: Norra via Polishuset, Östras 5 skolturer som i dag); Kjell 3 – Västra linjen kör ut via
+  Strandgatan (åtgärd 1+2+3). Tidigare Kjell 2 (Excelns förslag B = åtgärd 1+3) utgår. Kjell 2: 6 fordon med dagens
+  tider, 5 med justerade (Södra, Västra, Östra +2 min, 2 korta vändningar), +113 fordonskm/vardag, restid +355.

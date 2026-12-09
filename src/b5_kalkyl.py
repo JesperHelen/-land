@@ -109,9 +109,9 @@ def main():
                           'battre_inv': u8[x]['tackning_kyrkbyn']['invanare_battre_klass']})
     if (P / 'ua_kjell.json').exists():                     # UA Kjell 1–3 (beställarens förslag för Jomala)
         uk = json.load(open(P / 'ua_kjell.json', encoding='utf-8'))
-        for sid, x, namn in (('K1', 'kjell1', 'UA Kjell 1 Norra till Jomala kyrkby via Polishuset'),
-                             ('K2', 'kjell2', 'UA Kjell 2 Norra via Österleden, Västra ut via Polishuset'),
-                             ('K3', 'kjell3', 'UA Kjell 3 som Kjell 2, Östras skolturer som i dag')):
+        for sid, x, namn in (('K1', 'kjell1', 'UA Kjell 1 Östra linjen tar Hindersböleslingan'),
+                             ('K2', 'kjell2', 'UA Kjell 2 Skolturerna görs separata'),
+                             ('K3', 'kjell3', 'UA Kjell 3 Västra linjen kör ut via Strandgatan')):
             rader.append({'scenario': sid, 'namn': namn, 'huvudalternativ': False,
                           'fordon': uk[x]['tider_justerade']['fordon'],
                           'delta_fordon': uk[x]['tider_justerade']['fler_fordon'],

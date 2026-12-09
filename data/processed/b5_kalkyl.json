@@ -227,7 +227,7 @@
   },
   {
    "scenario": "K1",
-   "namn": "UA Kjell 1 Norra till Jomala kyrkby via Polishuset",
+   "namn": "UA Kjell 1 Östra linjen tar Hindersböleslingan",
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
@@ -239,19 +239,19 @@
   },
   {
    "scenario": "K2",
-   "namn": "UA Kjell 2 Norra via Österleden, Västra ut via Polishuset",
+   "namn": "UA Kjell 2 Skolturerna görs separata",
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
-   "fordonskm_vardag": 1415.2,
-   "delta_km_vardag": 128.2,
-   "delta_km_ar": 33700,
+   "fordonskm_vardag": 1399.7,
+   "delta_km_vardag": 112.7,
+   "delta_km_ar": 29700,
    "ny_tackning_inv": 0,
-   "battre_inv": 839
+   "battre_inv": 658
   },
   {
    "scenario": "K3",
-   "namn": "UA Kjell 3 som Kjell 2, Östras skolturer som i dag",
+   "namn": "UA Kjell 3 Västra linjen kör ut via Strandgatan",
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,

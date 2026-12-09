@@ -48,12 +48,8 @@
   },
   "kjell2": {
    "N": [
-    28,
-    14.9
-   ],
-   "V": [
-    28,
-    13.2
+    30,
+    15.1
    ],
    "Ö": [
     28,
@@ -204,36 +200,27 @@
  "kjell2": {
   "linjer": {
    "N": {
-    "tillagg_min": 2.0,
-    "tillagg_km": 3.0,
-    "tidtabell_min": 28.0,
-    "km": 14.7,
+    "tillagg_min": 4.0,
+    "tillagg_km": 3.22,
+    "tidtabell_min": 30.0,
+    "km": 14.9,
     "turer_andrade": 22
-   },
-   "Ö skola": {
-    "tillagg_min": 3.0,
-    "tillagg_km": 2.22,
-    "tidtabell_min": 31.0,
-    "km": 16.6,
-    "turer_andrade": 20
    },
    "Ö": {
     "tillagg_min": 5.0,
     "tillagg_km": 2.79,
     "tidtabell_min": 28.0,
     "km": 17.1,
-    "turer_andrade": 20
-   },
-   "V": {
-    "tillagg_min": 1.0,
-    "tillagg_km": 0.43,
-    "tidtabell_min": 28.0,
-    "km": 13.2,
-    "turer_andrade": 20
+    "turer_andrade": 15
    }
   },
   "norra": [
    "Centrum, Nygatan",
+   "Polishuset",
+   "Strandgränd",
+   "Hotell & Restaurangskolan",
+   "Musikinstitutet",
+   "Vedhuggsvägen",
    "Strandnäs hotell",
    "Bo-Bil",
    "Dalkarbyvägen vsk.",
@@ -262,72 +249,44 @@
   ],
   "fordon": 6,
   "fler_fordon": 1,
-  "fordonskm_vardag": 128.2,
-  "fordonskm_ar": 33700,
-  "omloppstid_h": 68.5,
+  "fordonskm_vardag": 112.7,
+  "fordonskm_ar": 29700,
+  "omloppstid_h": 74.58,
   "vandningar_under_rek": 2,
   "min_vandtid": 1.0,
-  "resenarsminuter_vardag": 436.0,
-  "resor_kortare_vardag": 26.0,
-  "resor_langre_vardag": 97.0,
+  "resenarsminuter_vardag": 355.0,
+  "resor_kortare_vardag": 23.0,
+  "resor_langre_vardag": 73.0,
   "tackning": {
-   "battre_klass_inv": 839,
-   "samre_klass_inv": 477,
+   "battre_klass_inv": 658,
+   "samre_klass_inv": 461,
    "ny_tackning_inv": 0,
    "forlorad_tackning_inv": 23,
-   "fler_avg_inv": 1158,
-   "farre_avg_inv": 1419
+   "fler_avg_inv": 814,
+   "farre_avg_inv": 1107
   },
-  "vastra": [
-   "Centrum, Nygatan",
-   "Polishuset",
-   "Strandgränd",
-   "Hotell & Restaurangskolan",
-   "Musikinstitutet",
-   "Vedhuggsvägen",
-   "Sjukhuset",
-   "Sviby bro",
-   "Lönnhagsvägen",
-   "Norrgårdsvägen",
-   "Möckelö Strand",
-   "Norrgårdsvägen",
-   "Lönnhagsvägen",
-   "Posten",
-   "Källarvägen",
-   "Dalkullavägen",
-   "Kasbergsvägen",
-   "Länsmansgränd",
-   "Åbrinken",
-   "Kasbrinken",
-   "Åsvägen",
-   "Västra macken",
-   "Tekniska verken",
-   "Ålandsplan",
-   "Savoy",
-   "Centrum, Nygatan"
-  ],
-  "centrum_jomala_kyrka_min": 8.3,
-  "centrum_maxinge_min": 12.8,
+  "centrum_jomala_kyrka_min": 9.9,
+  "centrum_maxinge_min": 14.6,
   "tider_alternativ": [
-   {
-    "kedjade_vo": false,
-    "fordon": 5,
-    "max_forskjutning_vo": 4.0
-   },
    {
     "kedjade_vo": true,
     "fordon": 5,
-    "max_forskjutning_vo": 13.0
+    "max_forskjutning_vo": 2.0
+   },
+   {
+    "kedjade_vo": false,
+    "fordon": 5,
+    "max_forskjutning_vo": 2.0
    }
   ],
   "tider_justerade": {
    "fordon": 5,
    "fler_fordon": 0,
-   "fordonskm_vardag": 128.2,
-   "kedjade_vo": false,
-   "omloppstid_h": 61.62,
+   "fordonskm_vardag": 112.7,
+   "kedjade_vo": true,
+   "omloppstid_h": 61.68,
    "min_vandtid": 1.0,
-   "vandningar_under_rek": 20,
+   "vandningar_under_rek": 2,
    "forskjutning": {
     "N": {
      "turer_flyttade": 0,
@@ -335,19 +294,19 @@
      "max_min": 0.0
     },
     "S": {
-     "turer_flyttade": 0,
-     "medel_min": 0.0,
-     "max_min": 0.0
+     "turer_flyttade": 21,
+     "medel_min": 2.0,
+     "max_min": 2.0
     },
     "V": {
-     "turer_flyttade": 4,
-     "medel_min": 1.8,
-     "max_min": 4.0
+     "turer_flyttade": 17,
+     "medel_min": 1.9,
+     "max_min": 2.0
     },
     "Ö": {
-     "turer_flyttade": 11,
-     "medel_min": 3.3,
-     "max_min": 4.0
+     "turer_flyttade": 17,
+     "medel_min": 2.0,
+     "max_min": 2.0
     },
     "J": {
      "turer_flyttade": 0,

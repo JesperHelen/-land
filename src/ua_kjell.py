@@ -8,17 +8,19 @@ via Hindersböle tas över av linje Östra, som på väg ut kör Nabben – Godb
 Örtvägen – Lemlandsvägen – Kalmsta. Vikingagränd (söder om Maxinge, mellan Nya Godbyvägen och Godbyvägen) trafikeras
 inte längre och utgår.
 
-  Kjell 1 (förslag A, åtgärd 1):       Norra kör som i dag ut via Polishuset – Vedhuggsvägen och därifrån Godbyvägen.
-                                       Alla Östraturer kör via Hindersböle; skolturerna kör från Strandnäs skola direkt
-                                       upp på Godbyvägen.
-  Kjell 2 (förslag B, åtgärd 1 och 3): Norra kör Österleden direkt upp på Godbyvägen. Västra kör ut via Polishuset –
-                                       Strandgränd – Musikinstitutet – Vedhuggsvägen – Sjukhuset till Sviby bro och hem
-                                       som i dag; Västra utfarten trafikeras då bara söderut.
-  Kjell 3 (åtgärd 1, 2 och 3):         Som Kjell 2, men Östras fem skolturer via Strandnäs skola går som i dag; bara
-                                       övriga 15 Östraturer kör via Hindersböle.
+  Beställarens åtgärder bygger på varandra (PM:ets tabeller):
+  Kjell 1 – Östra linjen tar Hindersböleslingan (åtgärd 1): Norra kör som i dag ut via Polishuset – Vedhuggsvägen
+            och därifrån Godbyvägen. Alla 20 Östraturer kör via Hindersböle; de fem skolturerna kör från Strandnäs
+            skola direkt upp på Godbyvägen.
+  Kjell 2 – Skolturerna görs separata (åtgärd 1 + 2): som Kjell 1, men Östras fem skolturer via Strandnäs skola går
+            som i dag (Nabben – Kalmsta); bara övriga 15 Östraturer kör via Hindersböle.
+  Kjell 3 – Västra linjen kör ut via Strandgatan (åtgärd 1 + 2 + 3): som Kjell 2, och Norra kör Österleden direkt upp
+            på Godbyvägen. Västra kör ut via Polishuset – Strandgränd – Musikinstitutet – Vedhuggsvägen – Sjukhuset
+            till Sviby bro och hem som i dag; Västra utfarten trafikeras då bara söderut.
 
-  * Körtid: beställarens bedömning (PM:et) läggs på dagens tidtabelltid – Norra +4 min (Kjell 1) / +2 min (Kjell 2, 3),
-    Östra +5 min (skolturer +3 i Kjell 1, 2 och oförändrade i Kjell 3), Västra +1 min (beställaren 2026-12-08).
+  * Körtid: beställarens bedömning (PM:et) läggs på dagens tidtabelltid – Norra +4 min (Kjell 1, 2) / +2 min (Kjell 3),
+    Östra +5 min (skolturer +3 i Kjell 1 och oförändrade i Kjell 2, 3), Västra +1 min (Kjell 3) (beställaren
+    2026-12-08).
     Väglängden räknas med OSRM per hållplatspar.
   * Omlopp: b4_omlopp.bygg_omlopp med de nya körtiderna, först med dagens avgångstider (pulsen), sedan med
     justerade avgångstider (beställaren 2026-12-08, se tidsoptimera).
@@ -61,10 +63,10 @@ CACHE = C.ROT / 'data' / 'interim' / 'ua_kjell_osrm.json'
 # Kjells egna bedömningar (PM "Att nå Jomala kyrkby"): tidtabelltid (min) och längd (km)
 KJELL_PM = {'idag': {'N': (26, 12.1), 'S': (23, 9.9), 'V': (27, 13.1), 'Ö': (23, 12.9)},
             'kjell1': {'N': (30, 15.1), 'Ö': (28, 14.8)},
-            'kjell2': {'N': (28, 14.9), 'V': (28, 13.2), 'Ö': (28, 14.8)},
+            'kjell2': {'N': (30, 15.1), 'Ö': (28, 14.8)},
             'kjell3': {'N': (28, 14.9), 'V': (28, 13.2), 'Ö': (28, 14.8)}}
 # Kjells tillägg (min) per linje; 'Ö skola' = Östras skolturer via Strandnäs skola (genväg: 3 i stället för 5 min)
-KJELL_TILLAGG = {'kjell1': {'N': 4, 'Ö': 5, 'Ö skola': 3}, 'kjell2': {'N': 2, 'Ö': 5, 'Ö skola': 3, 'V': 1},
+KJELL_TILLAGG = {'kjell1': {'N': 4, 'Ö': 5, 'Ö skola': 3}, 'kjell2': {'N': 4, 'Ö': 5, 'Ö skola': 0},
                  'kjell3': {'N': 2, 'Ö': 5, 'Ö skola': 0, 'V': 1}}
 
 
@@ -156,7 +158,7 @@ def scenarier(n0, o_mon, v0, svans):
         ik = m.index(KAL_UT)
         return [m[0], SKOLA if m[1] == SKOLA else NAB_UT] + slinga + m[ik:]
     ut = {}
-    for nr, (nn, vv, skol) in {'1': (nA, None, False), '2': (nB, vB, False), '3': (nB, vB, True)}.items():
+    for nr, (nn, vv, skol) in {'1': (nA, None, False), '2': (nA, None, True), '3': (nB, vB, True)}.items():
         d = {'N': {tuple(n0): nn}, 'Ö': {m: ostra(m, skol) for m in o_mon}}
         if vv:
             d['V'] = {tuple(v0): vv}
@@ -414,15 +416,15 @@ def skisser():
         return L(O_, 'Östra skolturer' + (' (som i dag)' if skol == 'idag' else ''), ls=(0, (2, 1.6)), lw=2)
 
     ut = []
-    titlar = {'1': 'UA Kjell 1 – Norra till Jomala kyrkby via Polishuset (principskiss)',
-              '2': 'UA Kjell 2 – Norra till Jomala kyrkby via Österleden, Västra ut via Polishuset (principskiss)',
-              '3': 'UA Kjell 3 – som Kjell 2, Östras skolturer som i dag (principskiss)'}
+    titlar = {'1': 'UA Kjell 1 – Östra linjen tar Hindersböleslingan (principskiss)',
+              '2': 'UA Kjell 2 – Skolturerna görs separata (principskiss)',
+              '3': 'UA Kjell 3 – Västra linjen kör ut via Strandgatan (principskiss)'}
     for nr, titel in titlar.items():
         fig, ax = ny_skiss(titel, ylim=(-1.4, 16.2), figsize=(8.2, 12.6))
-        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr != '1' else []), maxinge=False,
+        bas(ax, utan=['N_upp', 'N_max', 'N_slinga', 'O_ut'] + (['V_centrum'] if nr == '3' else []), maxinge=False,
             andpunkter='VÖSJ', sviby=(3.1, 12.95))
-        h_skol = ostra(ax, 'idag' if nr == '3' else 'genvag')
-        if nr == '1':
+        h_skol = ostra(ax, 'genvag' if nr == '1' else 'idag')
+        if nr in '12':
             jomala(ax, [(5.65, 5.75), (5.65, 8.1), (6.6, 8.6)])
         else:
             jomala(ax, [(6.15, 5.75), (6.45, 8.3), (6.6, 8.6)])

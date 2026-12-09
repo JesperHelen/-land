@@ -17,6 +17,6 @@ flyg_extra,UA 4 extra turer för flyg som dagens tidtabell inte når,False,5,0,1
 7,UA 7 kvällstrafik: Norra i båda riktningarna efter kl. 18 i stället för Västra,False,5,0,1283.6,-3.4,-900,0,0
 8A,UA 8A Jomalapendeln varje halvtimme,False,6,1,1710.9,423.9,113300,252,252
 8B,"UA 8B Jomalapendeln, varannan tur via Vesterkalmare",False,6,1,1746.8,459.8,122900,252,252
-K1,UA Kjell 1 Norra till Jomala kyrkby via Polishuset,False,5,0,1411.4,124.4,32700,0,658
-K2,"UA Kjell 2 Norra via Österleden, Västra ut via Polishuset",False,5,0,1415.2,128.2,33700,0,839
-K3,"UA Kjell 3 som Kjell 2, Östras skolturer som i dag",False,5,0,1403.5,116.5,30700,0,839
+K1,UA Kjell 1 Östra linjen tar Hindersböleslingan,False,5,0,1411.4,124.4,32700,0,658
+K2,UA Kjell 2 Skolturerna görs separata,False,5,0,1399.7,112.7,29700,0,658
+K3,UA Kjell 3 Västra linjen kör ut via Strandgatan,False,5,0,1403.5,116.5,30700,0,839
