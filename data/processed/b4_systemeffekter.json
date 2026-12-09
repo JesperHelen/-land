@@ -374,8 +374,8 @@
    "resor_langre_vardag": 7.8,
    "resor_kortare_vardag": 0.0
   },
-  "namn": "UA 1a – dagens tidtabell, 8 av 20 turer",
-  "kort": "UA 1a dagens tidtabell\n(8 av 20 turer)",
+  "namn": "UA 1a Möckelö Strand ny via dagens vägar – dagens tidtabell, 8 av 20 turer (huvudalternativ)",
+  "kort": "UA 1a ★ dagens tidtabell\n(8 av 20 turer)",
   "forandring_invanare_mariehamn": {
    "ny_tackning": 178,
    "lyft_till_minst_30": 0,
@@ -416,150 +416,9 @@
    "km": 22.0
   }
  },
- "1a_VO": {
-  "ua": "1a",
-  "driftform": "VO",
-  "ryms": true,
-  "robust": true,
-  "fler_bussar": false,
-  "omlopp": {
-   "fordon": 5,
-   "fordon_samtidigt": 5,
-   "turer": 93,
-   "korttid_h": 43.65,
-   "omloppstid_h": 61.54,
-   "regleringstid_h": 6.97,
-   "uppstallning_h": 10.93,
-   "km": 1330.9,
-   "min_vandtid": 0.0,
-   "vandningar_under_rek": 2,
-   "varv_utan_reglering": 3,
-   "varv_vo_under_marginal": 1,
-   "varv_vo_under_onskad": 16,
-   "min_centrum_vo": 4.0,
-   "byten_enligt_norm": 77,
-   "samma_linje": 0,
-   "genomgangar": 77,
-   "forsta_avg": 410.0,
-   "sista_ank": 1273.0
-  },
-  "turer": 16,
-  "turer_tot": 20,
-  "solberget_indragen": false,
-  "skiftade_turer": 14,
-  "tackning_mariehamn": {
-   "befolkning": 14821,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 2253,
-    "andel": 0.152
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 385,
-    "andel": 0.0259
-   },
-   "Låg (15–29)": {
-    "invanare": 3946,
-    "andel": 0.2663
-   },
-   "Medel (30–59)": {
-    "invanare": 4546,
-    "andel": 0.3067
-   },
-   "God (≥ 60)": {
-    "invanare": 3691,
-    "andel": 0.249
-   },
-   "inom_400m_andel": 0.848,
-   "minst_15_avg_andel": 0.822,
-   "minst_30_avg_andel": 0.5558,
-   "svag_andel": 0.2922,
-   "svag_invanare": 4331
-  },
-  "tackning_hela_omradet": {
-   "befolkning": 17697,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 4474,
-    "andel": 0.2528
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 508,
-    "andel": 0.0287
-   },
-   "Låg (15–29)": {
-    "invanare": 4387,
-    "andel": 0.2479
-   },
-   "Medel (30–59)": {
-    "invanare": 4637,
-    "andel": 0.262
-   },
-   "God (≥ 60)": {
-    "invanare": 3691,
-    "andel": 0.2086
-   },
-   "inom_400m_andel": 0.7472,
-   "minst_15_avg_andel": 0.7185,
-   "minst_30_avg_andel": 0.4706,
-   "svag_andel": 0.2766,
-   "svag_invanare": 4894
-  },
-  "nya_hallplatser": {
-   "1a": {
-    "avgangar": 16,
-    "ny_tackning_inv": 178,
-    "pastigande_vardag": 1.83
-   }
-  },
-  "resenarer": {
-   "resenarsminuter_vardag": 24.6,
-   "resor_langre_vardag": 7.6,
-   "resor_kortare_vardag": 1.0
-  },
-  "namn": "UA 1a – V och Ö sammanslagna, 16 av 20 turer (huvudalternativ)",
-  "kort": "UA 1a ★ V och Ö samman-\nslagna (16 av 20 turer)",
-  "forandring_invanare_mariehamn": {
-   "ny_tackning": 178,
-   "lyft_till_minst_30": 0,
-   "battre_klass": 178,
-   "samre_klass": 0,
-   "forlorad_tackning": 0,
-   "samre_klass_kvar_tackning": 0
-  },
-  "forandring_mariehamn": {
-   "inom_400m_inv": 178,
-   "minst_15_inv": 177,
-   "minst_30_inv": 0,
-   "svag_inv": 178,
-   "otackt_inv": -178
-  },
-  "forandring_avgangar_mariehamn": {
-   "inv_fler": 178,
-   "inv_farre": 0,
-   "invavg_fler": 2846,
-   "invavg_farre": 0,
-   "invavg_netto": 2846,
-   "max_fler": 16,
-   "max_farre": 0
-  },
-  "forandring_avgangar_hela_omradet": {
-   "inv_fler": 178,
-   "inv_farre": 0,
-   "invavg_fler": 2846,
-   "invavg_farre": 0,
-   "invavg_netto": 2846,
-   "max_fler": 16,
-   "max_farre": 0
-  },
-  "forandring_omlopp": {
-   "fordon": 0,
-   "omloppstid_h": 0.11,
-   "korttid_h": 1.2,
-   "km": 43.9
-  }
- },
  "1b": {
   "ua": "1b",
-  "driftform": "VO",
+  "driftform": "ryms",
   "ryms": true,
   "robust": true,
   "fler_bussar": false,
@@ -572,15 +431,15 @@
    "regleringstid_h": 7.37,
    "uppstallning_h": 10.99,
    "km": 1311.8,
-   "min_vandtid": 0.0,
-   "vandningar_under_rek": 2,
+   "min_vandtid": 0.5,
+   "vandningar_under_rek": 3,
    "varv_utan_reglering": 3,
    "varv_vo_under_marginal": 1,
    "varv_vo_under_onskad": 14,
    "min_centrum_vo": 4.0,
-   "byten_enligt_norm": 77,
+   "byten_enligt_norm": 75,
    "samma_linje": 0,
-   "genomgangar": 77,
+   "genomgangar": 75,
    "forsta_avg": 410.0,
    "sista_ank": 1273.0
   },
@@ -652,12 +511,12 @@
    }
   },
   "resenarer": {
-   "resenarsminuter_vardag": 12.2,
-   "resor_langre_vardag": 7.5,
-   "resor_kortare_vardag": 1.1
+   "resenarsminuter_vardag": 15.6,
+   "resor_langre_vardag": 7.8,
+   "resor_kortare_vardag": 0.0
   },
-  "namn": "UA 1b Möckelö Strand ny via förlängd Norrgårdsvägen – V och Ö sammanslagna, 16 av 20 turer (huvudalternativ)",
-  "kort": "UA 1b ★ förlängd Norr-\ngårdsvägen, V + Ö (16 av 20)",
+  "namn": "UA 1b Möckelö Strand ny via förlängd Norrgårdsvägen – dagens tidtabell, 16 av 20 turer (huvudalternativ)",
+  "kort": "UA 1b ★ förlängd Norr-\ngårdsvägen (16 av 20)",
   "forandring_invanare_mariehamn": {
    "ny_tackning": 178,
    "lyft_till_minst_30": 0,
@@ -1115,9 +974,9 @@
    "km": 34.2
   }
  },
- "4_VO": {
+ "4_ryms": {
   "ua": "4",
-  "driftform": "VO",
+  "driftform": "ryms",
   "ryms": true,
   "robust": true,
   "fler_bussar": false,
@@ -1125,27 +984,27 @@
    "fordon": 5,
    "fordon_samtidigt": 5,
    "turer": 93,
-   "korttid_h": 43.78,
-   "omloppstid_h": 61.56,
-   "regleringstid_h": 6.87,
-   "uppstallning_h": 10.91,
-   "km": 1314.4,
-   "min_vandtid": 0.0,
-   "vandningar_under_rek": 2,
-   "varv_utan_reglering": 3,
+   "korttid_h": 43.03,
+   "omloppstid_h": 61.52,
+   "regleringstid_h": 7.8,
+   "uppstallning_h": 10.68,
+   "km": 1299.0,
+   "min_vandtid": 1.0,
+   "vandningar_under_rek": 3,
+   "varv_utan_reglering": 1,
    "varv_vo_under_marginal": 1,
-   "varv_vo_under_onskad": 16,
+   "varv_vo_under_onskad": 6,
    "min_centrum_vo": 4.0,
-   "byten_enligt_norm": 77,
+   "byten_enligt_norm": 70,
    "samma_linje": 0,
-   "genomgangar": 77,
+   "genomgangar": 70,
    "forsta_avg": 410.0,
    "sista_ank": 1273.0
   },
-  "turer": 16,
+  "turer": 7,
   "turer_tot": 20,
   "solberget_indragen": false,
-  "skiftade_turer": 14,
+  "skiftade_turer": 0,
   "tackning_mariehamn": {
    "befolkning": 14821,
    "Ingen hållplats inom 400 m": {
@@ -1153,12 +1012,12 @@
     "andel": 0.1626
    },
    "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 384,
-    "andel": 0.0259
+    "invanare": 406,
+    "andel": 0.0274
    },
    "Låg (15–29)": {
-    "invanare": 3790,
-    "andel": 0.2557
+    "invanare": 3769,
+    "andel": 0.2543
    },
    "Medel (30–59)": {
     "invanare": 4546,
@@ -1169,7 +1028,7 @@
     "andel": 0.249
    },
    "inom_400m_andel": 0.8374,
-   "minst_15_avg_andel": 0.8115,
+   "minst_15_avg_andel": 0.81,
    "minst_30_avg_andel": 0.5558,
    "svag_andel": 0.2816,
    "svag_invanare": 4174
@@ -1181,12 +1040,12 @@
     "andel": 0.2617
    },
    "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 507,
-    "andel": 0.0287
+    "invanare": 529,
+    "andel": 0.0299
    },
    "Låg (15–29)": {
-    "invanare": 4230,
-    "andel": 0.239
+    "invanare": 4209,
+    "andel": 0.2378
    },
    "Medel (30–59)": {
     "invanare": 4637,
@@ -1197,36 +1056,36 @@
     "andel": 0.2086
    },
    "inom_400m_andel": 0.7383,
-   "minst_15_avg_andel": 0.7097,
+   "minst_15_avg_andel": 0.7084,
    "minst_30_avg_andel": 0.4706,
    "svag_andel": 0.2677,
    "svag_invanare": 4737
   },
   "nya_hallplatser": {
    "4": {
-    "avgangar": 16,
+    "avgangar": 7,
     "ny_tackning_inv": 21,
     "pastigande_vardag": 0.22
    }
   },
   "resenarer": {
-   "resenarsminuter_vardag": 34.9,
-   "resor_langre_vardag": 9.5,
-   "resor_kortare_vardag": 0.9
+   "resenarsminuter_vardag": 17.0,
+   "resor_langre_vardag": 9.7,
+   "resor_kortare_vardag": 0.0
   },
-  "namn": "UA 4 Linje V–Ö via flygplatsen – V och Ö sammanslagna, 16 av 20 turer (huvudalternativ)",
-  "kort": "UA 4 ★ V och Ö samman-\nslagna (16 av 20 turer)",
+  "namn": "UA 4 – dagens tidtabell, 7 av 20 turer",
+  "kort": "UA 4 dagens tidtabell\n(7 av 20 turer)",
   "forandring_invanare_mariehamn": {
    "ny_tackning": 21,
    "lyft_till_minst_30": 0,
-   "battre_klass": 22,
+   "battre_klass": 21,
    "samre_klass": 0,
    "forlorad_tackning": 0,
    "samre_klass_kvar_tackning": 0
   },
   "forandring_mariehamn": {
    "inom_400m_inv": 21,
-   "minst_15_inv": 21,
+   "minst_15_inv": 0,
    "minst_30_inv": 0,
    "svag_inv": 21,
    "otackt_inv": -21
@@ -1234,172 +1093,31 @@
   "forandring_avgangar_mariehamn": {
    "inv_fler": 22,
    "inv_farre": 0,
-   "invavg_fler": 344,
+   "invavg_fler": 150,
    "invavg_farre": 0,
-   "invavg_netto": 344,
-   "max_fler": 16,
+   "invavg_netto": 150,
+   "max_fler": 7,
    "max_farre": 0
   },
   "forandring_avgangar_hela_omradet": {
    "inv_fler": 22,
    "inv_farre": 0,
-   "invavg_fler": 344,
+   "invavg_fler": 150,
    "invavg_farre": 0,
-   "invavg_netto": 344,
-   "max_fler": 16,
+   "invavg_netto": 150,
+   "max_fler": 7,
    "max_farre": 0
-  },
-  "forandring_omlopp": {
-   "fordon": 0,
-   "omloppstid_h": 0.13,
-   "korttid_h": 1.33,
-   "km": 27.4
-  }
- },
- "4_VO_sol": {
-  "ua": "4",
-  "driftform": "VO_sol",
-  "ryms": true,
-  "robust": true,
-  "fler_bussar": false,
-  "omlopp": {
-   "fordon": 5,
-   "fordon_samtidigt": 5,
-   "turer": 93,
-   "korttid_h": 43.03,
-   "omloppstid_h": 61.52,
-   "regleringstid_h": 7.54,
-   "uppstallning_h": 10.94,
-   "km": 1314.4,
-   "min_vandtid": 0.0,
-   "vandningar_under_rek": 2,
-   "varv_utan_reglering": 1,
-   "varv_vo_under_marginal": 0,
-   "varv_vo_under_onskad": 16,
-   "min_centrum_vo": 6.1,
-   "byten_enligt_norm": 77,
-   "samma_linje": 0,
-   "genomgangar": 77,
-   "forsta_avg": 410.0,
-   "sista_ank": 1273.0
-  },
-  "turer": 16,
-  "turer_tot": 20,
-  "solberget_indragen": true,
-  "skiftade_turer": 14,
-  "tackning_mariehamn": {
-   "befolkning": 14821,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 2452,
-    "andel": 0.1654
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 391,
-    "andel": 0.0264
-   },
-   "Låg (15–29)": {
-    "invanare": 3748,
-    "andel": 0.2529
-   },
-   "Medel (30–59)": {
-    "invanare": 4539,
-    "andel": 0.3063
-   },
-   "God (≥ 60)": {
-    "invanare": 3691,
-    "andel": 0.249
-   },
-   "inom_400m_andel": 0.8346,
-   "minst_15_avg_andel": 0.8082,
-   "minst_30_avg_andel": 0.5553,
-   "svag_andel": 0.2793,
-   "svag_invanare": 4139
-  },
-  "tackning_hela_omradet": {
-   "befolkning": 17697,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 4673,
-    "andel": 0.264
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 514,
-    "andel": 0.0291
-   },
-   "Låg (15–29)": {
-    "invanare": 4188,
-    "andel": 0.2367
-   },
-   "Medel (30–59)": {
-    "invanare": 4630,
-    "andel": 0.2616
-   },
-   "God (≥ 60)": {
-    "invanare": 3691,
-    "andel": 0.2086
-   },
-   "inom_400m_andel": 0.736,
-   "minst_15_avg_andel": 0.7069,
-   "minst_30_avg_andel": 0.4702,
-   "svag_andel": 0.2657,
-   "svag_invanare": 4703
-  },
-  "nya_hallplatser": {
-   "4": {
-    "avgangar": 16,
-    "ny_tackning_inv": 21,
-    "pastigande_vardag": 0.22
-   }
-  },
-  "resenarer": {
-   "resenarsminuter_vardag": -20.6,
-   "resor_langre_vardag": 9.4,
-   "resor_kortare_vardag": 81.2
-  },
-  "namn": "UA 4 – dito med Solberget indragen, 16 av 20 turer",
-  "kort": "UA 4 dito + Solberget\nindragen (16 av 20)",
-  "forandring_invanare_mariehamn": {
-   "ny_tackning": 21,
-   "lyft_till_minst_30": 0,
-   "battre_klass": 22,
-   "samre_klass": 49,
-   "forlorad_tackning": 42,
-   "samre_klass_kvar_tackning": 7
-  },
-  "forandring_mariehamn": {
-   "inom_400m_inv": -21,
-   "minst_15_inv": -28,
-   "minst_30_inv": -7,
-   "svag_inv": -14,
-   "otackt_inv": 21
-  },
-  "forandring_avgangar_mariehamn": {
-   "inv_fler": 22,
-   "inv_farre": 49,
-   "invavg_fler": 344,
-   "invavg_farre": -975,
-   "invavg_netto": -631,
-   "max_fler": 16,
-   "max_farre": -20
-  },
-  "forandring_avgangar_hela_omradet": {
-   "inv_fler": 22,
-   "inv_farre": 49,
-   "invavg_fler": 344,
-   "invavg_farre": -975,
-   "invavg_netto": -631,
-   "max_fler": 16,
-   "max_farre": -20
   },
   "forandring_omlopp": {
    "fordon": 0,
    "omloppstid_h": 0.09,
    "korttid_h": 0.58,
-   "km": 27.4
+   "km": 12.0
   }
  },
  "4_Y": {
   "ua": "4",
-  "driftform": "Y_VO",
+  "driftform": "Y_skift",
   "ryms": true,
   "robust": true,
   "fler_bussar": false,
@@ -1408,8 +1126,8 @@
    "fordon_samtidigt": 5,
    "turer": 93,
    "korttid_h": 42.7,
-   "omloppstid_h": 61.48,
-   "regleringstid_h": 7.74,
+   "omloppstid_h": 61.5,
+   "regleringstid_h": 7.77,
    "uppstallning_h": 11.03,
    "km": 1292.2,
    "min_vandtid": 0.0,
@@ -1492,12 +1210,12 @@
    }
   },
   "resenarer": {
-   "resenarsminuter_vardag": 3.9,
-   "resor_langre_vardag": 8.9,
-   "resor_kortare_vardag": 1.5
+   "resenarsminuter_vardag": 7.3,
+   "resor_langre_vardag": 9.7,
+   "resor_kortare_vardag": 0.0
   },
-  "namn": "UA 4Y – bara turerna för flygen (3 av 3), V och Ö sammanslagna",
-  "kort": "UA 4Y flygturerna\n(3 av 3), V + Ö",
+  "namn": "UA 4 Linje V via flygplatsen – flygturerna (3 av 3), Ö-turen efter några minuter senare (huvudalternativ)",
+  "kort": "UA 4 ★ flygturerna\n(3 av 3)",
   "forandring_invanare_mariehamn": {
    "ny_tackning": 21,
    "lyft_till_minst_30": 0,
@@ -1533,147 +1251,12 @@
   },
   "forandring_omlopp": {
    "fordon": 0,
-   "omloppstid_h": 0.05,
+   "omloppstid_h": 0.07,
    "korttid_h": 0.25,
    "km": 5.2
   }
  },
  "5": {
-  "ua": "5",
-  "driftform": "VO",
-  "ryms": true,
-  "robust": true,
-  "fler_bussar": false,
-  "omlopp": {
-   "fordon": 5,
-   "fordon_samtidigt": 5,
-   "turer": 93,
-   "korttid_h": 42.28,
-   "omloppstid_h": 61.43,
-   "regleringstid_h": 8.12,
-   "uppstallning_h": 11.03,
-   "km": 1286.1,
-   "min_vandtid": 0.5,
-   "vandningar_under_rek": 2,
-   "varv_utan_reglering": 3,
-   "varv_vo_under_marginal": 1,
-   "varv_vo_under_onskad": 14,
-   "min_centrum_vo": 4.0,
-   "byten_enligt_norm": 77,
-   "samma_linje": 0,
-   "genomgangar": 77,
-   "forsta_avg": 410.0,
-   "sista_ank": 1273.0
-  },
-  "turer": 17,
-  "turer_tot": 20,
-  "solberget_indragen": false,
-  "skiftade_turer": 1,
-  "tackning_mariehamn": {
-   "befolkning": 14821,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 2431,
-    "andel": 0.164
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 385,
-    "andel": 0.0259
-   },
-   "Låg (15–29)": {
-    "invanare": 3707,
-    "andel": 0.2501
-   },
-   "Medel (30–59)": {
-    "invanare": 4590,
-    "andel": 0.3097
-   },
-   "God (≥ 60)": {
-    "invanare": 3709,
-    "andel": 0.2502
-   },
-   "inom_400m_andel": 0.836,
-   "minst_15_avg_andel": 0.81,
-   "minst_30_avg_andel": 0.5599,
-   "svag_andel": 0.276,
-   "svag_invanare": 4091
-  },
-  "tackning_hela_omradet": {
-   "befolkning": 17697,
-   "Ingen hållplats inom 400 m": {
-    "invanare": 4652,
-    "andel": 0.2629
-   },
-   "Mycket låg (1–14 avg/vardag)": {
-    "invanare": 508,
-    "andel": 0.0287
-   },
-   "Låg (15–29)": {
-    "invanare": 4147,
-    "andel": 0.2343
-   },
-   "Medel (30–59)": {
-    "invanare": 4682,
-    "andel": 0.2645
-   },
-   "God (≥ 60)": {
-    "invanare": 3709,
-    "andel": 0.2096
-   },
-   "inom_400m_andel": 0.7371,
-   "minst_15_avg_andel": 0.7084,
-   "minst_30_avg_andel": 0.4741,
-   "svag_andel": 0.263,
-   "svag_invanare": 4655
-  },
-  "nya_hallplatser": {},
-  "resenarer": {
-   "resenarsminuter_vardag": -9.2,
-   "resor_langre_vardag": 8.0,
-   "resor_kortare_vardag": 17.7
-  },
-  "namn": "UA 5 Linje V via Cedersvägen, linje N rakt på Västra utfarten – V och Ö sammanslagna, 17 av 20 V-turer via svängen (huvudalternativ)",
-  "kort": "UA 5 ★ svängen till V,\nV + Ö (17 av 20)",
-  "forandring_invanare_mariehamn": {
-   "ny_tackning": 0,
-   "lyft_till_minst_30": 62,
-   "battre_klass": 79,
-   "samre_klass": 0,
-   "forlorad_tackning": 0,
-   "samre_klass_kvar_tackning": 0
-  },
-  "forandring_mariehamn": {
-   "inom_400m_inv": 0,
-   "minst_15_inv": 0,
-   "minst_30_inv": 62,
-   "svag_inv": -62,
-   "otackt_inv": 0
-  },
-  "forandring_avgangar_mariehamn": {
-   "inv_fler": 125,
-   "inv_farre": 11,
-   "invavg_fler": 2016,
-   "invavg_farre": -180,
-   "invavg_netto": 1837,
-   "max_fler": 22,
-   "max_farre": -17
-  },
-  "forandring_avgangar_hela_omradet": {
-   "inv_fler": 125,
-   "inv_farre": 11,
-   "invavg_fler": 2016,
-   "invavg_farre": -180,
-   "invavg_netto": 1837,
-   "max_fler": 22,
-   "max_farre": -17
-  },
-  "forandring_omlopp": {
-   "fordon": 0,
-   "omloppstid_h": 0.0,
-   "korttid_h": -0.17,
-   "km": -0.9
-  }
- },
- "5_ryms": {
   "ua": "5",
   "driftform": "ryms",
   "ryms": true,
@@ -1766,8 +1349,8 @@
    "resor_langre_vardag": 8.3,
    "resor_kortare_vardag": 16.7
   },
-  "namn": "UA 5 – dagens drift, 16 av 20 V-turer via svängen",
-  "kort": "UA 5 dagens drift\n(16 av 20)",
+  "namn": "UA 5 Linje V via Cedersvägen, linje N rakt på Västra utfarten – dagens tidtabell, 16 av 20 V-turer via svängen (huvudalternativ)",
+  "kort": "UA 5 ★ svängen till V\n(16 av 20)",
   "forandring_invanare_mariehamn": {
    "ny_tackning": 0,
    "lyft_till_minst_30": 62,

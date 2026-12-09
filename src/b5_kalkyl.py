@@ -30,31 +30,28 @@ P = C.PROCESSED
 VARDAGAR = 250
 LORDAGAR = 52
 LORDAGSTURER = 5
-SCEN = ['1a', '1a_ryms', '1a_VO', '1b', '2', '3', '4', '4_VO', '4_VO_sol', '4_Y', '5', '5_ryms', '5_N']
-HUVUD = {'1a_VO', '1b', '2', '3', '4_VO', '5'}
+SCEN = ['1a', '1a_ryms', '1b', '2', '3', '4', '4_ryms', '4_Y', '5', '5_N']
+HUVUD = {'1a_ryms', '1b', '2', '3', '4_Y', '5'}
 EXTRA = 'flyg_extra'
 
 
 def kort(sid, v):
     n, tot = v['turer'], v['turer_tot']
     return {'1a': 'UA 1a dagens vägar – alla turer',
-            '1a_ryms': f'UA 1a dagens vägar – dagens tidtabell ({n} av {tot} turer)',
-            '1a_VO': f'UA 1a ★ dagens vägar – V och Ö sammanslagna ({n} av {tot} turer)',
-            '1b': f'UA 1b ★ förlängd Norrgårdsvägen – V och Ö sammanslagna ({n} av {tot} turer)',
+            '1a_ryms': f'UA 1a ★ dagens vägar – dagens tidtabell ({n} av {tot} turer)',
+            '1b': f'UA 1b ★ förlängd Norrgårdsvägen – dagens tidtabell ({n} av {tot} turer)',
             '2': 'UA 2 ★ N2 på linje Ö', '3': 'UA 3 ★ linje N via Bo-Bil',
             '4': 'UA 4 flygplatsen – alla turer',
-            '4_VO': f'UA 4 ★ flygplatsen – V och Ö sammanslagna ({n} av {tot} turer)',
-            '4_VO_sol': f'UA 4 flygplatsen – dito + Solberget indragen ({n} av {tot})',
-            '4_Y': f'UA 4Y flygturerna ({n} av {tot}), V och Ö sammanslagna',
-            '5': f'UA 5 ★ svängen till linje V – V och Ö sammanslagna ({n} av {tot} V-turer)',
-            '5_ryms': f'UA 5 svängen till linje V – dagens drift ({n} av {tot} V-turer)',
+            '4_ryms': f'UA 4 flygplatsen – dagens tidtabell ({n} av {tot} turer)',
+            '4_Y': f'UA 4 ★ flygplatsen – flygturerna ({n} av {tot}), Ö-turen efter några minuter senare',
+            '5': f'UA 5 ★ svängen till linje V – dagens tidtabell ({n} av {tot} V-turer)',
             '5_N': 'UA 5 variant – bara linje N rakt på'}[sid]
 
 
-KORT_FIG = {'1a': 'UA 1a alla turer', '1a_ryms': 'UA 1a dagens tidtabell', '1a_VO': 'UA 1a ★ Västra + Östra',
-            '1b': 'UA 1b ★ Västra + Östra', '2': 'UA 2 ★', '3': 'UA 3 ★', '4': 'UA 4 alla turer', '4_VO': 'UA 4 ★ Västra + Östra',
-            '4_VO_sol': 'UA 4 + Solberget indragen', '4_Y': 'UA 4Y flygturerna',
-            EXTRA: 'UA 4 extra turer för flygen', '5': 'UA 5 ★ Västra + Östra', '5_ryms': 'UA 5 dagens drift', '6': 'UA 6 Norra båda riktningar', '7': 'UA 7 kväll: Norra båda håll', '8A': 'UA 8A Jomalapendeln',
+KORT_FIG = {'1a': 'UA 1a alla turer', '1a_ryms': 'UA 1a ★ dagens tidtabell',
+            '1b': 'UA 1b ★ dagens tidtabell', '2': 'UA 2 ★', '3': 'UA 3 ★', '4': 'UA 4 alla turer',
+            '4_ryms': 'UA 4 dagens tidtabell', '4_Y': 'UA 4 ★ flygturerna',
+            EXTRA: 'UA 4 extra turer för flygen', '5': 'UA 5 ★ dagens tidtabell', '6': 'UA 6 Norra båda riktningar', '7': 'UA 7 kväll: Norra båda håll', '8A': 'UA 8A Jomalapendeln',
             '8B': 'UA 8B Jomalapendeln + Vesterkalmare',
             'K1': 'UA Kjell 1', 'K2': 'UA Kjell 2', 'K3': 'UA Kjell 3',
             '5_N': 'UA 5 bara Norra rakt på'}
@@ -134,7 +131,7 @@ def main():
 
 
 def figur(df):
-    ordning = ['1a', '1a_ryms', '1a_VO', '1b', '2', '3', '4', '4_VO', '4_VO_sol', '4_Y', EXTRA, '5', '5_ryms', '5_N', '6', '7', '8A', '8B', 'K1', 'K2', 'K3']
+    ordning = ['1a', '1a_ryms', '1b', '2', '3', '4', '4_ryms', '4_Y', EXTRA, '5', '5_N', '6', '7', '8A', '8B', 'K1', 'K2', 'K3']
     ordning = [o for o in ordning if o in set(df.scenario)]
     d = df.set_index('scenario').loc[ordning]
     fig, ax = plt.subplots(figsize=(8.6, 6.2))

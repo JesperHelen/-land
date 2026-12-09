@@ -137,9 +137,6 @@ def ua1():
     stjarna(ax, ny, 'Möckelö Strand ny', dy=-0.6, ha='center')
     etikett(ax, (1.6, 5.45), 'UA 1a', dx=0.35)
     etikett(ax, (0.85, 5.6), 'UA 1b', dx=-0.25, ha='right')
-    ax.annotate('', xy=(5.95, 6.15), xytext=(5.05, 6.15), zorder=12,
-                arrowprops=dict(arrowstyle='<->', color='#1f1f1e', lw=1.4, connectionstyle='arc3,rad=-0.5'))
-    etikett(ax, (6.9, 4.6), 'Västra och Östra sammanslagna', dx=0.3)
     hnd = [L(V, 'Västra'), L(O, 'Östra'), L(V, 'Förlängd Norrgårdsvägen (UA 1b)', (0, (2, 1.4)), 3.2)]
     return spara(fig, ax, hnd, 'skiss_ua1.png')
 
@@ -166,16 +163,13 @@ def ua3():
 
 
 def ua4():
-    fig, ax = ny_skiss('UA 4 – Västra–Östra via flygplatsen (principskiss)')
+    fig, ax = ny_skiss('UA 4 – Västra via flygplatsen (principskiss)')
     bas(ax, utan=['V_slinga'])
     full(ax, ['V_centrum', 'V_sviby', 'V_mockelo', 'O_ut', 'O_kalm', 'O_knut', 'O_hem', 'O_hem2'])
     flyg = (1.2, 11.4)
     linje(ax, [(2.6, 8.45), (2.6, 10.3), flyg, (2.6, 12.4), (4.3, 12.4), (4.3, 8.75)], V, 'en', z=4.3)
     stjarna(ax, flyg, 'Flygplatsen', dx=-0.45, ha='right')
-    ax.annotate('', xy=(5.95, 6.15), xytext=(5.05, 6.15), zorder=12,
-                arrowprops=dict(arrowstyle='<->', color='#1f1f1e', lw=1.4, connectionstyle='arc3,rad=-0.5'))
-    etikett(ax, (6.9, 4.6), 'Västra och Östra sammanslagna', dx=0.3)
-    return spara(fig, ax, [L(V, 'Västra'), L(O, 'Östra')], 'skiss_ua4.png')
+    return spara(fig, ax, [L(V, 'Västra')], 'skiss_ua4.png')
 
 
 def ua5():

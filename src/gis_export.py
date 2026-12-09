@@ -547,29 +547,27 @@ def b4():
     osrm = V.kalla_text().startswith('Linjernas')
     vag = lambda nycklar: ('OSRM' if osrm and all(fg[n]['kalla'] == 'osrm' for n in nycklar) else
                            'delvis schematisk (raka streck)' if not osrm else 'delvis schematisk')
-    o1, o1b, o4 = fs['1a']['omlopp']['VO'], fs['1b']['omlopp']['VO'], fs['4']['omlopp']['VO']
-    o5 = fs['5']['omlopp'][fs['5']['huvudalternativ']]
-    ny4 = fs['4']['omlopp']['Y_VO']['turer_med_andring']
-    krav = 'varje varv V + Ö inom timmen med minst 5 min i centrum'
+    hv = lambda u: fs[u]['omlopp'][fs[u]['huvudalternativ']]
+    o1, o1b, o4, o5 = hv('1a'), hv('1b'), hv('4'), hv('5')
     # bara huvudalternativet per UA (det som visas på kartan); övriga driftformer redovisas i rapporten
-    rad = [('1a', 'V–Ö', fs['1a']['titel'], f"Huvudalternativ: V och Ö sammanslagna till genomgående linje ({krav}); "
+    rad = [('1a', 'V', fs['1a']['titel'], f"Huvudalternativ: dagens tidtabell; "
             f"{o1['turer_med_andring']} av 20 V-turer via Möckelö Strand ny (+{fs['1a']['delta_min_per_tur']:g} min/tur)"
-            .replace('.', ','), fs['1a']['delta_min_per_tur'], v_1a + o_, vag([(ni, ny), (ny, ni)]), ''),
-           ('1b', 'V–Ö', fs['1b']['titel'], f"Huvudalternativ: V och Ö sammanslagna ({krav}); {o1b['turer_med_andring']} av 20 "
+            .replace('.', ','), fs['1a']['delta_min_per_tur'], v_1a, vag([(ni, ny), (ny, ni)]), ''),
+           ('1b', 'V', fs['1b']['titel'], f"Huvudalternativ: dagens tidtabell; {o1b['turer_med_andring']} av 20 "
             f"V-turer via förlängd Norrgårdsvägen (slinga, +{fs['1b']['delta_min_per_tur']:g} min/tur)".replace('.', ','),
-            fs['1b']['delta_min_per_tur'], v_1b + o_, vag([(ny, ni)]) + '; förlängningen schematisk (planerad väg)',
+            fs['1b']['delta_min_per_tur'], v_1b, vag([(ny, ni)]) + '; förlängningen schematisk (planerad väg)',
             '>'.join(V.PLANERAD_VAG)),
            ('2', 'Ö', fs['2']['titel'], 'Huvudalternativ: alla 20 turer', fs['2']['delta_min_per_tur'], o_,
             'OSRM' if osrm else 'raka streck', ''),
            ('3', 'N', fs['3']['titel'], 'Huvudalternativ: alla 22 turer, norra slingan baklänges via Bo-Bil', fs['3']['delta_min_per_tur'], n_ny,
             'OSRM' if osrm else 'delvis schematisk', ''),
-           ('4', 'V–Ö', fs['4']['titel'], f"Huvudalternativ: V och Ö sammanslagna ({krav}); "
-            f"{o4['turer_med_andring']} av 20 V-turer via flygplatsen (+{fs['4']['delta_min_per_tur']:g} min/tur); "
-            f"UA 4Y: bara de {ny4} flygturerna".replace('.', ','), fs['4']['delta_min_per_tur'], v_4 + o_,
+           ('4', 'V', fs['4']['titel'], f"Huvudalternativ: de {o4['turer_med_andring']} V-turerna för flygen via "
+            f"flygplatsen (+{fs['4']['delta_min_per_tur']:g} min/tur); Ö-turen som samma buss kör efter avgår några "
+            f"minuter senare".replace('.', ','), fs['4']['delta_min_per_tur'], v_4,
             vag([(po, 'FLYGPLATSEN'), ('FLYGPLATSEN', ka)]), ''),
-           ('5', 'V–Ö', fs['5']['titel'], f"Huvudalternativ: V och Ö sammanslagna ({krav}); {o5['turer_med_andring']} av 20 "
+           ('5', 'V', fs['5']['titel'], f"Huvudalternativ: dagens tidtabell; {o5['turer_med_andring']} av 20 "
             f"V-turer via svängen Stenhuggarvägen – Cedersvägen – Klintvägen (+{fs['5']['delta_min_per_tur']:g} min/tur)"
-            .replace('.', ','), fs['5']['delta_min_per_tur'], v_5 + o_, 'OSRM' if osrm else 'raka streck', ''),
+            .replace('.', ','), fs['5']['delta_min_per_tur'], v_5, 'OSRM' if osrm else 'raka streck', ''),
            ('5N', 'N', fs['5']['titel'], f"Linje N rakt på Västra utfarten (Sjukhuset – Västra macken – Elverksgatan), alla "
             f"22 turer ({fs['5']['delta_n_min_per_tur']:g} min/tur)".replace('.', ',').replace('-', '−'),
             fs['5']['delta_n_min_per_tur'], n_5, 'OSRM' if osrm else 'raka streck', '')]
@@ -579,11 +577,11 @@ def b4():
                           crs=C.CRS_METRISK)
     skriv(lg, 'b4_ua_linjer')
     vo = C.FARG_LINJE['V']
-    kat = [('1a', 'UA 1a – linje V–Ö via Möckelö Strand ny, dagens vägar', vo),
-           ('1b', 'UA 1b – linje V–Ö via förlängd Norrgårdsvägen', vo),
+    kat = [('1a', 'UA 1a – linje V via Möckelö Strand ny, dagens vägar', vo),
+           ('1b', 'UA 1b – linje V via förlängd Norrgårdsvägen', vo),
            ('2', 'UA 2 – linje Ö med N2', C.FARG_LINJE['Ö']), ('3', 'UA 3 – linje N via Bo-Bil', C.FARG_LINJE['N']),
-           ('4', 'UA 4 – linje V–Ö via flygplatsen', vo),
-           ('5', 'UA 5 – linje V–Ö via Cedersvägen', vo), ('5N', 'UA 5 – linje N rakt på Västra utfarten', C.FARG_LINJE['N'])]
+           ('4', 'UA 4 – linje V via flygplatsen', vo),
+           ('5', 'UA 5 – linje V via Cedersvägen', vo), ('5N', 'UA 5 – linje N rakt på Västra utfarten', C.FARG_LINJE['N'])]
     stil('b4_ua_linjer', 'Linjer i utredningsalternativen (huvudalternativ)',
          qml(r_kategori('ua', kat, lambda n, f: linje(n, f, 1.0, halo=True))), True)
 
@@ -594,12 +592,11 @@ def b4():
         t_ = v['tackning_mariehamn']; fi = v['forandring_invanare_mariehamn']
         rader.append({'scenario': sid, 'namn': v['namn'], 'ryms_i_omloppen': 'Ja' if v['ryms'] else 'Nej',
                       'robust': 'Ja' if v.get('robust', True) else 'Nej',
-                      'huvudalternativ': 'Ja' if sid in ('1a_VO', '1b', '2', '3', '4_VO', '5') else 'Nej',
+                      'huvudalternativ': 'Ja' if sid in ('1a_ryms', '1b', '2', '3', '4_Y', '5') else 'Nej',
                       'utesluten': 'Ja (kräver fler bussar)' if v['omlopp']['fordon'] > se['idag']['omlopp']['fordon'] else 'Nej',
                       'turer_via_ua': v['turer'], 'turer_totalt': v['turer_tot'],
                       'turer_som_avgar_senare': v['skiftade_turer'],
                       'varv_under_3_min_reglering': v['omlopp']['varv_utan_reglering'],
-                      'varv_vo_under_5_min_i_centrum': v['omlopp']['varv_vo_under_marginal'],
                       'bussar': v['omlopp']['fordon'], 'omloppstid_h_vardag': v['omlopp']['omloppstid_h'],
                       'fordonskm_vardag': v['omlopp']['km'],
                       'andel_inom_400m': t_['inom_400m_andel'], 'andel_minst_30_avg': t_['minst_30_avg_andel'],
@@ -616,17 +613,6 @@ def b4():
                       'delta_fordonskm_ar': int(kalk.at[sid, 'delta_km_ar']) if sid in kalk.index else 0})
     pyogrio.write_dataframe(pd.DataFrame(rader), GPKG, layer='b4_nyckeltal_scenarier', driver='GPKG')
 
-    o = pd.read_csv(P / 'b4_sammanslagning_omraden.csv')
-    og = gpd.GeoDataFrame(o.drop(columns=['x', 'y']), geometry=gpd.points_from_xy(o.x, o.y), crs=C.CRS_METRISK)
-    skriv(og, 'b4_sammanslagning_omraden')
-    kat = [('Ryms i dag', 'Ryms i dag', '#2f9e44'),
-           ('Ryms med reglering hos partnerlinjen', 'Ryms med reglering hos partnerlinjen (S ↔ N, Ö ↔ V)', '#1c5cab'),
-           ('Ryms om partnerlinjen dessutom avgår ≤ 2 min efter pulsen', 'Ryms om partnerlinjen dessutom avgår ≤ 2 min efter pulsen', '#159a9c'),
-           ('Kräver större omläggning', 'Kräver större omläggning', '#c0392b'),
-           ('Linje J (timtrafik) – prövas separat', 'Linje J (timtrafik) – prövas separat', '#7a776f')]
-    stil('b4_sammanslagning_omraden', 'Behövd tid per tur (fig 4.8)',
-         qml(r_kategori('bedomning', kat, lambda n, f: markor(n, 'diamond', f, 3.6, '#ffffff', 0.3)),
-             labeling=etiketter('"omrade" || \' +\' || format_number("behov_min_per_tur", 1) || \' min/tur (linje \' || "linje" || \')\'')), True)
 
 
 # ====================================================================== stiltabell

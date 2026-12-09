@@ -370,7 +370,7 @@ def turer_som_ryms(t, kandidater, d, r, robust=False, bas=None, varv=None, **kw)
 
 
 def genomgaende_ryms(t, kandidater, d, plan0, partner='Ö', max_skift=MAX_SKIFT_PARTNER, bas=None,
-                     marginal=MARGINAL_VARV, sol=None, sol_over=None, detalj=False):
+                     marginal=MARGINAL_VARV, sol=None, sol_over=None, detalj=False, genomgang=GENOMGANG_MIN):
     """Genomgående linje V–Ö med dagens omlopp (plan0 = bygg_omlopp(t)): V-turen får UA:ts tillägg d om varvet
     (V-turen + Ö-turen som bussen fortsätter med) fortfarande har minst marginal min i centrum. Ö startar då
     direkt efter V (GENOMGANG_MIN); max_skift (None = ingen gräns) begränsar hur sent efter pulsen. bas: andra
@@ -391,7 +391,7 @@ def genomgaende_ryms(t, kandidater, d, plan0, partner='Ö', max_skift=MAX_SKIFT_
         s_, behov = {}, 0.0
         genom = j >= 0 and lin[j] == partner and t0.vand_efter.iat[i] <= DEPA_GRANS
         if genom:
-            behov = t0.ank.iat[i] + d + GENOMGANG_MIN - t0.avg.iat[j]
+            behov = t0.ank.iat[i] + d + genomgang - t0.avg.iat[j]
             if max_skift is not None and behov > max_skift + 1e-9:
                 continue
             if behov > 0:

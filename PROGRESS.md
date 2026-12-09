@@ -396,3 +396,12 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   (åtgärd 1+2, NY: Norra via Polishuset, Östras 5 skolturer som i dag); Kjell 3 – Västra linjen kör ut via
   Strandgatan (åtgärd 1+2+3). Tidigare Kjell 2 (Excelns förslag B = åtgärd 1+3) utgår. Kjell 2: 6 fordon med dagens
   tider, 5 med justerade (Södra, Västra, Östra +2 min, 2 korta vändningar), +113 fordonskm/vardag, restid +355.
+- 2026-12-09: Sammanslagning av Västra och Östra utesluten helt (beställaren). Huvudalternativ utan sammanslagning:
+  UA 1a och 1b dagens tidtabell (8 resp. 16 av 20 turer, +22 resp. +25 fordonskm/vardag), UA 5 dagens tidtabell
+  (16 av 20 Västra-turer). UA 4: ny driftform Y_skift – de 3 flygturerna (Västra 08:50, 15:10, 17:10) via
+  flygplatsen, Östra-turen som samma buss kör efter avgår 4 min senare (b4_omlopp.genomgaende_ryms med
+  genomgang=VAND_SEPARAT=2 min); 5 fordon, +5 fordonskm/vardag, samma 3 av 6 flyg som tidigare. Känslighet 4 min:
+  Östra 3 min senare; 6 min: bara Västra 17:10. VO-, Solberget- och Y_VO-driftformerna, fig 4.8/4.9/4.11/4.15,
+  tabell 4.2/4.5 och kanslighet_ua4 borttagna ur rapporterna; b4_sammanslagning ur kor_alla och GIS. B4 4.2, 4.5
+  (kort notis), 4.6, 4.7, 4.12–4.14, PM, B5, skisser UA 1/4, kartor, GIS och presentationen (bild 10, 13, 14)
+  uppdaterade.

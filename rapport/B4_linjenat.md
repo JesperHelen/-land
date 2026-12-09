@@ -2,11 +2,10 @@
 
 > **Status.** Delleverans i Fas B. Kapitlet redovisar dagens omlopp och de utredningsalternativ (UA) som
 > beställaren valde ut efter granskningen av Fas A (2026-10-14), inklusive UA 4 om linje Västra till flygplatsen och
-> UA 5 om svängen via Cedersvägen (operatörens förslag 2026-11-15), samt en
-> analys av sammanslagna linjer. Varje UA prövas **för sig** i flera driftformer. Kravet för en sammanslagen linje
-> Västra–Östra har preciserats av beställaren 2026-10-15: varje varv Västra + Östra ska rymmas inom timmen med minst 5 minuter i
-> centrum. Kapitlet är uppdaterat 2026-11-02 med den tvättade påstigandedatan från hösten 2026 och operatörens
-> omlopp, som finns i samma underlag.
+> UA 5 om svängen via Cedersvägen (operatörens förslag 2026-11-15). Varje UA prövas **för sig** i flera driftformer.
+> Sammanslagning av linjer, t.ex. Västra och Östra till en genomgående linje, är utesluten (beställaren
+> 2026-12-09); linjerna körs var för sig. Kapitlet är uppdaterat 2026-11-02 med den tvättade påstigandedatan från
+> hösten 2026 och operatörens omlopp, som finns i samma underlag.
 >
 > - **Huvudalternativ (★):** den mest realistiska driftformen. Den visas på kartorna och i QGIS.
 > - **Uteslutna:** driftformer som kräver fler bussar. De redovisas i tabellerna men får ingen karta.
@@ -15,23 +14,21 @@
 
 > **Sammanfattning.** Stadstrafiken körs i dag med fem bussar. Förarna byter linje i centrum enligt en fast
 > norm: Södra ↔ Norra och Östra ↔ Västra. Bussen som har kört linje Västra fortsätter alltså som linje Östra
-> och tvärtom. Verifieringen utgår från operatörens omlopp, med beställarens rättelser (avsnitt 4.1). Linje Västra kan
-> inte förlängas utan att Västra och Östra slås ihop till en genomgående linje Västra–Östra. Bussen
-> fortsätter då som Östra efter en halv minut, och resenärer mellan Västra och Östra kan sitta kvar. Östra startar när Västra har
-> kommit tillbaka. Det enda kravet är att varje varv Västra + Östra ryms inom 55 minuter, dvs. minst 5 minuter i
-> centrum, och helst inom 50 minuter. I huvudalternativen startar Östra 0–2,5 minuter efter pulsen.
+> och tvärtom. Verifieringen utgår från operatörens omlopp, med beställarens rättelser (avsnitt 4.1). Linje Västra
+> har nästan ingen marginal: en förlängning ryms bara på de turer där bussen ändå hinner tillbaka till Östras
+> avgång. För flygplatsen (UA 4) avgår därför den Östra-tur som följer en flygtur 4 minuter senare.
 >
 > Linjerna och utredningsalternativens körvägar följer gatunätet (OSRM, OpenStreetMap), och
 > fordonskilometrarna är vägavstånd. Med den verkliga vägdragningen kör stadstrafiken 1 287 km per vardag.
 >
 > | UA | Huvudalternativ (★) | Turer | Fordon (fler?) | Fordonskm per vardag | Uteslutet |
 > |---|---|---|---|---|---|
-> | UA 1a – Möckelö Strand ny via dagens vägar (+4,5 min/tur) | Västra och Östra sammanslagna | 16 av 20 | 5 (nej) | +44 | Alla turer med dagens tidtabell (6 fordon) |
-> | UA 1b – Möckelö Strand ny via förlängd Norrgårdsvägen (+2,5 min/tur) | Västra och Östra sammanslagna | 16 av 20 | 5 (nej) | +25 | – |
+> | UA 1a – Möckelö Strand ny via dagens vägar (+4,5 min/tur) | Dagens tidtabell, de turer som ryms | 8 av 20 | 5 (nej) | +22 | Alla turer med dagens tidtabell (6 fordon) |
+> | UA 1b – Möckelö Strand ny via förlängd Norrgårdsvägen (+2,5 min/tur) | Dagens tidtabell, de turer som ryms | 16 av 20 | 5 (nej) | +25 | – |
 > | UA 2 – N2 på linje Östra (+0,5 min/tur) | Alla turer | 20 av 20 | 5 (nej) | ±0 | – |
 > | UA 3 – Linje Norra via Bo-Bil, norra slingan baklänges (−0,3 min/tur) | Alla turer | 22 av 22 | 5 (nej) | −8 | – |
-> | UA 4 – Linje Västra–Östra via flygplatsen (+5 min/tur) | Västra och Östra sammanslagna | 16 av 20 | 5 (nej) | +27 | Bara förlängning av Västra (6 fordon) |
-> | UA 5 – Linje Västra via Cedersvägen, linje Norra rakt på Västra utfarten (Västra +2, Norra −2 min/tur) | Västra och Östra sammanslagna | 17 av 20 Västra-turer | 5 (nej) | −1 | – |
+> | UA 4 – Linje Västra via flygplatsen (+5 min/tur) | De 3 turer som når ett flyg; Östra-turen efter avgår 4 min senare | 3 av 20 | 5 (nej) | +5 | Alla turer (6 fordon) |
+> | UA 5 – Linje Västra via Cedersvägen, linje Norra rakt på Västra utfarten (Västra +2, Norra −2 min/tur) | Dagens tidtabell, de Västra-turer som ryms | 16 av 20 Västra-turer | 5 (nej) | −1 | – |
 > | UA 6 – Linje Norra i båda riktningarna (kräver extra buss) | Norra även moturs, var 30:e minut | 22 turer till | 6 (ja, +1) | +257 | – |
 > | UA 7 – Kvällstrafik efter efterfrågan | Norra åt båda hållen efter kl. 18 i stället för Västra | 3 turer flyttas | 5 (nej) | −3 | – |
 > | UA 8 – Jomalapendeln, stadsbuss till Jomala kyrkby (kräver extra buss) | Pendel Centrum – Maxinge – Jomala kyrkby varje halvtimme | 30 turer | 6 (ja, +1) | +424 | – |
@@ -39,28 +36,14 @@
 > | UA Kjell 2 – Skolturerna görs separata | Alla turer, justerade avgångstider | 22 Norra + 15 Östra | 5 (nej) | +113 | Dagens avgångstider (6 fordon) |
 > | UA Kjell 3 – Västra linjen kör ut via Strandgatan | Alla turer, dagens eller 3 min senare avgångstider för Västra/Östra | 22 Norra + 15 Östra + 20 Västra | 5 (nej) | +117 | – |
 >
-> I UA 1a, 1b och 4 kör fyra Västra-turer som i dag, eftersom deras varv saknar marginal i operatörens omlopp:
+> Övriga driftformer och tillval:
 >
-> - Västra 07:50, 13:40 och 14:40 följs av Östras skolturer (28–29 minuter);
-> - Västra 08:20 vänder direkt, utan uppehåll, till Östras skoltur 08:45.
->
-> Övriga driftformer:
->
-> - **UA 1a med dagens tidtabell:** 8 av 20 turer.
-> - **UA 1b med alla turer:** ryms med fem bussar, men varven med Östras skolturer får bara 1,5–2,5 minuter i
->   centrum och uppfyller inte kravet.
-> - **UA 4:**
->   - med dagens tidtabell 7 av 20 turer;
->   - med Solberget indragen ryms inga fler turer (16 av 20), bara mer tid i centrum, medan 49 invånare får 20
->     avgångar färre per vardag;
->   - **UA 4Y:** bara de 3 Västra-turer som når ett flyg (Västra 08:50, 15:10 och 17:10). Alla 3 ryms med Västra och Östra
->     sammanslagna och minst 5 minuter i centrum, utan att Solberget dras in;
->   - **flygen (tider från beställaren 2026-11-15):** dagens Västra-turer når tre av sex flyg (avgångarna 11:00 och
->     17:10 och ankomsten 16:45). Avgången 07:15 och ankomsterna 10:35 och 21:35 kräver extra turer, +44
->     fordonskm per vardag för alla tre, som körs av befintliga fordon (inga fler fordon).
-> - **UA 5:** med dagens drift ryms 16 av 20 Västra-turer via svängen, alltså utan att Västra och Östra slås ihop. Linje Norra får
->   6 minuter i centrum i stället för 4 vid alla byten Norra → Södra. Varianten med bara linje Norra rakt på (svängen utan
->   buss) ger samma vinst för Norra utan att belasta Västra.
+> - **UA 1b:** Västra 07:50, 08:20, 13:40 och 14:40 kör som i dag, eftersom de följs av Östras skolturer.
+> - **UA 4:** med dagens tidtabell ryms 7 av 20 turer, men ingen av dem når ett flyg. Huvudalternativet når tre av
+>   sex flyg (avgångarna 11:00 och 17:10 och ankomsten 16:45), samma som tidigare. Ankomsten 10:35 kan läggas till med
+>   en extra tur i ett befintligt uppehåll (+14,5 fordonskm per vardag, inga fler fordon).
+> - **UA 5:** varianten med bara linje Norra rakt på (svängen utan buss) ger samma vinst för Norra utan att belasta
+>   Västra.
 >
 > **Effekter:**
 >
@@ -69,21 +52,19 @@
 > - **N2 (UA 2):** 58 invånare får en hållplats inom 400 m.
 > - **Bo-Bil (UA 3):** 44 invånare får minst 30 avgångar per vardag, medan 23 invånare vid Vikingagränd förlorar
 >   hållplatsen.
-> - **Flygplatsen (UA 4):** 21 invånare nära flygplatsen får en hållplats inom 400 m.
+> - **Flygplatsen (UA 4):** 21 invånare nära flygplatsen får en hållplats inom 400 m med 3 avgångar per vardag.
 > - **Svängen (UA 5):** ingen förlorar hållplatsen inom 400 m. 125 invånare får fler avgångar och 62 lyfts till
 >   minst 30 avgångar per vardag, medan 11 invånare väster om Västra macken får 17 färre, eftersom linje Västra inte
 >   längre stannar där. Svängen har i dag cirka 1 påstigande per vardag.
-> - **Fler och färre avgångar (figur 4.16):** i UA 1a och 1b får 178 invånare 16 avgångar mer per vardag inom
->   400 m, i UA 2 får 58 invånare 20 mer, i UA 4 får 22 invånare 16 mer och i UA 5 får 125 invånare upp till 22
+> - **Fler och färre avgångar (figur 4.16):** i UA 1b får 178 invånare 16 avgångar mer per vardag inom 400 m (UA 1a
+>   8), i UA 2 får 58 invånare 20 mer, i UA 4 får 22 invånare 3 mer och i UA 5 får 125 invånare upp till 22
 >   mer. Färre avgångar ger UA 3, där 24 invånare vid Vikingagränd får 22 färre medan 44 vid Bo-Bil får 22 fler,
 >   och UA 5, där 11 invånare får 17 färre.
-> - **Genomgående linje Västra–Östra:** resor mellan Västra- och Östra-området slipper bytet i centrum. Med höstens resande
->   gäller det cirka 1,5 resor per vardag, och effekten ingår i restiderna.
 > - **Påstigande (höst 2026):** den nya hållplatsen i Möckelö Strand beräknas få 1,5–6,5 påstigande per vardag
->   och N2 2,2–11,8.
+>   (UA 1b) och N2 2,2–11,8.
 >
-> UA 1a, 1b, 4 och 5 använder samma tidsutrymme på linje Västra. Två av dem ryms inte tillsammans inom kravet utan
-> fler bussar. UA 5 i varianten med bara linje Norra rakt på påverkar inte linje Västra.
+> UA 1a, 1b, 4 och 5 använder samma lilla tidsutrymme på linje Västra och ryms inte fullt ut tillsammans utan fler
+> bussar. UA 5 i varianten med bara linje Norra rakt på påverkar inte linje Västra.
 
 ## 4.1 Ramen – dagens omlopp
 
@@ -126,14 +107,12 @@ Ett UA har verifierats på följande sätt:
    räcker med fem fordon och omloppstiden ökar med högst 10 minuter per dag. Toleransen motsvarar att dagens
    sista tur kan bli något längre.
 3. Ryms inte alla turer prövas turerna en i taget, och det redovisas hur många som ryms.
-4. **Sammanslagning (UA på linje Västra):** Västra och Östra slås ihop till en genomgående linje (avsnitt 4.5). Operatörens
-   omlopp ligger fast, så att varje Västra-tur fortsätter som den tur som samma buss kör i dag. Bussen fortsätter efter
-   0,5 minut, och Östra flyttas så att den startar när Västra har kommit tillbaka. Övriga avgångstider ligger fast.
-5. **Kravet för linje Västra–Östra (beställaren 2026-10-15):** varje varv, dvs. Västra-turen och Östra-turen, ska rymmas inom
-   55 minuter, så att det blir minst 5 minuter i centrum per timme, och helst inom 50 minuter. Tiden i centrum är genomgången Västra → Östra plus regleringen
-   före bussens nästa avgång. Kravet tillämpas på alla driftformer för UA på linje Västra, även med dagens tidtabell.
-   Varv som redan i dag har mindre marginal godtas oförändrade. I operatörens omlopp gäller det Västra 07:50 följd av
-   Östras skoltur 08:20 (4 minuter).
+4. **Linjerna körs var för sig.** Sammanslagning av Västra och Östra är utesluten (beställaren 2026-12-09, avsnitt 4.5).
+   För flygturerna i UA 4 ligger operatörens omlopp fast, och den Östra-tur som samma buss kör efter en flygtur avgår
+   så mycket senare att vändtiden blir minst 2 minuter. Övriga avgångstider ligger fast.
+5. **Tid i centrum för linje Västra:** varje varv, dvs. Västra-turen och Östra-turen, bör rymmas inom 55 minuter, så
+   att det blir minst 5 minuter i centrum per timme (beställaren 2026-10-15). Varv som redan i dag har mindre marginal
+   godtas oförändrade. I operatörens omlopp gäller det Västra 07:50 följd av Östras skoltur 08:20 (4 minuter).
 6. **Robusthet (UA 2 och 3):** varje varv, dvs. två på varandra följande byten, bör ha minst 3 minuters
    reglering vid något av bytena. Antalet varv utan sådan reglering redovisas. I dag finns ett sådant varv
    (linje Järsö 13:17–15:20).
@@ -187,7 +166,7 @@ UA 1a och 1b förlänger linje Västra till en ny hållplats, *Möckelö Strand 
 
 ![Principskiss UA 1](../output/kartor/skiss_ua1.png)
 
-*Principskiss UA 1. Linje Västra till Möckelö Strand ny via dagens vägar (UA 1a, fram och tillbaka) eller via förlängd Norrgårdsvägen (UA 1b, streckad), med Västra och Östra sammanslagna. Ej skalenlig.*
+*Principskiss UA 1. Linje Västra till Möckelö Strand ny via dagens vägar (UA 1a, fram och tillbaka) eller via förlängd Norrgårdsvägen (UA 1b, streckad). Ej skalenlig.*
 
 - **Syfte:** ge invånarna söder om Möckelö Strand en hållplats inom 400 m. Den nya hållplatsen når 178 av dem.
 - **I dag:** Möckelö Strand har 20 avgångar per vardag med linje Västra och cirka 5 påstigande per vardag (höst 2026).
@@ -221,57 +200,47 @@ kör) plus den befintliga vägen (2 min). Två varianter har prövats:
   tillbaka till Norrgårdsvägen på befintlig väg, bl.a. Möckelövägen, i stället för att vända. Det motsvarar
   beställarens skiss 2026-10-15 (slingan 3 min, minus 1 min som inte körs tillbaka, plus 0,5 min uppehåll).
 
-*Tabell 4.1. UA 1a och UA 1b – effekter och verifiering mot dagens omlopp (★ = huvudalternativ).*
+*Tabell 4.1. UA 1a och UA 1b – effekter och verifiering mot dagens omlopp (★ = huvudalternativ). Linjerna Västra
+och Östra körs var för sig (sammanslagning utesluten, beställaren 2026-12-09).*
 
 | | UA 1a – dagens vägar | UA 1b – förlängd Norrgårdsvägen, slinga |
 |---|---|---|
 | Körtid per tur | +4,5 min | +2,5 min (känslighet +3,5) |
-| **Västra och Östra sammanslagna** | **★ 16 av 20 turer, 5 bussar** | **★ 16 av 20 turer, 5 bussar** (känslighet: 16 av 20) |
-| Minsta tid i centrum i de ändrade varven (krav 5 min) | 5,5 min | 7,5 min (känslighet 6,5) |
-| Östra-turer som avgår senare än i dag | 14, 2 min efter pulsen | inga (känslighet: 14, 1 min) |
-| Västra-turer som kör som i dag | 07:50, 08:20, 13:40, 14:40 | 07:50, 08:20, 13:40, 14:40 |
-| Alla 20 turer, dagens tidtabell | 6 bussar – **utesluten** (kräver ett fordon till) | 5 bussar, men 1,5–2,5 min i centrum i varven med Östras skolturer – uppfyller inte kravet |
-| Dagens tidtabell, de turer som ryms | 8 av 20 | 16 av 20 (samma som sammanslagna) |
-| **Kostnad: fordonskm per vardag (per år)** | **+44 km (cirka +11 500)** | **+25 km (cirka +6 500)** |
+| **Dagens tidtabell, de turer som ryms** | **★ 8 av 20 turer, 5 bussar** | **★ 16 av 20 turer, 5 bussar** (känslighet +3,5 min: 8 av 20) |
+| Västra-turer som kör via Möckelö Strand ny | 09:50, 10:20, 13:10, 13:40, 15:40, 16:40, 17:40, 20:40 | alla utom 07:50, 08:20, 13:40, 14:40 |
+| Alla 20 turer, dagens tidtabell | 6 bussar – **utesluten** (kräver ett fordon till) | 5 bussar, men bara 0,5–1,5 min vändtid i varven med Östras skolturer – ryms inte |
+| **Kostnad: fordonskm per vardag (per år)** | **+22 km (cirka +5 800)** | **+25 km (cirka +6 500)** |
 | **Kostnad: fler fordon** | **Nej, 5 som i dag** (alla turer: +1, utesluten) | **Nej, 5 som i dag** |
 | Invånare som får hållplats inom 400 m | 178 | 178 |
-| Avgångar vid nya hållplatsen | 16 per vardag | 16 per vardag |
-| Invånare med fler / färre avgångar inom 400 m | 178 (+16) / 0 | 178 (+16) / 0 |
-| Uppskattat påstigande (höst 2026) | 1,5–6,5 per vardag | 1,5–6,5 per vardag |
-| Restid, befintliga resenärer | +25 resenärsminuter per vardag | +12 resenärsminuter per vardag |
+| Avgångar vid nya hållplatsen | 8 per vardag | 16 per vardag |
+| Invånare med fler / färre avgångar inom 400 m | 178 (+8) / 0 | 178 (+16) / 0 |
+| Uppskattat påstigande (höst 2026) | 0,7–3,3 per vardag | 1,5–6,5 per vardag |
+| Restid, befintliga resenärer | +14 resenärsminuter per vardag | +16 resenärsminuter per vardag |
 
-Restiden för befintliga resenärer är netto: omvägen för genomresande på linje Västra, cirka 8 resor per vardag, minus
-vinsten för resor mellan Västra och Östra som slipper bytet (cirka 3 resenärsminuter per vardag).
+Restiden för befintliga resenärer är omvägen för genomresande på linje Västra, cirka 8 resor per vardag.
 
 **Bedömning.**
 
 - **UA 1a, alla turer med dagens tidtabell – utesluten:** kräver ett sjätte fordon.
-- **UA 1a med dagens tidtabell:** ryms bara på 8 turer.
-- **UA 1a ★ med Västra och Östra sammanslagna (huvudalternativ):** 16 av 20 turer ryms med fem bussar (avsnitt 4.5,
-  figur 4.9). Östra avgår då 2 minuter efter pulsen på 14 turer, och de ändrade varven har minst 5,5 minuter i
-  centrum. Möckelö Strand ny kan alltså trafikeras redan med dagens vägar, utan fler bussar.
-- **UA 1b ★ med Västra och Östra sammanslagna (huvudalternativ):** 16 av 20 turer ryms med fem bussar. Västra-turen kommer
-  tillbaka en halv minut före Östras avgång, så Östra kan behålla pulsen, och varven har minst 7,5 minuter i centrum.
-  Med alla 20 turer får varven med Östras skolturer bara 1,5–2,5 minuter i centrum.
-- **Samma fyra turer kör som i dag i båda varianterna:**
-  - Västra 07:50, 13:40 och 14:40 följs av Östras skolturer (28–29 minuter). De varven har redan i dag bara 4–5
-    minuter i centrum.
-  - Västra 08:20 vänder direkt till Östras skoltur 08:45. Varvet har 7 minuter i centrum, men med omvägen startar
-    Östra 08:45 så mycket senare att det inte blir 5 minuter kvar (1a: 2,5 minuter, 1b: 4,5 minuter).
-- **UA 1b med Solberget indraget på Östras skolturer 14:10 och 15:10:** då ryms även Västra 13:40 och 14:40, alltså 18
-  av 20 turer. Varven blir dock 55,2 minuter, dvs. 4,8 minuter i centrum,
-  strax under kravet på 5 minuter. Med "säg 5 minuter" som riktvärde är det en möjlig variant att pröva mot
-  verkliga körtider. Solberget har cirka 16 påstigande per vardag (höst 2026).
-- **Effekt:** båda varianterna ger 178 invånare en hållplats inom 400 m med 16 avgångar per vardag. Ingen får
-  färre avgångar. Det beräknade påstigandet är 1,5–6,5 per vardag med höstens nivå.
+- **UA 1a ★ med dagens tidtabell (huvudalternativ):** 8 av 20 turer ryms med fem bussar, framför allt mitt på dagen
+  och på eftermiddagen. Omvägen på 4,5 minuter gör att de flesta Västra-turer inte hinner tillbaka till Östras
+  avgång en halvtimme senare.
+- **UA 1b ★ med dagens tidtabell (huvudalternativ):** 16 av 20 turer ryms med fem bussar. Västra-turen kommer
+  tillbaka före Östras avgång, så att båda linjerna behåller pulsen.
+- **Fyra turer kör som i dag i UA 1b:**
+  - Västra 07:50, 13:40 och 14:40 följs av Östras skolturer (28–29 minuter), som i dag har bara 4–5 minuter i
+    centrum per varv.
+  - Västra 08:20 vänder direkt till Östras skoltur 08:45.
+- **Effekt:** båda varianterna ger 178 invånare en hållplats inom 400 m – UA 1b med 16 och UA 1a med 8 avgångar per
+  vardag. Ingen får färre avgångar. Det beräknade påstigandet är 1,5–6,5 (UA 1b) respektive 0,7–3,3 (UA 1a) per
+  vardag med höstens nivå.
 
-UA 1a och UA 1b ger alltså lika många turer. Förlängningen av Norrgårdsvägen ger kortare omväg (2,5 i stället
-för 4,5 minuter), större marginal i centrum och att Östra kan behålla pulsen, men den förutsätter en ny väg. För 1a
-behövs en vändmöjlighet vid den nya hållplatsen.
+UA 1b ger alltså dubbelt så många turer som UA 1a och kortare omväg (2,5 i stället för 4,5 minuter), men den
+förutsätter en ny väg. För 1a behövs en vändmöjlighet vid den nya hållplatsen.
 
 ![Figur 4.2](../output/kartor/b4_2_mockelo_karta.png)
 
-*Figur 4.2. UA 1a och UA 1b – huvudalternativen. Linje Västra visas som del av den genomgående linjen Västra–Östra. Grönt
+*Figur 4.2. UA 1a och UA 1b – huvudalternativen. Grönt
 anger invånare som får bättre tillgänglighet och grått befolkning som
 fortfarande saknar hållplats inom 400 m. Linjerna och den befintliga vägen följer gatunätet (OSRM), och
 förlängningen (streckad) är schematisk eftersom vägen inte finns i dag.*
@@ -279,8 +248,8 @@ förlängningen (streckad) är schematisk eftersom vägen inte finns i dag.*
 ![Figur 4.3](../output/kartor/b4_3_mockelo_omlopp.png)
 
 *Figur 4.3. Omlopp före och efter för UA 1a och UA 1b, alla driftformer (★ = huvudalternativ). Skrafferad del av en tur är tillagd körtid och prickad ram
-anger att turen avgår senare än i dag. Rubriker i rött anger lösningar som kräver fler bussar eller inte
-uppfyller kravet på 5 minuter i centrum per varv. Blå markering anger kort byte inom linjeparet.*
+anger att turen avgår senare än i dag. Rubriker i rött anger lösningar som kräver fler bussar. Blå markering anger
+kort byte inom linjeparet.*
 
 ## 4.3 UA 2 – N2 på linje Östra
 
@@ -410,106 +379,15 @@ får bättre. Pilarna visar körriktningen.*
 
 *Figur 4.7. Omlopp före och efter för UA 3.*
 
-## 4.5 Sammanslagning av linjer
+## 4.5 Sammanslagning av linjer – utesluten
 
-### 4.5.1 Princip – ett varv inom timmen
+Beställaren har uteslutit att linjer slås ihop till genomgående linjer, t.ex. Västra och Östra till en linje
+Västra–Östra (2026-12-09). Linjerna körs därför var för sig i alla utredningsalternativ, och förarna byter som i
+dag mellan linjerna i paren Södra ↔ Norra och Östra ↔ Västra. En förlängning av linje Västra måste rymmas inom
+dagens vändtid i centrum. Annars kör turen som i dag, eller så avgår den Östra-tur som samma buss kör direkt efter
+några minuter senare (UA 4, flygturerna).
 
-Bussarna växlar redan i dag mellan linjerna i paren Södra ↔ Norra och Östra ↔ Västra. Varje byte har i dag en egen reglering,
-lika med linjens vändtid. Slås paret ihop till en genomgående linje fortsätter bussen direkt från A till B efter
-0,5 minut, och regleringen tas en gång per varv. Kravet (beställaren) är att hela varvet A + B ryms inom timmen
-med minst 5 minuter i centrum. Utrymmet för att förlänga A blir då det minsta av två tal:
-
-- **varvet inom timmen:** 60 − 5 − körtiden för A − körtiden för B;
-- **pulsen:** 30 − 0,5 − körtiden för A, om B ska avgå i pulsen. Flyttas B så att den startar när A har
-  kommit tillbaka gäller bara varvet.
-
-Om bytet skyltas som genomgående linje kan resenärerna dessutom sitta kvar på bussen.
-
-*Tabell 4.2. Utrymme för förlängning per tur utan fler bussar (30 minuters turintervall, vanligt varv).*
-
-| Linje (körtid) | Reglering ≥ 3 min vid varje byte | Genomgående, partnern i pulsen | Genomgående, partnern startar senare (varvet ≤ 55 min) |
-|---|---|---|---|
-| Norra (26 min), partner Södra | 1 min | 3,5 min | 6 min |
-| Södra (23 min), partner Norra | 4 min | 6 min | 6 min |
-| Västra (27 min), partner Östra | 0 min | 2,5 min | 5 min |
-| Östra (23 min, skolturer 28–29), partner Västra | 4 min | 5 min | 5 min |
-
-I varven med Östras skolturer finns inget utrymme alls för linje Västra: 27 + 28 minuter lämnar bara 5 minuter i
-centrum, vilket är kravet.
-
-**Behov.** Behovet har jämförts med de nio områden som enligt kapitel 3 kräver ändrad linjesträckning
-(figur 4.8). Behövd tid per tur har beräknats som två gånger avståndet till närmaste körväg × 1,3 i
-hastigheten 25 km/h plus 0,5 minuts uppehåll. För Möckelö Strand har beställarens restider via dagens vägar
-(1a, 4,5 min) använts.
-
-- **Ryms som genomgående linje med Östra i pulsen:** Solberget (linje Östra, cirka 5 min), Kalmsta (linje Östra, cirka
-  4,5 min) och Solberget södra (linje Östra, cirka 4 min).
-- **Ryms om partnerlinjen startar senare än pulsen:**
-  - Möckelö Strand (linje Västra, 4,5 min, se avsnitt 4.5.2);
-  - Dalkullavägen (linje Västra, 4,4 min).
-- **Ryms inte:** Lillåkersvägen (linje Norra, 6,5 min), Österkalmare (linje Norra, 10 min) och Strömsnäs (linje Östra,
-  10 min) kräver en större omläggning.
-
-Utrymmet i ett par kan bara användas en gång, eftersom kravet gäller hela varvet. Förlängs linje Västra med 4,5
-minuter finns bara 0,5 minut kvar för Östra. Tabellen gäller vanliga varv. I varven med Östras skolturer är utrymmet
-mindre.
-
-**Resor som kan bli direkta.** Skyltas bytet som genomgående linje kan resenärerna sitta kvar. För dagens
-par ger det cirka 2,5 resor per vardag (Norra/Södra) respektive 1,5 (Västra/Östra), med höstens resande. Paret Södra/Östra skulle ge
-flest, cirka 7 per vardag, men är inte ett av dagens par. Paren avgår från samma hållplatsläge i centrum
-(Västra och Östra från läge 66202, Norra och Södra från läge 66201).
-
-![Figur 4.8](../output/kartor/b4_8_sammanslagning.png)
-
-*Figur 4.8. Sammanslagning av linjer. Till vänster områden utan hållplats inom 400 m. Uppe till höger
-tidsutrymmet per linje (minuter per tur) i ett vanligt varv, med kravet 5 minuter i centrum per varv. Nere
-till höger resor per vardag som kan bli direkta om bytet skyltas som genomgående linje.*
-
-### 4.5.2 Västra och Östra sammanslagna – Möckelö Strand ny redan med dagens vägar?
-
-Ett varv Västra → Östra → Västra tar 60 minuter, och två bussar kör varvet med 30 minuters förskjutning (figur 4.9). Kravet
-är minst 5 minuter i centrum per varv.
-
-- **I dag:** varvet består av Västra (27 min), byte (3 min), Östra (23 min) och byte (7 min), dvs. 10 minuter i centrum.
-  Med Östras skolturer (28 min) blir det 5 minuter, och med skolturen 08:20 (29 min) 4 minuter. Avvikelserna i
-  operatörens omlopp redovisas i avsnitt 4.1.
-- **1a med dagens tidtabell:** Västra tar 31,5 minuter och kommer tillbaka 1,5 minut efter att Östra ska avgå. Bara 8 av
-  20 turer ryms.
-- **1a med Västra och Östra sammanslagna:** bussen fortsätter som linje Östra efter 0,5 minut. Östra avgår då 2 minuter efter
-  pulsen, och varvet får 5,5 minuter i centrum. Det ryms.
-- **1b med Västra och Östra sammanslagna:** Västra tar 29,5 minuter och hinner till Östras avgång i pulsen. Varvet får 7,5
-  minuter i centrum.
-- **Varv med Östras skolturer:** 1a ger 0,5 minut och 1b 2,5 minuter i centrum. Där kör Västra-turen som i dag.
-
-Varje Västra-tur har prövats för sig med operatörens omlopp (b4_omlopp.py, figur 4.3). Resultatet:
-
-- **Turer:** 16 av 20 Västra-turer kan trafikera Möckelö Strand ny med fem bussar, både i 1a och 1b. 07:50, 08:20,
-  13:40 och 14:40 kör som i dag.
-- **Östras avgångar (1a):** 14 av Östras 20 turer avgår 2 minuter senare än i dag, dvs. :22/:52 i stället för
-  :20/:50 på förmiddagen och :12/:42 i stället för :10/:40 på eftermiddagen. I 1b avgår Östra som i dag.
-- **Kostnad:** +44 fordonskm per vardag i 1a och +25 i 1b; inga fler fordon.
-
-**Konsekvenser för resenärerna.** Resenärer som byter till linje Östra i pulsen får i 1a 2 minuter längre väntan,
-och Östra kommer tillbaka till centrum 2 minuter senare. Östra når ändå centrum före nästa pulsavgång. Resenärer som åker
-vidare från Västra till Östra kan sitta kvar. Nätverksmodellen räknar med det: resor mellan Västra- och Östra-området slipper
-bytesstraffet. Med höstens resande gäller det cirka 1,5 resor per vardag, och restiden minskar med cirka 3
-resenärsminuter per vardag (2,3 minuter per resa). Modellen räknar med en schablon för byten och fångar därför inte de 2 minuterna.
-
-**Bedömning.** Ja – med Västra och Östra sammanslagna kan Möckelö Strand ny trafikeras redan med dagens vägar, på 16 av
-20 turer och med dagens fem bussar. Förlängningen av Norrgårdsvägen (1b) ger inte fler turer, men den ger
-följande:
-
-- **Kortare omväg:** 2,5 i stället för 4,5 minuter per tur.
-- **Större marginal:** minst 7,5 i stället för 5,5 minuter i centrum per varv.
-- **Pulsen kvar:** Östra kan behålla sina avgångar i pulsen.
-
-För 1a behövs en vändmöjlighet vid den nya hållplatsen.
-
-![Figur 4.9](../output/kartor/b4_9_sammanslagning_vo.png)
-
-*Figur 4.9. Sammanslagning av linje Västra och Östra: tidsbudget per varv med tiden i centrum mot kravet 5 minuter.*
-
-## 4.6 UA 4 – Linje Västra–Östra via flygplatsen
+## 4.6 UA 4 – Linje Västra via flygplatsen
 
 **Introduktion.** Mariehamns flygplats har vardagar sex flyg till och från Stockholm-Arlanda och Åbo, men ingen
 busslinje når terminalen i dag. Närmaste hållplats är Posten på Flygfältsvägen, cirka 800 m längs vägen från
@@ -517,15 +395,16 @@ terminalen. Där stannar linje Västra och landsbygdslinjerna 1 och 4. UA 4 lede
 
 ![Principskiss UA 4](../output/kartor/skiss_ua4.png)
 
-*Principskiss UA 4. Linje Västra via flygplatsen, med Västra och Östra sammanslagna. Ej skalenlig.*
+*Principskiss UA 4. Linje Västra via flygplatsen. Ej skalenlig.*
 
 - **Syfte:** kollektivtrafik till och från flyget. Resenären ska kunna vara på flygplatsen 2–1,5 timmar före
   avgång och åka därifrån cirka 30 minuter efter landning (beställaren).
 - **I dag:** Posten har 24 avgångar per vardag och cirka 2 påstigande per vardag på linje Västra.
-- **Prövas:**
-  - alla Västra-turer via terminalen, med dagens tidtabell och med Västra och Östra sammanslagna;
-  - med hållplatsen Solberget indragen;
-  - bara de turer som når ett flyg (UA 4Y);
+- **Prövas** (linjerna Västra och Östra körs var för sig):
+  - alla Västra-turer via terminalen med dagens tidtabell;
+  - de turer som ryms med dagens tidtabell;
+  - bara de turer som når ett flyg, där den Östra-tur som samma buss kör efter avgår några minuter senare
+    (huvudalternativ);
   - extra turer för de flyg som tidtabellen inte når.
 - **Det som avgör:** omvägens körtid, cirka 5 minuter per tur, och vilka flyg som ska nås.
 
@@ -558,8 +437,8 @@ Flygtiderna antas vara desamma alla vardagar. Skärmbilderna visar olika datum (
 | Ankomst 16:45 från Åbo (HP 286) | 17:10–17:30 | **Västra 17:10** | 17:27 (42 min efter) |
 | Ankomst 21:35 från Stockholm-Arlanda (HP 284) | 22:00–22:20 | ingen – sista Västra-turen (20:40) är där 20:56 | – |
 
-Dagens Västra-turer når alltså tre av sex flyg: avgångarna 11:00 och 17:10 och ankomsten 16:45. UA 4Y av linjen kör
-till flygplatsen bara på dessa tre turer (Västra 08:50, 15:10 och 17:10).
+Dagens Västra-turer når alltså tre av sex flyg: avgångarna 11:00 och 17:10 och ankomsten 16:45. Huvudalternativet
+kör till flygplatsen bara på dessa tre turer (Västra 08:50, 15:10 och 17:10).
 
 För de tre andra flygen har extra Västra-turer via flygplatsen prövats. De körs av ett omlopp som står stilla, så
 inget extra fordon behövs:
@@ -579,145 +458,74 @@ inget extra fordon behövs:
   förlänger trafikdygnet för omlopp 204 respektive 205. Anropsstyrd trafik eller taxi bör jämföras för dessa
   två flyg.
 
-**Solberget.** Hållplatsen Solberget på linje Östra ligger på en omväg. Dras den in kör bussen direkt mellan
-grannhållplatserna, vilket sparar 1,6–2,5 minuter per Östra-tur. Det har prövats som ett sätt att få mer tid i
-varvet Västra + Östra.
+*Tabell 4.4. UA 4 – alla driftformer, verifiering mot dagens omlopp (★ = huvudalternativ). Västra och Östra körs
+var för sig.*
 
-*Tabell 4.4. UA 4 – alla driftformer, verifiering mot dagens omlopp (★ = huvudalternativ).*
-
-| Driftform | Turer via flygplatsen | Fordon | Fler fordon? | Minsta tid i centrum i de ändrade varven (krav 5 min) | Fordonskm per vardag |
+| Driftform | Turer via flygplatsen | Flyg som nås | Fordon | Fler fordon? | Fordonskm per vardag |
 |---|---|---|---|---|---|
-| Alla turer, dagens tidtabell – **utesluten** | 20 av 20 | **6** | **Ja, +1** | – | +34 |
-| Dagens tidtabell, de turer som ryms | 7 av 20 | 5 | Nej | 8 min | +12 |
-| **★ Västra och Östra sammanslagna** | **16 av 20** | 5 | Nej | 5 min | +27 |
-| Västra och Östra sammanslagna + Solberget indragen | 16 av 20 | 5 | Nej | 7,1 min | +27 |
-| UA 4Y: flygturerna, dagens tidtabell | 0 av 3 | 5 | Nej | – | ±0 |
-| **UA 4Y: flygturerna, Västra och Östra sammanslagna** | **3 av 3** | 5 | Nej | 5 min | +5 |
-| UA 4Y: dito + Solberget indragen | 3 av 3 | 5 | Nej | 7,1 min | +5 |
-| Extra turer för flygen 07:15, 10:35 och 21:35 (tabell 4.4b) | 3 extra turer | 5 | Nej | – | +44 |
-| Känslighet 4 min, sammanslagna | 16 av 20 | 5 | Nej | 6 min | +27 |
-| Känslighet 6 min, sammanslagna | 6 av 20 | 5 | Nej | 7 min | +10 |
+| Alla turer, dagens tidtabell – **utesluten** | 20 av 20 | 3 av 6 | **6** | **Ja, +1** | +34 |
+| Dagens tidtabell, de turer som ryms | 7 av 20 | 0 av 6 | 5 | Nej | +12 |
+| Flygturerna, dagens tidtabell | 0 av 3 | 0 av 6 | 5 | Nej | ±0 |
+| **★ Flygturerna, Östra-turen efter avgår 4 min senare** | **3 av 3** | **3 av 6** | 5 | Nej | +5 |
+| Extra tur 10:50 för ankomsten 10:35 (tabell 4.4b) | 1 extra tur | +1 | 5 | Nej | +14,5 |
+| Extra turer för alla tre övriga flyg (tabell 4.4b) | 3 extra turer | +3 | 5 | Nej | +43,5 |
+| Känslighet 4 min omväg, flygturerna | 3 av 3 (Östra 3 min senare) | 3 av 6 | 5 | Nej | +5 |
+| Känslighet 6 min omväg, flygturerna | 1 av 3 (Västra 17:10) | 1 av 6 | 5 | Nej | +2 |
 
 **Resultat.**
 
-- **Dagens tidtabell:** omvägen ryms inte. Alla turer kräver ett sjätte fordon, och utan extra fordon ryms bara
-  7 av 20 turer.
-- **Västra och Östra sammanslagna:** bussen fortsätter direkt som linje Östra, och Östra avgår 2,5 minuter efter pulsen. Då ryms
-  16 av 20 turer, och de ändrade varven har minst 5 minuter i centrum, alltså precis kravet. Fyra turer ryms inte:
-  - Västra 07:50, 13:40 och 14:40 följs av Östras skolturer: 32 + 28 minuter lämnar ingen tid i centrum;
-  - Västra 08:20 vänder direkt till Östras skoltur 08:45 och skulle få 2 minuter.
-- **Solberget indragen dessutom:** Östra 08:45 blir 2,2 minuter kortare, men Västra 08:20 ryms ändå inte. Indragningen
-  ger alltså inga fler turer, bara mer tid i centrum (minst 7,1 minuter), medan 49 invånare runt Solberget får
-  20 avgångar färre per vardag.
-- **UA 4Y:** de tre flygturerna (Västra 08:50, 15:10 och 17:10) ryms med Västra och Östra sammanslagna, utan att Solberget
-  dras in. Varven har minst 5 minuter i centrum, och Östra 09:20, 15:40 och 17:40 avgår 2,5 minuter efter pulsen.
-  Med dagens tidtabell ryms ingen av dem.
-- **Flygen:** huvudalternativet (16 av 20 turer) innehåller alla tre turer som når ett flyg. Både UA 4 ★ och
-  UA 4Y når därmed tre av sex flyg; övriga tre kräver extra turer (tabell 4.4b).
-- **Känslighet:** med 3–5 minuters omväg ryms samma 16 turer. Den beräknade omvägen, 5 minuter, ligger precis
-  på gränsen med exakt 5 minuter i centrum. Med 5,5–7 minuter behöver Solberget dras in på en del Östra-turer (se
-  känsligheten nedan).
-
-**Känslighet – omvägens körtid och Solberget på utvalda turer (tabell 4.5).** Omvägens körtid är osäker,
-eftersom bussens verkliga körtid till terminalen inte är mätt. Östra startar när Västra har kommit tillbaka, och fyra driftformer har prövats
-för omvägar på 3–8 minuter:
-
-- **A:** varvet Västra + Östra ≤ 55 minuter (kravet), Solberget kvar. Det är huvudalternativet.
-- **B:** som A, men Solberget dras in på de Östra-turer där varvet annars inte ryms. Det gäller bara den Östra-tur som
-  följer en Västra-tur via flygplatsen.
-- **C:** varvet ≤ 50 minuter (helst), Solberget kvar.
-- **D:** som C, men Solberget dras in där det behövs.
-
-*Tabell 4.5. UA 4 – känslighet: turer via flygplatsen per omväg och driftform, alla 20 Västra-turer / UA 4Y:s 3
-flygturer, fem bussar. "Östra startar efter pulsen" gäller driftform A och B.*
-
-| Omväg per tur | Östra startar efter pulsen (högst) | A – varvet ≤ 55 min (krav), Solberget kvar | B – varvet ≤ 55 min, Solberget indraget där det behövs | C – varvet ≤ 50 min (helst), Solberget kvar | D – varvet ≤ 50 min, Solberget indraget där det behövs |
-|---|---|---|---|---|---|
-| 3 min | 0,5 min | 16 / 3 | 17 / 3 – Solberget indraget på Östra 08:45 | 6 / 1 | 6 / 1 |
-| 4 min | 1,5 min | 16 / 3 | 17 / 3 – Solberget indraget på Östra 08:45 | 4 / 1 | 6 / 1 – Solberget indraget på 2 Östra-turer |
-| **5 min (beräknad)** | **2,5 min** | **16 / 3** | 16 / 3 | 4 / 1 | 4 / 1 |
-| 5,5 min | 3 min | 6 / 1 | 16 / 3 – Solberget indraget på 10 / 2 Östra-turer | 4 / 1 | 4 / 1 |
-| 6 min | 3,5 min | 6 / 1 | 16 / 3 – Solberget indraget på 10 / 2 Östra-turer | 4 / 1 | 4 / 1 |
-| 6,5 min | 4 min | 6 / 1 | 16 / 3 – Solberget indraget på 10 / 2 Östra-turer | 4 / 1 | 4 / 1 |
-| 7 min | 4,5 min | 6 / 1 | 16 / 3 – Solberget indraget på 10 / 2 Östra-turer | 4 / 1 | 4 / 1 |
-| 7,5 min | 5 min | 6 / 1 | 6 / 1 | 4 / 1 | 4 / 1 |
-| 8 min | 5,5 min | 6 / 1 | 6 / 1 | 4 / 1 | 4 / 1 |
-
-- **Upp till 5 minuters omväg** ryms 16 av 20 turer (UA 4Y 3 av 3) utan att Solberget dras in. Vid 5 minuter
-  startar Östra 2,5 minuter efter pulsen och varven har exakt 5 minuter i centrum. Med upp till 4 minuter ryms
-  dessutom Västra 08:20 om Solberget dras in på Östra 08:45.
-- **Med 5,5–7 minuters omväg** behövs Solberget. Dras hållplatsen in på de Östra-turer som följer en Västra-tur via
-  flygplatsen ryms fortfarande 16 av 20 turer (UA 4Y 3 av 3). Det gäller 10 Östra-turer (UA 4Y: Östra 09:20 och 15:40),
-  och Östra-turen blir då 1,6–2,5 minuter kortare. Östra startar 3–4,5 minuter efter pulsen. Utan indragning (A) når
-  bara Västra 17:10 flygplatsen, och flygen 11:00 och 17:10 går förlorade.
-- **Solberget i B:** hållplatsen behålls med 10 av 20 avgångar (alla turer) eller 18 av 20 (UA 4Y). Ingen
-  förlorar hållplatsen inom 400 m. Med alla turer får 49 invånare lägre turtäthetsklass (10 avgångar färre per
-  vardag), vilket berör cirka 8 av Solbergets cirka 16 påstigande per vardag (höst 2026). Med UA 4Y byter ingen
-  klass, och cirka 1,6 påstigande per vardag berörs.
-- **Över 7 minuter** ryms bara 6 Västra-turer: de som följs av uppställning eller dagens slut (Västra 09:50, 10:20, 17:10
-  och 20:40) och de som följs av Östras korta eftermiddagsturer (Västra 13:10 och 14:10).
-- **Helst ≤ 50 minuter (C och D)** nås bara i varv där Östra-turen är kort (13:40 och 14:40, 20 minuter) eller
-  bussen ställs upp efteråt. Dagens vanliga varv ligger redan på exakt 50 minuter.
-
-Körtiden till terminalen bör därför mätas. Blir den högst 5 minuter behövs ingen indragning. Blir den
-5,5–7 minuter är det rimligt att dra in Solberget bara på de Östra-turer som följer flygturerna (UA 4Y: Östra 09:20 och 15:40).
-Solberget har fler resenärer under terminstid än vad sommardatan visade, så indragningen bör begränsas till
-de turer där den verkligen behövs.
+- **Dagens tidtabell:** omvägen ryms inte. Med omvägen tar Västra 32 minuter, och bussen hinner inte tillbaka till
+  Östras avgång en halvtimme senare. Alla turer kräver ett sjätte fordon. Utan extra fordon ryms 7 av 20 turer
+  (Västra 09:50, 10:20, 13:10, 13:40, 15:40, 16:40 och 17:40), men ingen av dem når ett flyg.
+- **Flygturerna med senare Östra-tur (huvudalternativ):** de tre Västra-turer som når ett flyg (08:50, 15:10 och 17:10)
+  kör via flygplatsen. Den Östra-tur som samma buss kör direkt efter avgår 4 minuter senare än i dag (Östra 09:24,
+  15:44 och 17:44 i stället för 09:20, 15:40 och 17:40), så att bussen får 2 minuters vändtid i centrum. Östra-turen
+  har marginal nog att ta igen förskjutningen, så inga andra turer påverkas. Det ryms med fem bussar.
+- **Flygen:** huvudalternativet når samma tre av sex flyg som när Västra och Östra var sammanslagna – avgångarna
+  11:00 och 17:10 och ankomsten 16:45.
+- **Fler flyg utan fler bussar:** ankomsten 10:35 kan nås med en extra tur 10:50 i omlopp 204:s uppehåll mitt på
+  dagen (+14,5 fordonskm per vardag). Då nås fyra av sex flyg. Avgången 07:15 och ankomsten 21:35 ligger utanför
+  dagens trafikdygn och förlänger omlopp 204 respektive 205.
+- **Känslighet:** med 4 minuters omväg räcker 3 minuters senare Östra-tur. Med 6 minuter ryms bara Västra 17:10,
+  eftersom bussen annars får för lite tid i centrum mellan Östra-turen och nästa Västra-tur.
 
 **Effekter.**
 
-- **Täckning:** 21 invånare nära terminalen får en hållplats inom 400 m med 16 avgångar per vardag (UA 4Y 3).
-  Ingen får färre avgångar.
-- **Restid:** genomresande på linje Västra får cirka 5 minuter längre restid på de turer som kör via flygplatsen.
-  Netto, med vinsten för resor mellan Västra och Östra som slipper bytet, blir det cirka 35 resenärsminuter per vardag
-  (UA 4Y cirka 4).
+- **Täckning:** 21 invånare nära terminalen får en hållplats inom 400 m med 3 avgångar per vardag (4 med den extra
+  turen 10:50). Ingen får färre avgångar.
+- **Restid:** genomresande på linje Västra får cirka 5 minuter längre restid på de tre turerna, cirka 7
+  resenärsminuter per vardag. Resenärer som byter från Västra till de tre senarelagda Östra-turerna får 4 minuter
+  längre väntan.
 - **Flygresenärerna:** OD-matrisen saknar flygplatsen som målpunkt, så nyttan för dem ingår inte i beräkningen.
-- **Solberget (bara i varianten med indragning på alla turer):** 49 invånare får 20 avgångar färre per vardag,
-  och 42 av dem förlorar hållplatsen inom 400 m. Hållplatsen har cirka 16 påstigande per vardag (höst 2026),
-  vilket talar emot att dra in den på alla turer.
 
 **Bedömning.**
 
-- **Utesluten:** att bara förlänga linje Västra till flygplatsen. Med dagens tidtabell krävs en sjätte buss.
-- **Det enda rimliga är en genomgående linje Västra–Östra:** Västra och Östra slås ihop, och Östra avgår upp till 2,5 minuter efter
-  pulsen.
-- **Huvudalternativ ★:** linje Västra–Östra via flygplatsen. 16 av 20 turer ryms med fem bussar, och Solberget behålls.
-  Kostnaden är +27 fordonskm per vardag (cirka +7 200 per år), inga fler fordon.
-  Huvudalternativet visas i figur 4.10.
-- **UA 4Y:** samma linje, men bara de tre flygturerna (Västra 08:50, 15:10 och 17:10) går via flygplatsen. Alla tre
-  ryms med kravet uppfyllt, och Solberget behålls. Kostnaden är +5 fordonskm per vardag, inga fler fordon.
-- **Flygen:** både UA 4 ★ och UA 4Y når tre av sex flyg (avgångarna 11:00 och 17:10 och ankomsten 16:45). För
-  alla sex flyg behövs tre extra turer, +44 fordonskm per vardag, som körs av befintliga fordon (tabell 4.4b).
-  Den extra turen 10:50 för ankomsten 10:35 ryms i ett uppehåll i ett befintligt omlopp. Morgonflyget 07:15 och
-  kvällsflyget 21:35 ligger utanför dagens trafikdygn och bör jämföras med anropsstyrd trafik.
+- **Utesluten:** att förlänga alla Västra-turer till flygplatsen. Med dagens tidtabell krävs en sjätte buss.
+- **Huvudalternativ ★:** linje Västra kör via flygplatsen på de tre turer som når ett flyg (08:50, 15:10 och 17:10),
+  och de tre Östra-turer som följer avgår 4 minuter senare. Flygplatsen nås då vid samma tre flyg som tidigare, med
+  fem bussar och utan sammanslagning. Kostnaden är +5 fordonskm per vardag (cirka +1 700 per år).
+- **Tillval:** en extra tur 10:50 för ankomsten 10:35 ryms i ett befintligt uppehåll (+14,5 fordonskm per vardag).
+  Uppehållet används troligen för förarens rast, så det behöver stämmas av med operatören. Morgonflyget 07:15 och
+  kvällsflyget 21:35 bör jämföras med anropsstyrd trafik eller taxi.
 
-Det som behöver beslutas är om en 2,5 minuter senare avgång för Östra är acceptabel (14 turer, i UA 4Y 3 turer), och
-vilka av de tre flygen utanför dagens tidtabell som ska nås. Den verkliga körtiden till terminalen bör mätas
-innan alternativet går vidare, eftersom den beräknade omvägen ligger precis på gränsen för kravet.
-UA 4 konkurrerar om samma tidsutrymme som Möckelö Strand ny (UA 1a och 1b), eftersom båda förlänger linje Västra. Två
-förlängningar av Västra ryms inte tillsammans inom kravet utan fler bussar. Hur UA kan kombineras prövas i ett senare
-skede.
+Det som behöver beslutas är om tre Östra-avgångar per vardag kan gå 4 minuter senare. Den verkliga körtiden till
+terminalen bör mätas: blir omvägen 6 minuter ryms bara en av flygturerna.
 
 ![Figur 4.10](../output/kartor/b4_10_ua4_karta.png)
 
-*Figur 4.10. UA 4 – huvudalternativet: linje Västra–Östra (Västra och Östra sammanslagna) via flygplatsen.
-Körvägen följer gatunätet (OSRM). Kartan visar bara huvudalternativet; övriga driftformer finns i tabell 4.4.*
+*Figur 4.10. UA 4 – huvudalternativet: linje Västra via flygplatsen på flygturerna. Körvägen följer gatunätet
+(OSRM). Kartan visar bara huvudalternativet; övriga driftformer finns i tabell 4.4.*
 
 ![Figur 4.20](../output/kartor/b4_20_flygplatsen_zoom.png)
 
-*Figur 4.20. UA 4 – flygplatsen inzoomad: linje Västra–Östra kör från Posten söderut till Flygfältsvägen, upp till
+*Figur 4.20. UA 4 – flygplatsen inzoomad: linje Västra kör från Posten söderut till Flygfältsvägen, upp till
 terminalen, vänder i slingan framför terminalbyggnaden och kör samma väg tillbaka förbi Posten mot Källarvägen.
 Pilarna visar körriktningen.*
-
-![Figur 4.11](../output/kartor/b4_11_flygplatsen_vo.png)
-
-*Figur 4.11. UA 4: tidsbudget per varv Västra + Östra med tiden i centrum mot kravet 5 minuter.*
 
 ![Figur 4.12](../output/kartor/b4_12_flygplatsen_omlopp.png)
 
 *Figur 4.12. Omlopp före och efter för UA 4, alla driftformer (★ = huvudalternativ). Skrafferad del är tillagd
-körtid, svart prickad ram anger att turen avgår senare än i dag och ett svart streck i en Östra-tur anger kortare
-körtid (Solberget indragen).*
+körtid och svart prickad ram anger att turen avgår senare än i dag.*
 
 
 ![Figur 4.19](../output/kartor/b4_19_flygtider.png)
@@ -742,7 +550,7 @@ till Maxinge.
   påstigande per vardag.
 - **Prövas:**
   - linje Norra rakt på Västra utfarten på alla 22 turer;
-  - linje Västra via svängen, med dagens drift och med Västra och Östra sammanslagna;
+  - linje Västra via svängen med dagens tidtabell (Västra och Östra körs var för sig);
   - en variant utan buss i svängen.
 - **Det som avgör:** om linje Västras längre körtid ryms, och om gångavståndet till Västra utfarten är acceptabelt.
 
@@ -770,24 +578,21 @@ till Maxinge.
 
 *Tabell 4.6. UA 5 – driftformer, verifiering mot dagens omlopp (★ = huvudalternativ).*
 
-| Driftform | Västra-turer via svängen | Fordon | Fler fordon? | Minsta tid i centrum, ändrade varv Västra + Östra (krav 5 min) | Linje Norra i centrum | Fordonskm per vardag |
-|---|---|---|---|---|---|---|
-| Alla Västra-turer, dagens drift | 20 av 20 | 5 | Nej | 2 min – ryms inte | 4 → 6 min | −1 |
-| Dagens drift, de turer som ryms | 16 av 20 | 5 | Nej | 8 min | 4 → 6 min | −1 |
-| **★ Västra och Östra sammanslagna** | **17 av 20** | 5 | Nej | 5 min | 4 → 6 min | −1 |
-| Känslighet 1 min, sammanslagna | 17 av 20 | 5 | Nej | 6 min | 4 → 5 min | −1 |
-| Variant: bara linje Norra rakt på, svängen utan buss | 0 | 5 | Nej | – (Västra oförändrad) | 4 → 6 min | −4 |
+| Driftform | Västra-turer via svängen | Fordon | Fler fordon? | Linje Norra i centrum | Fordonskm per vardag |
+|---|---|---|---|---|---|
+| Alla Västra-turer, dagens tidtabell | 20 av 20 | 5 | Nej, men varven med Östras skolturer får 2 min i centrum – ryms inte | 4 → 6 min | −1 |
+| **★ Dagens tidtabell, de turer som ryms** | **16 av 20** | 5 | Nej | 4 → 6 min | −1 |
+| Känslighet 1 min, de turer som ryms | 16 av 20 | 5 | Nej | 4 → 5 min | −1 |
+| Variant: bara linje Norra rakt på, svängen utan buss | 0 | 5 | Nej | 4 → 6 min | −4 |
 
 **Omlopp (figur 4.18).**
 
 - **Linje Norra** får 6 minuter i centrum i stället för 4 vid alla 20 byten Norra → Södra. Det är 0,7 timmar mer
   reglering per vardag, med samma bussar och samma tidtabell för Södra. Det är den stora vinsten med alternativet:
   en försening på Norra sprids inte lika lätt vidare till Södra.
-- **Linje Västra och Östra sammanslagna (★):** 17 av 20 Västra-turer ryms via svängen. Västra 07:50, 13:40 och 14:40 följs av
-  Östras skolturer och kör rakt som i dag. Västra 08:20 ryms om Östra 08:45 avgår 2,5 minuter senare. Med 1 minuts körtid
-  ryms samma 17 turer, och Östra 08:45 avgår 1,5 minut senare.
-- **Dagens drift (Västra och Östra var för sig):** 16 av 20 Västra-turer ryms via svängen, och då kör även Västra 08:20 rakt.
-  UA 5 kräver alltså inte att Västra och Östra slås ihop, till skillnad från UA 1a, 1b och 4.
+- **Dagens tidtabell (★):** 16 av 20 Västra-turer ryms via svängen. Västra 07:50, 13:40 och 14:40 följs av Östras
+  skolturer, och Västra 08:20 vänder direkt till Östras skoltur 08:45; de fyra kör rakt som i dag. Med 1 minuts
+  körtid ryms samma 16 turer.
 - **Alla 20 Västra-turer** ryms inte. Varven med Östras skolturer får bara 2 minuter i centrum.
 - **Kostnad:** −1 fordonskm per vardag (cirka −200 per år), eftersom Norras väg rakt på är kortare än svängen;
   inga fler fordon. Linje Norras vinst blir väntetid i centrum.
@@ -802,13 +607,13 @@ till Maxinge.
   22 fler per vardag. Det gäller dels invånare kring Cedersvägen och Klintvägen som redan har linje Norra vid
   Sjukhuset och nu också får Västra, dels invånare väster om Västra macken som får linje Norra. 62 invånare lyfts till
   minst 30 avgångar per vardag. 11 invånare väster om Västra macken får 17 avgångar färre, eftersom linje Västra inte
-  längre stannar där och de redan har linje Norra inom 400 m. Effekten är netto +1 837 invånare × avgångar per vardag.
-- **Svängens hållplatser** (Stenhuggarvägen, Cedersvägen och Klintvägen) får 17 Västra-turer i stället för 22 Norra-turer,
-  och Västra macken får 22 Norra-turer i stället för 17 Västra-turer. Vid Västra 07:50, 13:40 och 14:40 kör ingen buss
-  svängen, och resenärerna får gå till Västra utfarten.
+  längre stannar där och de redan har linje Norra inom 400 m. Effekten är netto +1 765 invånare × avgångar per vardag.
+- **Svängens hållplatser** (Stenhuggarvägen, Cedersvägen och Klintvägen) får 16 Västra-turer i stället för 22 Norra-turer,
+  och Västra macken får 22 Norra-turer i stället för 16 Västra-turer. Vid Västra 07:50, 08:20, 13:40 och 14:40 kör ingen
+  buss svängen, och resenärerna får gå till Västra utfarten.
 - **Restid:** cirka 4 resenärer per vardag åker genom svängen på linje Norra och sparar 2 minuter. Netto blir det
-  cirka 9–10 resenärsminuter kortare restid per vardag, inklusive resor mellan Västra och Östra som slipper bytet. Med
-  1 minuts körtid är effekten i stort sett noll (+2 resenärsminuter).
+  cirka 8 resenärsminuter kortare restid per vardag. Med 1 minuts körtid är effekten i stort sett noll (+2
+  resenärsminuter).
 - **Till Maxinge:** linje Norra går i dag Centrum → Maxinge → … → Sjukhuset → svängen → Centrum. Den som ska från
   Cedersvägen till Maxinge åker alltså redan i dag via centrum. Från Västra macken (riktning ut från stan) går
   landsbygdslinjerna 2–4 till Maxinge 7 gånger per vardag (7–9 minuter). Landsbygdslinjerna ingår inte i
@@ -827,15 +632,15 @@ Västra macken, och lutningen bör bedömas på plats.
 
 **Bedömning.**
 
-- **Huvudalternativ ★:** linje Västra via Cedersvägen med Västra och Östra sammanslagna. 17 av 20 Västra-turer kör svängen,
-  och alternativet ryms med fem bussar. Med dagens drift ryms 16 av 20 utan sammanslagning.
+- **Huvudalternativ ★:** linje Västra via Cedersvägen med dagens tidtabell. 16 av 20 Västra-turer kör svängen, och
+  alternativet ryms med fem bussar.
 - **Den stora vinsten är linje Norras robusthet:** 2 minuter mer reglering i varje varv Norra → Södra, utan fler bussar.
   Kostnaden för resenärerna är försumbar, eftersom svängen har cirka ett påstigande per vardag.
 - **Varianten med bara linje Norra rakt på** ger samma vinst för Norra utan att belasta Västra. Ingen förlorar hållplatsen
   inom 400 m och ingen får färre avgångar. Den bör övervägas om gångvägen till Västra utfarten bedöms acceptabel.
 - **Konflikt med UA 1a, 1b och 4:** UA 5 lägger 2 minuter på linje Västra och konkurrerar om samma tidsutrymme.
-  Tillsammans med UA 4 blir tillägget cirka 7 minuter. Enligt tabell 4.5 kräver det att Solberget dras in på
-  en del Östra-turer. Varianten med bara linje Norra rakt på konkurrerar inte med de andra alternativen.
+  Tillsammans med UA 4 blir tillägget cirka 7 minuter på flygturerna, och då ryms de inte. Varianten med bara linje
+  Norra rakt på konkurrerar inte med de andra alternativen.
 - Operatörens uppgift om 2 minuter bör kontrolleras med restidsdata eller en provkörning.
 
 ![Figur 4.17](../output/kartor/b4_17_svangen_karta.png)
@@ -1176,23 +981,19 @@ Mariehamn (14 821). UA 4 redovisas i tabell 4.4 och UA 5 i tabell 4.6 och 4.7.
 
 *Tabell 4.3. Systemeffekter, i dag och med UA 1–3 för sig (★ = huvudalternativ). UA 4 redovisas i tabell 4.4.*
 
-| | I dag | UA 1a alla turer (utesluten) | UA 1a dagens tidtabell | UA 1a ★ Västra och Östra sammanslagna | UA 1b ★ Västra och Östra sammanslagna | UA 2 ★ N2 | UA 3 ★ Bo-Bil |
-|---|---|---|---|---|---|---|---|
-| Turer via alternativet | – | 20 av 20 | 8 av 20 | 16 av 20 | 16 av 20 | 20 av 20 | 22 av 22 |
-| Hållplats inom 400 m | 83,6 % | 84,8 % | 84,8 % | 84,8 % | 84,8 % | 84,0 % | 83,4 % |
-| Minst 15 avgångar per vardag | 81,0 % | 82,2 % | 81,0 % | 82,2 % | 82,2 % | 81,4 % | 80,8 % |
-| Minst 30 avgångar per vardag | 55,6 % | 55,6 % | 55,6 % | 55,6 % | 55,6 % | 55,6 % | 55,9 % |
-| Svag tillgänglighet (1–29 avg.) | 28,0 % | 29,2 % | 29,2 % | 29,2 % | 29,2 % | 28,4 % | 27,6 % |
-| Invånare med bättre / sämre turtäthetsklass | – | 178 / 0 | 178 / 0 | 178 / 0 | 178 / 0 | 58 / 0 | 44 / 24 |
-| **Invånare med fler / färre avgångar inom 400 m** (avgångar per vardag) | – | **178 (+20) / 0** | **178 (+8) / 0** | **178 (+16) / 0** | **178 (+16) / 0** | **58 (+20) / 0** | **44 (+22) / 24 (−22)** |
-| Invånare × avgångar per vardag, netto | – | +3 557 | +1 423 | +2 846 | +2 846 | +1 164 | +444 |
-| Fordon | 5 | **6** | 5 | 5 | 5 | 5 | 5 |
-| Fordonskilometer per vardag | 1 287 | 1 342 | 1 309 | 1 331 | 1 312 | 1 287 | 1 279 |
-| Varv Västra + Östra med < 5 min i centrum | 1 | 1 | 1 | 1 | 1 | 3 | 1 |
-| Längre restid, befintliga resenärer (resenärsmin. per vardag) | – | 35 | 14 | 25 | 12 | 8 | 181 |
-
-Restiden för UA 1a och 1b med Västra och Östra sammanslagna är netto, efter vinsten för resor mellan Västra och Östra som slipper
-bytet. Det varv som redan i dag har under 5 minuter i centrum är Västra 07:50 med Östras skoltur 08:20 (4 minuter).
+| | I dag | UA 1a alla turer (utesluten) | UA 1a ★ dagens tidtabell | UA 1b ★ dagens tidtabell | UA 2 ★ N2 | UA 3 ★ Bo-Bil |
+|---|---|---|---|---|---|---|
+| Turer via alternativet | – | 20 av 20 | 8 av 20 | 16 av 20 | 20 av 20 | 22 av 22 |
+| Hållplats inom 400 m | 83,6 % | 84,8 % | 84,8 % | 84,8 % | 84,0 % | 83,4 % |
+| Minst 15 avgångar per vardag | 81,0 % | 82,2 % | 81,0 % | 82,2 % | 81,4 % | 80,8 % |
+| Minst 30 avgångar per vardag | 55,6 % | 55,6 % | 55,6 % | 55,6 % | 55,6 % | 55,9 % |
+| Svag tillgänglighet (1–29 avg.) | 28,0 % | 29,2 % | 29,2 % | 29,2 % | 28,4 % | 27,6 % |
+| Invånare med bättre / sämre turtäthetsklass | – | 178 / 0 | 178 / 0 | 178 / 0 | 58 / 0 | 44 / 24 |
+| **Invånare med fler / färre avgångar inom 400 m** (avgångar per vardag) | – | **178 (+20) / 0** | **178 (+8) / 0** | **178 (+16) / 0** | **58 (+20) / 0** | **44 (+22) / 24 (−22)** |
+| Invånare × avgångar per vardag, netto | – | +3 557 | +1 423 | +2 846 | +1 164 | +444 |
+| Fordon | 5 | **6** | 5 | 5 | 5 | 5 |
+| Fordonskilometer per vardag | 1 287 | 1 342 | 1 309 | 1 312 | 1 287 | 1 279 |
+| Längre restid, befintliga resenärer (resenärsmin. per vardag) | – | 35 | 14 | 16 | 8 | 181 |
 
 **Effekt: fler och färre avgångar × befolkning.** Turtäthetsklassen visar bara när invånarna byter klass.
 Därför redovisas också effekten, dvs. hur antalet avgångar per vardag inom 400 m ändras för varje invånare:
@@ -1203,29 +1004,27 @@ Effekten räknas per 50 m-punkt och läggs ut som en utjämnad yta (gaussisk utj
 var vinnarna (grönt) och förlorarna (rött) bor. Hållplatserna färgas efter hur mycket antalet avgångar ändras i
 procent (figur 4.16). Antalet avgångar är antalet unika turer som stannar inom 400 m.
 
-- **Fler avgångar:** i UA 1a och 1b får 178 invånare vid Möckelö Strand ny 16 avgångar mer per vardag. I UA 2
-  får 58 invånare vid N2 20 mer, och i UA 4 får 22 invånare vid flygplatsen 16 mer (UA 4Y 3 mer).
+- **Fler avgångar:** i UA 1b får 178 invånare vid Möckelö Strand ny 16 avgångar mer per vardag (UA 1a 8). I UA 2
+  får 58 invånare vid N2 20 mer, och i UA 4 får 22 invånare vid flygplatsen 3 mer.
 - **Färre avgångar i UA 3:** 24 invånare vid Vikingagränd får 22 avgångar färre. Samtidigt får 44 invånare vid
   Bo-Bil 22 fler, så att nettot blir positivt (+444 invånare × avgångar per vardag).
-- **Solberget indragen (variant av UA 4):** 49 invånare får 20 avgångar färre, mot 22 invånare med 16 fler vid
-  flygplatsen. Nettot blir negativt (−631 invånare × avgångar per vardag).
 - **UA 5:** 125 invånare får fler avgångar, upp till 22 per vardag, och 11 invånare väster om Västra macken får
-  17 färre. Nettot blir +1 837 invånare × avgångar per vardag. Med bara linje Norra rakt på får 28 invånare fler
+  16 färre. Nettot blir +1 765 invånare × avgångar per vardag. Med bara linje Norra rakt på får 28 invånare fler
   (+607) och ingen färre.
 
 *Tabell 4.7. Systemeffekter av UA 5 (Mariehamn).*
 
-| | I dag | UA 5 ★ Västra och Östra sammanslagna | UA 5 dagens drift | UA 5 variant: bara Norra rakt på |
-|---|---|---|---|---|
-| Västra-turer via svängen | – | 17 av 20 | 16 av 20 | 0 |
-| Hållplats inom 400 m | 83,6 % | 83,6 % | 83,6 % | 83,6 % |
-| Minst 30 avgångar per vardag | 55,6 % | 56,0 % | 56,0 % | 55,6 % |
-| Svag tillgänglighet (1–29 avg.) | 28,0 % | 27,6 % | 27,6 % | 28,0 % |
-| Invånare med fler / färre avgångar inom 400 m | – | 125 (+22) / 11 (−17) | 125 (+22) / 11 (−16) | 28 (+22) / 0 |
-| Invånare × avgångar per vardag, netto | – | +1 837 | +1 765 | +607 |
-| Fordon | 5 | 5 | 5 | 5 |
-| Fordonskilometer per vardag | 1 287 | 1 286 | 1 286 | 1 283 |
-| Restid befintliga resenärer (resenärsmin. per vardag) | – | −9 | −8 | −21 |
+| | I dag | UA 5 ★ dagens tidtabell | UA 5 variant: bara Norra rakt på |
+|---|---|---|---|
+| Västra-turer via svängen | – | 16 av 20 | 0 |
+| Hållplats inom 400 m | 83,6 % | 83,6 % | 83,6 % |
+| Minst 30 avgångar per vardag | 55,6 % | 56,0 % | 55,6 % |
+| Svag tillgänglighet (1–29 avg.) | 28,0 % | 27,6 % | 28,0 % |
+| Invånare med fler / färre avgångar inom 400 m | – | 125 (+22) / 11 (−16) | 28 (+22) / 0 |
+| Invånare × avgångar per vardag, netto | – | +1 765 | +607 |
+| Fordon | 5 | 5 | 5 |
+| Fordonskilometer per vardag | 1 287 | 1 286 | 1 283 |
+| Restid befintliga resenärer (resenärsmin. per vardag) | – | −8 | −21 |
 
 I QGIS finns effekten i gruppen för varje UA:
 
@@ -1243,16 +1042,14 @@ i Mariehamn som får fler respektive färre avgångar.*
 
 Förändringarna är lokala och syns bara i de berörda områdena (figur 4.14):
 
-- **Möckelö Strand ny:** 178 invånare som i dag saknar hållplats får en med 16 avgångar per vardag. Med
-  dagens tidtabell blir det 8 avgångar. Andelen med svag tillgänglighet ökar därför. Det är en förbättring:
+- **Möckelö Strand ny:** 178 invånare som i dag saknar hållplats får en med 16 avgångar per vardag (UA 1b) eller 8
+  (UA 1a). Andelen med svag tillgänglighet ökar därför. Det är en förbättring:
   invånarna flyttar från *ingen hållplats* till *svag tillgänglighet*.
 - **N2:** 58 invånare får en hållplats inom 400 m med 20 avgångar.
 - **Bo-Bil:** 44 invånare lyfts till minst 30 avgångar per vardag, medan 23 invånare vid Vikingagränd förlorar
   hållplatsen inom 400 m.
-- **Flygplatsen:** 21 invånare nära terminalen får en hållplats inom 400 m. Nyttan för flygresenärerna ingår
-  inte, eftersom OD-matrisen saknar flygplatsen som målpunkt.
-- **Solberget indragen (bara en variant av UA 4):** 42 invånare skulle förlora sin hållplats inom 400 m och 7
-  få färre avgångar, sammanlagt 49 med 20 avgångar färre per vardag.
+- **Flygplatsen:** 21 invånare nära terminalen får en hållplats inom 400 m med 3 avgångar per vardag. Nyttan för
+  flygresenärerna ingår inte, eftersom OD-matrisen saknar flygplatsen som målpunkt.
 - **Svängen (UA 5):** invånarna kring Cedersvägen och Klintvägen har redan linje Norra inom 400 m vid Sjukhuset
   eller Västra utfarten. Därför förlorar ingen avgångar när Norra lämnar svängen, medan de som får Västra lyfts. Några
   få väster om Västra macken förlorar Västra-turerna där.
@@ -1277,18 +1074,16 @@ röd ram sämre klass än i dag.*
 
 Nästa leverans ska redovisa följande:
 
-1. **Västra och Östra sammanslagna.** Pröva tidtabellen mot verkliga körtider, särskilt Östras skolturer, som avgör vilka
-   Västra-turer som ryms. Pröva Östras senare start (0–2,5 minuter efter pulsen) mot bytena i centrum, och undersök vändmöjligheten
-   vid den nya hållplatsen (1a).
+1. **Linje Västra.** Pröva tidtabellen mot verkliga körtider, särskilt Östras skolturer, som avgör vilka
+   Västra-turer som ryms med förlängningarna. Undersök vändmöjligheten vid den nya hållplatsen (1a).
 2. **Paret Norra ↔ Södra.** Reglering vid bytet Norra → Södra, med Södra som startar senare än pulsen, ger utrymme för linje Norra
    att nå Örtvägen. Pröva det tillsammans med Bo-Bil (3), alternativt i kombination med indragning av
    hållplatser på linje Södra enligt kapitel 3.
 3. **Nordost.** En omläggning av linje Norra och Östra norr och nordost om centrum prövas för Lillåkersvägen,
    Solberget och Österkalmare, med och utan bibehållen puls.
-4. **Dalkullavägen** på linje Västra ryms enligt screeningen i vanliga varv om Östra avgår efter pulsen, men konkurrerar
-   om samma utrymme som Möckelö Strand och flygplatsen.
+4. **Dalkullavägen** på linje Västra konkurrerar om samma lilla tidsutrymme som Möckelö Strand och flygplatsen.
 5. **Flygplatsen.** Kontrollera körtiden Posten – terminalen (restidsdata eller
-   provkörning). Den avgör om Solberget behöver dras in på flygturerna (tabell 4.5). Stäm av de extra turerna
+   provkörning). Den avgör om alla tre flygturerna ryms (tabell 4.4). Stäm av de senarelagda Östra-turerna och de extra turerna
    (tabell 4.4b) med operatören, särskilt förarens rast i omlopp 204 mitt på dagen, och jämför morgon- och
    kvällsflyget med anropsstyrd trafik. Pröva vändmöjligheten vid terminalen.
 6. **Svängen (UA 5).** Kontrollera operatörens 2 minuter med restidsdata eller provkörning, bedöm gångvägen
@@ -1308,18 +1103,14 @@ Nästa leverans ska redovisa följande:
   (lagret `00_viapunkter`; t.ex. linje Västra mellan Lönnhagsvägen och Norrgårdsvägen). Linje Norras busslänk mellan
   Doktorsvägen och Uppgårdsvägen är inte öppen för bilar och ritas rak (cirka 100 m).
 - **Flygplatsen:** körvägen följer gatunätet (OSRM), men hållplatsens läge vid terminalen är uppskattat ur
-  beställarens skiss, och bussens verkliga körtid är inte mätt. Den beräknade omvägen (5 minuter) ligger precis
-  på gränsen för kravet på 5 minuter i centrum. Flygtiderna
+  beställarens skiss, och bussens verkliga körtid är inte mätt. Med 6 minuters omväg ryms bara en av de tre
+  flygturerna. Flygtiderna
   gäller vardagar i november 2026 och antas vara desamma alla vardagar; de ändras med flygbolagets
   tidtabell.
 - **Svängen (UA 5):** körtidsvinsten är operatörens uppgift (2 minuter). Tidtabellen ger cirka 0,6 minuter, och
   med 1 minut blir effekten för resenärerna i stort sett noll. Antalet turer som ryms ändras inte.
-- **Östra efter pulsen (1a och 4 med Västra och Östra sammanslagna)** förutsätter att resenärer som byter till Östra kan vänta
-  1,5–2 minuter längre. Effekten på bytesresor ingår inte i nätverksmodellen.
-- **Kravet på varvet** (≤ 55 minuter, helst ≤ 50) är beställarens riktvärde. I UA 1a ändras antalet turer
-  inte om marginalen ligger mellan 3 och 5,5 minuter: varven med Östras skolturer får 0,5–2,5 minuter och de
-  ändrade varven minst 5,5 minuter. I UA 1b ryms Västra 08:20 om kravet sänks till 4,5 minuter. Nivån 50 minuter (10 minuter i centrum) nås inte med någon av förlängningarna av Västra,
-  eftersom dagens vanliga varv redan ligger på exakt 50 minuter.
+- **Senarelagda Östra-turer (UA 4)** förutsätter att resenärer som byter till Östra 09:24, 15:44 och 17:44 kan vänta 4
+  minuter längre. Effekten på bytesresor ingår inte i nätverksmodellen.
 - **Normen för linjebyten** (Södra ↔ Norra, Östra ↔ Västra) bygger på beställarens uppgift och bör stämmas av mot
   operatörens omloppsplaner.
 - **Påstigande och restider** bygger på den tvättade höstdatan (kapitel 1), som avser terminstid. Linje Järsö

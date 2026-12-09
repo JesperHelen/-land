@@ -1,26 +1,23 @@
 # -*- coding: utf-8 -*-
-"""B4 – Systemeffekter av de enskilda utredningsalternativen (täckningsgrad före/efter, omlopp, resenärer) och
-sammanslagning av linje V och Ö.
+"""B4 – Systemeffekter av de enskilda utredningsalternativen (täckningsgrad före/efter, omlopp, resenärer).
 
 Utredningsalternativen redovisas var för sig. Omloppen följer normen att föraren byter linje i centrum Syd ↔ Norr
-(S ↔ N) och Öst ↔ Väst (Ö ↔ V), se b4_omlopp.py. Scenarier (driftformerna kommer från b4_ua.omlopp_scenarier):
+(S ↔ N) och Öst ↔ Väst (Ö ↔ V), se b4_omlopp.py. Linje V och Ö körs var för sig – sammanslagning är utesluten
+(beställaren 2026-12-09). Scenarier (driftformerna kommer från b4_ua.omlopp_scenarier):
   idag      Dagens linjenät.
   1a        Möckelö Strand ny via dagens vägar (+4,5 min/tur), alla turer – kräver fler bussar (kostnadsunderlag).
-  1a_ryms   1a med dagens tidtabell, bara de turer som ryms i omloppen.
-  1a_VO     1a med linje V och Ö sammanslagna till genomgående linje V–Ö: bussen fortsätter direkt som linje Ö
-            (0,5 min, Ö högst 2 min efter pulsen). Kravet: varje varv V + Ö ryms inom timmen med minst 5 min i
-            centrum (beställaren) – de turer som då ryms.
-  1b        Möckelö Strand ny via förlängd Norrgårdsvägen, slinga (+2,5 min/tur), V och Ö sammanslagna.
+  1a_ryms   1a med dagens tidtabell, bara de turer som ryms i omloppen (huvudalternativ).
+  1b        Möckelö Strand ny via förlängd Norrgårdsvägen, slinga (+2,5 min/tur), de turer som ryms (huvudalternativ).
   2         N2 på linje Ö.
-  3         Linje N via Bo-Bil i stället för Vikingagränd.
+  3         Linje N via Bo-Bil.
   4         Linje V till flygplatsen, alla turer (kräver fler bussar).
-  4_VO      4 med V och Ö sammanslagna (huvudalternativ).
-  4_VO_sol  dito med hållplatsen Solberget indragen på linje Ö (ger större marginal men inga fler turer).
-  4_Y       'Y': bara V-turerna för flygen, V och Ö sammanslagna.
+  4_ryms    4 med dagens tidtabell, de turer som ryms.
+  4_Y       'Y': bara V-turerna för flygen; Ö-turen som samma buss kör efter avgår några minuter senare (huvudalternativ).
+  5         Linje V via Cedersvägen, linje N rakt på Västra utfarten, de V-turer som ryms (huvudalternativ).
 För varje scenario: omlopp (fordon, omloppstid, körtid, km, robusthet), täckningsgrad i Mariehamn (400 m,
 turtäthetsklasser, svag och otäckt befolkning), resenärseffekter (OD-utläggning) och tillkommande påstigande.
 Utdata: data/processed/b4_systemeffekter.json, b4_systemeffekter_omlopp.csv, b4_systemeffekter_tackning.csv.gz,
-        output/kartor/b4_9_sammanslagning_vo.png, b4_11_flygplatsen_vo.png, b4_13_systemeffekter.png, b4_14_tackning_fore_efter.png
+        output/kartor/b4_10_ua4_karta.png, b4_13_systemeffekter.png, b4_14_tackning_fore_efter.png, b4_16_avgangar_forandring.png
 """
 import json
 import sys
@@ -45,10 +42,10 @@ from a2_tackning import KLASSER, avgangar_inom, hallplatser_med_avgangar, klass,
 
 P = C.PROCESSED
 # id, UA, driftform (nyckel i b4_ua.omlopp_scenarier)
-SCENARIER = [('idag', None, None), ('1a', '1a', 'alla'), ('1a_ryms', '1a', 'ryms'), ('1a_VO', '1a', 'VO'),
-             ('1b', '1b', 'VO'), ('2', '2', 'alla'), ('3', '3', 'alla'),
-             ('4', '4', 'alla'), ('4_VO', '4', 'VO'), ('4_VO_sol', '4', 'VO_sol'), ('4_Y', '4', 'Y_VO'),
-             ('5', '5', 'VO'), ('5_ryms', '5', 'ryms'), ('5_N', '5', 'N')]
+SCENARIER = [('idag', None, None), ('1a', '1a', 'alla'), ('1a_ryms', '1a', 'ryms'),
+             ('1b', '1b', 'ryms'), ('2', '2', 'alla'), ('3', '3', 'alla'),
+             ('4', '4', 'alla'), ('4_ryms', '4', 'ryms'), ('4_Y', '4', 'Y_skift'),
+             ('5', '5', 'ryms'), ('5_N', '5', 'N')]
 BATTRE, SAMRE = '#2f9e44', '#c0392b'
 
 
@@ -69,36 +66,33 @@ def berorda_turer(f, t):
 
 
 UTESLUTEN = ('1a', '4')        # driftformer som kräver fler bussar – uteslutna, redovisas bara i rapporten
-HUVUD = {'1a_VO': '1a', '1b': '1b', '2': '2', '3': '3', '4_VO': '4', '5': '5'}   # huvudalternativ per UA (kartan)
+HUVUD = {'1a_ryms': '1a', '1b': '1b', '2': '2', '3': '3', '4_Y': '4', '5': '5'}   # huvudalternativ per UA (kartan)
 
 
 def namn(sid, v):
     n, tot, b = v.get('turer', 0), v.get('turer_tot', 0), v['omlopp']['fordon']
     return {'idag': 'I dag',
             '1a': f"UA 1a Möckelö Strand ny via dagens vägar – alla {tot} turer, dagens tidtabell ({b} bussar, utesluten)",
-            '1a_ryms': f"UA 1a – dagens tidtabell, {n} av {tot} turer",
-            '1a_VO': f"UA 1a – V och Ö sammanslagna, {n} av {tot} turer (huvudalternativ)",
-            '1b': f"UA 1b Möckelö Strand ny via förlängd Norrgårdsvägen – V och Ö sammanslagna, {n} av {tot} turer (huvudalternativ)",
+            '1a_ryms': f"UA 1a Möckelö Strand ny via dagens vägar – dagens tidtabell, {n} av {tot} turer (huvudalternativ)",
+            '1b': f"UA 1b Möckelö Strand ny via förlängd Norrgårdsvägen – dagens tidtabell, {n} av {tot} turer (huvudalternativ)",
             '2': 'UA 2 N2 på linje Ö (huvudalternativ)', '3': 'UA 3 Linje N via Bo-Bil (huvudalternativ)',
             '4': f"UA 4 Linje V till flygplatsen – alla {tot} turer, dagens tidtabell ({b} bussar, utesluten)",
-            '4_VO': f"UA 4 Linje V–Ö via flygplatsen – V och Ö sammanslagna, {n} av {tot} turer (huvudalternativ)",
-            '4_VO_sol': f"UA 4 – dito med Solberget indragen, {n} av {tot} turer",
-            '4_Y': f"UA 4Y – bara turerna för flygen ({n} av {tot}), V och Ö sammanslagna",
-            '5': f"UA 5 Linje V via Cedersvägen, linje N rakt på Västra utfarten – V och Ö sammanslagna, {n} av {tot} "
+            '4_ryms': f"UA 4 – dagens tidtabell, {n} av {tot} turer",
+            '4_Y': f"UA 4 Linje V via flygplatsen – flygturerna ({n} av {tot}), Ö-turen efter några minuter senare "
+                   f"(huvudalternativ)",
+            '5': f"UA 5 Linje V via Cedersvägen, linje N rakt på Västra utfarten – dagens tidtabell, {n} av {tot} "
                  f"V-turer via svängen (huvudalternativ)",
-            '5_ryms': f"UA 5 – dagens drift, {n} av {tot} V-turer via svängen",
             '5_N': "UA 5 variant – bara linje N rakt på, svängen utan buss"}[sid]
 
 
 def kort(sid, v):
     n, tot, b = v.get('turer', 0), v.get('turer_tot', 0), v['omlopp']['fordon']
     return {'idag': 'I dag', '1a': f"UA 1a alla turer\n({b} bussar – utesluten)",
-            '1a_ryms': f"UA 1a dagens tidtabell\n({n} av {tot} turer)",
-            '1a_VO': f"UA 1a ★ V och Ö samman-\nslagna ({n} av {tot} turer)",
-            '1b': f"UA 1b ★ förlängd Norr-\ngårdsvägen, V + Ö ({n} av {tot})", '2': 'UA 2 ★ N2 linje Ö', '3': 'UA 3 ★ N via Bo-Bil',
-            '4': f"UA 4 alla turer\n({b} bussar – utesluten)", '4_VO': f"UA 4 ★ V och Ö samman-\nslagna ({n} av {tot} turer)",
-            '4_VO_sol': f"UA 4 dito + Solberget\nindragen ({n} av {tot})", '4_Y': f"UA 4Y flygturerna\n({n} av {tot}), V + Ö",
-            '5': f"UA 5 ★ svängen till V,\nV + Ö ({n} av {tot})", '5_ryms': f"UA 5 dagens drift\n({n} av {tot})",
+            '1a_ryms': f"UA 1a ★ dagens tidtabell\n({n} av {tot} turer)",
+            '1b': f"UA 1b ★ förlängd Norr-\ngårdsvägen ({n} av {tot})", '2': 'UA 2 ★ N2 linje Ö', '3': 'UA 3 ★ N via Bo-Bil',
+            '4': f"UA 4 alla turer\n({b} bussar – utesluten)", '4_ryms': f"UA 4 dagens tidtabell\n({n} av {tot} turer)",
+            '4_Y': f"UA 4 ★ flygturerna\n({n} av {tot})",
+            '5': f"UA 5 ★ svängen till V\n({n} av {tot})",
             '5_N': "UA 5 variant: bara N\nrakt på (ingen i svängen)"}[sid]
 
 
@@ -290,101 +284,7 @@ def sv(x, d=1):
     return f'{x:.{d}f}'.replace('.', ',').replace('-', '−')
 
 
-def tidsbudget(fid='1a'):
-    """Varv V + Ö (60 min) i vanliga varv och i varv med Ö:s skoltur: (rubrik, körtid V, körtid Ö, tillåten
-    förskjutning av Ö efter pulsen). Sammanslagna V och Ö: Ö startar när V har kommit tillbaka (ingen gräns)."""
-    prof = json.load(open(P / 'b4_omlopp_nyckeltal.json', encoding='utf-8'))['linjer']
-    res_f = json.load(open(P / 'b4_ua.json', encoding='utf-8'))
-    fs = res_f['ua']
-    tv, to = prof['V']['kortid_median'], prof['Ö']['kortid_median']
-    pl = pd.read_csv(P / 'b4_omlopp_idag.csv')
-    skol = float(pl[(pl.linje == 'Ö') & pl.avg.between(13 * 60, 16 * 60)].kortid.max())   # eftermiddagens skolturer
-    sk = float('inf') if O.MAX_SKIFT_PARTNER is None else O.MAX_SKIFT_PARTNER
-    rader = [('I dag – vanligt varv', tv, to, 0.0), (f'I dag – varv med Ö:s skoltur ({skol:.0f} min)', tv, skol, 0.0)]
-    if fid == '1a':
-        d1a, d1b = fs['1a']['delta_min_per_tur'], fs['1b']['delta_min_per_tur']
-        return rader + [
-            (f'UA 1b +{sv(d1b)} min – V och Ö sammanslagna', tv + d1b, to, sk),
-            (f'UA 1b +{sv(d1b)} min – sammanslagna, varv med Ö-skoltur', tv + d1b, skol, sk),
-            (f'UA 1a +{sv(d1a)} min – dagens tidtabell', tv + d1a, to, 0.0),
-            (f'UA 1a +{sv(d1a)} min – V och Ö sammanslagna', tv + d1a, to, sk),
-            (f'UA 1a +{sv(d1a)} min – sammanslagna, varv med Ö-skoltur', tv + d1a, skol, sk)]
-    d4 = fs['4']['delta_min_per_tur']
-    sol = np.mean([v for k, v in res_f['solberget_indragen']['besparing_min_per_tur'].items() if k in ('13:10', '14:10', '15:10')])
-    return rader + [
-        (f'UA 4 +{sv(d4)} min – dagens tidtabell', tv + d4, to, 0.0),
-        (f'UA 4 +{sv(d4)} min – V och Ö sammanslagna', tv + d4, to, sk),
-        (f'UA 4 +{sv(d4)} min – sammanslagna, varv med Ö-skoltur', tv + d4, skol, sk),
-        (f'UA 4 +{sv(d4)} min – dito, Solberget indragen (Ö −{sv(sol)} min)', tv + d4, skol - sol, sk),
-        (f'UA 4 +{sv(d4 + 1)} min (känslighet) – sammanslagna', tv + d4 + 1, to, sk),
-        (f'UA 4 +{sv(d4 + 2)} min (känslighet) – sammanslagna', tv + d4 + 2, to, sk),
-        (f'UA 4 +{sv(d4 + 2)} min (känslighet) – dito, Solberget indragen', tv + d4 + 2, to - sol, sk)]
-
-
-def centrum_andrade(o):
-    """Minsta tid i centrum (min) bland varven V + Ö vars V-tur ändras (None om inga eller alla obegränsade)."""
-    utan = set(o.get('turer_utan_andring', []))
-    v = [c for k, c in (o.get('varv_centrum_min') or {}).items() if k not in utan and c is not None]
-    return min(v) if v else None
-
-
-def fig_vo(res, fid='1a'):
-    fs = json.load(open(P / 'b4_ua.json', encoding='utf-8'))['ua']
-    rader = tidsbudget(fid)
-    M = O.MARGINAL_VARV
-    fig = plt.figure(figsize=(9.4, 4.6 if fid == '1a' else 5.2))
-    gs = fig.add_gridspec(1, 1, left=0.01, right=0.99, top=0.88, bottom=0.14)
-    ax = fig.add_subplot(gs[0, 0])
-    G = O.GENOMGANG_MIN
-    fv, fo = C.FARG_LINJE['V'], C.FARG_LINJE['Ö']
-    for i, (rub, tv, to, sk) in enumerate(rader):
-        y = len(rader) - 1 - i
-        ax.add_patch(Rectangle((0, y - 0.32), tv, 0.64, facecolor=fv, edgecolor='white', lw=0.6, zorder=3))
-        ax.text(tv / 2, y, f'V {sv(tv)}', ha='center', va='center', fontsize=7.5, color='white', fontweight='bold', zorder=4)
-        behov = max(tv + G - 30.0, 0.0)                            # Ö avgår :50 eller så mycket senare
-        o_avg = 30.0 + min(behov, sk)
-        konflikt = tv + G > o_avg + 1e-9                           # V hinner inte till Ö:s avgång
-        if konflikt:
-            ax.add_patch(Rectangle((o_avg - G, y - 0.42), tv - (o_avg - G), 0.84, facecolor='none', edgecolor=SAMRE,
-                                   hatch='xxxx', lw=1.0, zorder=5))
-        else:
-            v_ = o_avg - tv
-            ax.add_patch(Rectangle((tv, y - 0.2), v_, 0.4, facecolor='#b9b4a8', zorder=3))
-        ax.add_patch(Rectangle((o_avg, y - 0.32), to, 0.64, facecolor=fo, edgecolor='white', lw=0.6, zorder=3, alpha=0.95))
-        ax.text(o_avg + to / 2, y, f'Ö {sv(to, 0)}' + (f', start +{sv(o_avg - 30)}' if o_avg > 30 else ''), ha='center',
-                va='center', fontsize=7.5, color='white', fontweight='bold', zorder=4)
-        rest = 60.0 - (o_avg + to)
-        if rest > 0:
-            ax.add_patch(Rectangle((o_avg + to, y - 0.2), rest, 0.4, facecolor='#b9b4a8', zorder=3))
-        else:
-            ax.add_patch(Rectangle((60.0, y - 0.42), -rest, 0.84, facecolor='none', edgecolor=SAMRE, hatch='xxxx', lw=1.0, zorder=5))
-        centrum = 60.0 - tv - to
-        idag = rub.startswith('I dag')
-        ryms = not konflikt and centrum >= M - 1e-9
-        ax.text(-1.0, y, rub, ha='right', va='center', fontsize=8, color=K.TEXT)
-        ax.text(65.0, y, f'{sv(centrum)} min', ha='left', va='center', fontsize=8, color=K.TEXT)
-        ax.text(74.5, y, ('i dag' if idag else 'ryms'
-                          if ryms else 'hinner inte' if konflikt else 'ryms inte'),
-                ha='left', va='center', fontsize=8, color=K.TEXT2 if idag else (BATTRE if ryms else SAMRE),
-                fontweight='normal' if idag else 'bold')
-    for x_, lbl in [(0, ':20\nV avgår'), (30, ':50 pulsen\nÖ avgår i dag'), (60, ':20\nnästa V')]:
-        ax.axvline(x_, color='#52514e', lw=0.9, ls=(0, (3, 2)), zorder=2)
-        ax.text(x_, len(rader) - 0.2, lbl, ha='center', va='bottom', fontsize=7, color=K.TEXT2)
-    ax.text(65.0, len(rader) - 0.2, 'Tid i\ncentrum', ha='left', va='bottom', fontsize=7, color=K.TEXT2)
-    ax.set_xlim(-46, 92); ax.set_ylim(-0.7, len(rader) + 0.7)
-    ax.axis('off')
-    h = [Patch(facecolor=fv, label='Västra'), Patch(facecolor=fo, label='Östra'),
-         Patch(facecolor='#b9b4a8', label='Tid i centrum'),
-         Patch(facecolor='none', edgecolor=SAMRE, hatch='xxxx', label='Tiden räcker inte')]
-    ax.legend(handles=h, loc='upper left', bbox_to_anchor=(0.0, -0.01), ncol=4, fontsize=7.2, frameon=False)
-    fig.suptitle(('UA 1a och 1b – tidsbudget per varv Västra + Östra' if fid == '1a' else 'UA 4 – tidsbudget per varv Västra + Östra'),
-                 x=0.01, ha='left')
-    ut = C.KARTOR / ('b4_9_sammanslagning_vo.png' if fid == '1a' else 'b4_11_flygplatsen_vo.png')
-    K.fullnamn_fig(fig); fig.savefig(ut, dpi=200, bbox_inches='tight', pad_inches=0.08); plt.close(fig)
-    return ut
-
-
-IDS = ['1a', '1a_ryms', '1a_VO', '1b', '2', '3', '4', '4_VO', '4_VO_sol', '4_Y', '5']
+IDS = ['1a', '1a_ryms', '1b', '2', '3', '4', '4_ryms', '4_Y', '5']
 
 
 def fig_systemeffekter(res):
@@ -465,69 +365,38 @@ def rita_forandring(ax, sid, fyll=0.75, kant=0.0, zorder=2):
         gpd_.plot(ax=ax, facecolor=to_rgba(c, fyll), edgecolor=c if kant else 'none', linewidth=kant, zorder=zorder)
 
 
-def vo_kedjor(fid='4', sol=False):
-    """Den genomgående linjen V–Ö i huvudalternativet: [(N,2)-arrayer] för V (med UA:ts omväg) och Ö
-    (sol=True: Solberget indragen)."""
+def v_flyg():
+    """Linje V med omvägen via flygplatsen: [(N,2)-arrayer]."""
     import s01_vagdragning as V
     sg = V.segmentgeometri(); fg = V.uageometri(); hxy = V.alla_xy()[0]; mon = V.monster_per_linje()
-    dt = F.direkttider()
     seg = lambda a, b: sg.get((a, b), np.array([hxy[a], hxy[b]]))
     kedja = lambda stopp: [seg(a, b) for a, b in zip(stopp[:-1], stopp[1:])]
-    vm, om = list(mon['V'][0][0]), list(mon['Ö'][0][0])
-    if fid == '4':
-        po, ka = F.HPL['Posten'], F.HPL['Källarvägen']
-        ip = vm.index(po)
-        v_ = kedja(vm[:ip + 1]) + [fg[(po, 'FLYGPLATSEN')]['xy'], fg[('FLYGPLATSEN', ka)]['xy']] + kedja(vm[ip + 1:])
-        if sol:
-            om = [x for x in om if x != F.HPL['Solberget']]
-    else:
-        v_ = kedja(vm)
-    return v_ + kedja(om)
+    vm = list(mon['V'][0][0])
+    po, ka = F.HPL['Posten'], F.HPL['Källarvägen']
+    ip = vm.index(po)
+    return kedja(vm[:ip + 1]) + [fg[(po, 'FLYGPLATSEN')]['xy'], fg[('FLYGPLATSEN', ka)]['xy']] + kedja(vm[ip + 1:])
 
 
 def fig_ua4_karta(res):
-    """UA 4 – huvudalternativet: linje V–Ö (V och Ö sammanslagna) via flygplatsen."""
+    """UA 4 – huvudalternativet: linje V via flygplatsen på flygturerna."""
     import geopandas as gpd
-    fs = json.load(open(P / 'b4_ua.json', encoding='utf-8'))
-    f = fs['ua']['4']; o = f['omlopp']; fp = fs['flygplatsen']; so = fs['solberget_indragen']
-    v = res['4_VO']; fi = v['forandring_invanare_mariehamn']
     uts = (104900, 111700, 6682000, 6689300)
     fig, ax = plt.subplots(figsize=(10.2, 10.6))
-    K.ny_karta(uts, ax=ax, titel='UA 4 – Västra–Östra via flygplatsen')
-    rita_forandring(ax, '4_VO', fyll=0.6, kant=1.0)
+    K.ny_karta(uts, ax=ax, titel='UA 4 – Linje Västra via flygplatsen')
+    rita_forandring(ax, '4_Y', fyll=0.6, kant=1.0)
     D.befolkning().boundary.plot(ax=ax, color='#b9b4a8', linewidth=0.35, alpha=0.8, zorder=1.5)
     K.rita_linjer(ax, lw=1.3, alpha=0.35, zorder=3, etikett=False)
-    for xy_ in K.sammanfoga(vo_kedjor('4')):
+    for xy_ in K.sammanfoga(v_flyg()):
         ax.plot(xy_[:, 0], xy_[:, 1], color=FARG_VO, lw=3.0, zorder=5, solid_capstyle='round', solid_joinstyle='round',
                 path_effects=[K.pe.Stroke(linewidth=4.8, foreground='white'), K.pe.Normal()])
     g = gpd.read_file(P / 'b4_ua.gpkg', layer='ua'); g = g[g.ua == '4']
     fl = g[g.objekt == 'ny hållplats'].geometry.iloc[0]
-    xy = F.stopp_xy(); c = xy.loc['9025302000066202', ['x', 'y']].to_numpy(float)
     ax.scatter([fl.x], [fl.y], s=260, marker='*', color='#1c5cab', edgecolor='white', lw=0.8, zorder=8)
-    ax.scatter([c[0]], [c[1]], s=110, marker='s', color='#1f1f1e', edgecolor='white', lw=0.8, zorder=8)
-    hinder = K.punkt_hinder(ax, [fl.x, c[0]], [fl.y, c[1]], px=12)
-    K.placera_etiketter(ax, [('Flygplatsen (ny hållplats)', (fl.x, fl.y), 90),
-                             ('Centrum, Nygatan – bussen fortsätter\nV → Ö efter 0,5 min (genomgående)', tuple(c), 120)],
-                        fontsize=7, fet=True, undvik=hinder)
-    ny = len(fp['flygturer']); vo, vs, y_ = o['VO'], o['VO_sol'], o['Y_VO']
-    M = sv(O.MARGINAL_VARV, 0)
-    txt = [r'$\bf{Huvudalternativ}$' + '   V och Ö körs som en genomgående linje via flygplatsen;',
-           f"varje varv V + Ö ryms inom 55 min (minst {M} min i centrum); Ö startar när V har kommit tillbaka",
-           f"Omväg +{sv(f['delta_min_per_tur'])} min/tur (+{sv(f['km_per_tur'], 2)} km). "
-           f"{vo['turer_med_andring']} av {f['linjens_turer']} turer via flygplatsen, 5 bussar; "
-           f"som i dag: {', '.join(vo['turer_utan_andring'])}",
-           r'$\bf{UA\ 4Y}$' + f"   bara de {ny} turerna för flygen ({', '.join(fp['flygturer'])}):",
-           f"{y_['turer_med_andring']} av {ny} ryms med samma linje, minst {sv(centrum_andrade(y_))} min i centrum",
-           r'$\bf{Flygen}$' + f"   {sum(1 for m in fp['matchning'] if m.get('v_tur'))} av {len(fp['matchning'])} nås med "
-           f"dagens V-turer; extra turer {', '.join(e['avg_centrum'] for e in fp['extraturer'])} för övriga (B4 fig. 19)",
-           r'$\bf{Solberget\ indragen}$' + f"   ger inga fler turer ({vs['turer_med_andring']} av {f['linjens_turer']}), "
-           f"bara större marginal – ingår inte",
-           r'$\bf{Uteslutet}$' + f"   bara förlängning av V (dagens tidtabell): alla turer kräver {o['alla']['fordon']} bussar",
-           r'$\bf{Effekt}$' + f"   +{fi['ny_tackning']} inv. vid flygplatsen får hållplats inom 400 m"]
-    hnd = [Line2D([], [], color=FARG_VO, lw=3, label='Västra–Östra'),
+    hinder = K.punkt_hinder(ax, [fl.x], [fl.y], px=12)
+    K.placera_etiketter(ax, [('Flygplatsen', (fl.x, fl.y), 90)], fontsize=7, fet=True, undvik=hinder)
+    hnd = [Line2D([], [], color=FARG_VO, lw=3, label='Västra (flygturerna)'),
            Line2D([], [], color='#9a978f', lw=1.5, label='Övriga stadslinjer'),
            Line2D([], [], marker='*', ls='', color='#1c5cab', markersize=12, label='Ny hållplats'),
-           Line2D([], [], marker='s', ls='', color='#1f1f1e', markersize=8, label='V → Ö i centrum'),
            Patch(facecolor=to_rgba(BATTRE, 0.75), label='Bättre turtäthetsklass än i dag')]
     lg = K.teckenforklaring(ax, hnd, loc='lower left')
     lg.set_bbox_to_anchor((1.02, 0.0), transform=ax.transAxes)
@@ -538,15 +407,14 @@ def fig_ua4_karta(res):
 def fig_tackning_fore_efter(res):
     """Turtäthet inom 400 m före och efter, inzoomat per UA (rader) – förbättrade/försämrade celler markerade."""
     farg = KLASSFARG
-    n1, n4, ny = res['1b']['turer'], res['4_VO']['turer'], res['4_Y']['turer']
+    n1, ny = res['1b']['turer'], res['4_Y']['turer']
     kl = lambda n: next(nm for lo, hi, nm in KLASSER if lo <= n <= hi)
     rader = [('1b', 'UA 1a och 1b', (104650, 107050, 6682750, 6685150),
-              f"UA 1a och 1b med V och Ö sammanslagna: {n1} avgångar\n({kl(n1).lower()}); UA 1a med dagens tidtabell "
-              f"{res['1a_ryms']['turer']}."),
+              f"UA 1b: {n1} avgångar ({kl(n1).lower()});\nUA 1a: {res['1a_ryms']['turer']}."),
              ('2', 'UA 2', (109250, 111650, 6682050, 6684450), ''),
              ('3', 'UA 3', (106950, 109350, 6685150, 6687550), ''),
-             ('4_VO', 'UA 4', (105500, 107900, 6685100, 6687500),
-              f"Huvudalternativet: V och Ö sammanslagna,\n{n4} avgångar vid flygplatsen (UA 4Y {ny})."),
+             ('4_Y', 'UA 4', (105500, 107900, 6685100, 6687500),
+              f"Flygturerna: {ny} avgångar vid flygplatsen."),
              ('5', 'UA 5', (106350, 108750, 6683300, 6685700),
               f"Cedersvägen och Klintvägen: {res['5']['turer']} V-turer i\nstället för 22 N-turer; N stannar vid "
               f"Västra macken.")]
@@ -649,11 +517,11 @@ def rita_hpl_frekvens(ax, sid, zorder=7):
 def fig_avgangar_forandring(res):
     """Fler och färre avgångar per vardag inom 400 m per UA (huvudalternativen och Solberget indraget),
     viktat med befolkningen, och en sammanställning av invånare som får fler respektive färre avgångar."""
-    rader = [('1a_VO', 'UA 1a och 1b', '1b', (104650, 107050, 6682750, 6685150)),
+    rader = [('1a_ryms', 'UA 1a', '1a', (104650, 107050, 6682750, 6685150)),
+             ('1b', 'UA 1b', '1b', (104650, 107050, 6682750, 6685150)),
              ('2', 'UA 2', '2', (109250, 111650, 6682050, 6684450)),
              ('3', 'UA 3', '3', (106950, 109350, 6685150, 6687550)),
-             ('4_VO', 'UA 4', '4', (105500, 107900, 6685100, 6687500)),
-             ('4_VO_sol', 'UA 4 + Solberget indragen', 'sol', None),
+             ('4_Y', 'UA 4', '4', (105500, 107900, 6685100, 6687500)),
              ('5', 'UA 5', '5', (106350, 108750, 6683300, 6685700))]
     import s01_vagdragning as V
     hxy = V.alla_xy()[0]
@@ -689,9 +557,8 @@ def fig_avgangar_forandring(res):
         K.skalstock(ax, loc=(0.05, 0.04))
     # sammanställning: invånare som får fler (grönt) respektive färre (rött) avgångar
     ax = fig.add_subplot(gs[2, 1:])
-    sc = [('1a_VO', 'UA 1a ★'), ('1b', 'UA 1b ★'), ('2', 'UA 2 ★'), ('3', 'UA 3 ★'), ('4_VO', 'UA 4 ★'),
-          ('4_Y', 'UA 4Y'), ('4_VO_sol', 'UA 4 + Solberget indragen'), ('5', 'UA 5 ★'),
-          ('5_N', 'UA 5 bara N rakt på')]
+    sc = [('1a_ryms', 'UA 1a ★'), ('1b', 'UA 1b ★'), ('2', 'UA 2 ★'), ('3', 'UA 3 ★'), ('4_Y', 'UA 4 ★'),
+          ('5', 'UA 5 ★'), ('5_N', 'UA 5 bara N rakt på')]
     y_ = np.arange(len(sc))[::-1]
     for yy, (sid, lab) in zip(y_, sc):
         f = res[sid]['forandring_avgangar_mariehamn']
@@ -726,80 +593,13 @@ def fig_avgangar_forandring(res):
     return ut
 
 
-def fig_kanslighet_ua4():
-    """UA 4: känslighet för omvägens körtid, hur sent Ö får avgå och indragning av Solberget där det behövs.
-    Värmetabell: antal turer via flygplatsen per policy (rader) och omväg (kolumner), alla V-turer och UA 4Y."""
-    fs = json.load(open(P / 'b4_ua.json', encoding='utf-8'))
-    k = pd.DataFrame(fs['ua']['4']['kanslighet_solberget'])
-    bas = fs['ua']['4']['delta_min_per_tur']
-    ramp = ['#cde2fb', '#b7d3f6', '#9ec5f4', '#86b6ef', '#6da7ec', '#5598e7', '#3987e5', '#2a78d6', '#256abf', '#1c5cab']
-    pol = [('A', 'A  Varvet ≤ 55 min (krav),\nSolberget kvar'), ('B', 'B  Varvet ≤ 55 min (krav),\nSolberget indragen där det behövs'),
-           ('C', 'C  Varvet ≤ 50 min (helst),\nSolberget kvar'), ('D', 'D  Varvet ≤ 50 min (helst),\nSolberget indragen där det behövs')]
-    om = sorted(k.omvag_min.unique())
-    fig, axs = plt.subplots(2, 1, figsize=(13.6, 9.6), gridspec_kw={'hspace': 0.42})
-    ny_ = int(k[k.urval == 'Y'].turer_tot.iloc[0])
-    for ax, (u, rub) in zip(axs, [('alla', 'Alla 20 V-turer'), ('Y', f'UA 4Y – de {ny_} flygturerna')]):
-        d = k[k.urval == u]
-        tot = int(d.turer_tot.iloc[0])
-        for yi, (pid, _) in enumerate(pol):
-            for xi, o in enumerate(om):
-                r = d[(d.policy == pid) & (d.omvag_min == o)].iloc[0]
-                andel = r.turer / tot
-                f = ramp[min(int(round(andel * (len(ramp) - 1))), len(ramp) - 1)]
-                ax.add_patch(Rectangle((xi + 0.03, yi + 0.03), 0.94, 0.94, facecolor=f, edgecolor='white', lw=2))
-                ink = 'white' if andel > 0.55 else K.TEXT
-                ax.text(xi + 0.5, yi + 0.40, f"{r.turer} av {tot}", ha='center', va='center', fontsize=10.5,
-                        fontweight='bold', color=ink)
-                fot = []
-                if r.o_max_efter_pulsen_min > 0:
-                    fot.append(f"Ö startar +{sv(r.o_max_efter_pulsen_min)} min")
-                n_sol = len(r.o_turer_utan_solberget)
-                if n_sol:
-                    fot.append(f"Solberget dras in: {n_sol}")
-                if fot:
-                    ax.text(xi + 0.5, yi + 0.70, '\n'.join(fot), ha='center', va='center', fontsize=6.3, color=ink,
-                            linespacing=1.25)
-        xb = om.index(bas)
-        ax.add_patch(Rectangle((xb, 0), 1, len(pol), facecolor='none', edgecolor=K.TEXT, lw=1.6, zorder=5))
-        ax.text(xb + 0.5, -0.08, 'beräknad omväg', ha='center', va='bottom', fontsize=7, color=K.TEXT)
-        ax.set_xlim(0, len(om)); ax.set_ylim(len(pol), -0.45)
-        ax.set_xticks([i + 0.5 for i in range(len(om))]); ax.set_xticklabels([f'{sv(o, 1).replace(",0", "")} min' for o in om], fontsize=8)
-        ax.xaxis.tick_bottom(); ax.tick_params(length=0)
-        ax.set_yticks([i + 0.5 for i in range(len(pol))])
-        ax.set_yticklabels([t_ for _, t_ in pol], fontsize=8)
-        for s_ in ax.spines.values():
-            s_.set_visible(False)
-        ax.set_xlabel('omvägen till flygplatsen per tur', fontsize=8, color=K.TEXT2)
-        ax.set_title(rub, loc='left')
-    vv = O.varv_vo(O.omlopp_operator(O.turer())).sort_values('avg')
-    lang_t = [O.hm(a) for a, c in zip(vv.avg, vv.centrum_min) if 13 <= c < np.inf]
-    slut_t = [O.hm(a) for a, c in zip(vv.avg, vv.centrum_min) if c == np.inf]
-    d6 = k[(k.urval == 'alla') & (k.omvag_min == 6.0)].set_index('policy')
-    y6 = k[(k.urval == 'Y') & (k.omvag_min == 6.0)].set_index('policy')
-    txt = ("Turer via flygplatsen med fem bussar. Ö startar när V har kommit tillbaka; \"Ö startar +x min\" = så mycket "
-           f"efter pulsen. Krav: varvet V + Ö ≤ {sv(60 - O.MARGINAL_VARV, 0)} min (minst {sv(O.MARGINAL_VARV, 0)} min i "
-           f"centrum); helst ≤ {sv(60 - O.MARGINAL_VARV_ONSKAD, 0)} min.\n"
-           "\"Solberget dras in\": antal Ö-turer där Solberget dras in – bara på den Ö-tur som följer en V-tur via "
-           "flygplatsen och bara om varvet annars inte ryms. Ö-turen blir då 1,6–2,5 min kortare.\n"
-           f"Exempel 6 min omväg (B): Solberget behåller {d6.at['B', 'solberget_avgangar']} (alla turer) respektive "
-           f"{y6.at['B', 'solberget_avgangar']} (UA 4Y) av 20 avgångar; {d6.at['B', 'solberget_samre_klass_inv']} invånare "
-           "får lägre turtäthetsklass, ingen förlorar hållplatsen inom 400 m. "
-           f"\nDe {len(lang_t) + len(slut_t)} turer som ryms även med 7,5–8 min omväg har i dag 13 min eller mer i centrum per varv "
-           f"(V {', '.join(lang_t)}) eller följs av uppställning eller dagens slut (V {', '.join(slut_t)}).")
-    fig.suptitle('UA 4 – känslighet för omvägens körtid', x=0.01, ha='left')
-    fig.subplots_adjust(left=0.2, right=0.995, top=0.91, bottom=0.06)
-    ut = C.KARTOR / 'b4_15_ua4_kanslighet.png'
-    K.fullnamn_fig(fig); fig.savefig(ut, dpi=200, bbox_inches='tight', pad_inches=0.08); plt.close(fig)
-    return ut
-
-
 def main():
     for f in ['b4_10_systemeffekter.png', 'b4_11_tackning_fore_efter.png', 'b4_13_flygplatsen_vo.png',   # utgångna
-              'b4_10_flygplatsen_karta.png']:
+              'b4_10_flygplatsen_karta.png', 'b4_9_sammanslagning_vo.png', 'b4_11_flygplatsen_vo.png',
+              'b4_15_ua4_kanslighet.png']:
         (C.KARTOR / f).unlink(missing_ok=True)
     res = berakna()
-    for f in (fig_vo, lambda r: fig_vo(r, '4'), fig_ua4_karta, fig_systemeffekter, fig_tackning_fore_efter,
-              fig_avgangar_forandring, lambda r: fig_kanslighet_ua4()):
+    for f in (fig_ua4_karta, fig_systemeffekter, fig_tackning_fore_efter, fig_avgangar_forandring):
         print(f(res))
 
 

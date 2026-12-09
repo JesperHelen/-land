@@ -5,21 +5,22 @@
 > Norra, Södra, Västra och Östra med fem fordon och cirka 1 287 fordonskilometer per vardag. Alla huvudalternativ (★) ryms med
 > dagens fem fordon.
 >
+> Linjerna körs var för sig; sammanslagning av Västra och Östra är utesluten (beställaren 2026-12-09).
+>
 > - **UA 1a – Möckelö Strand ny via dagens vägar:**
->   - ★ med Västra och Östra sammanslagna (16 av 20 turer): +44 fordonskm per vardag, cirka +11 500 per år; inga fler
->     fordon;
+>   - ★ med dagens tidtabell (8 av 20 turer): +22 fordonskm per vardag, cirka +5 800 per år; inga fler fordon;
 >   - alla turer med dagens tidtabell kräver ett sjätte fordon (+55 fordonskm per vardag) och är utesluten.
-> - **UA 1b – Möckelö Strand ny via förlängd Norrgårdsvägen ★:** Västra och Östra sammanslagna, 16 av 20 turer:
+> - **UA 1b – Möckelö Strand ny via förlängd Norrgårdsvägen ★:** dagens tidtabell, 16 av 20 turer:
 >   +25 fordonskm per vardag, cirka +6 500 per år; inga fler fordon.
 > - **UA 2 – N2 på linje Östra ★:** ±0 fordonskm (hållplatsen ligger på linjens väg); inga fler fordon.
 > - **UA 3 – Linje Norra via Bo-Bil ★:** −8 fordonskm per vardag, cirka −2 200 per år, eftersom den norra slingan
 >   körs baklänges och varvet blir 379 m kortare; inga fler fordon.
-> - **UA 4 – Linje Västra–Östra via flygplatsen:**
->   - ★ Västra och Östra sammanslagna (16 av 20 turer): +27 fordonskm per vardag, cirka +7 200 per år; inga fler fordon;
->   - UA 4Y med de tre flygturerna: +5 fordonskm per vardag; inga fler fordon;
+> - **UA 4 – Linje Västra via flygplatsen:**
+>   - ★ de tre flygturerna, där Östra-turen efter avgår 4 minuter senare: +5 fordonskm per vardag, cirka +1 700 per
+>     år; inga fler fordon;
 >   - extra turer för de tre flyg som dagens tidtabell inte når (avgång 07:15, ankomst 10:35 och 21:35):
->     +44 fordonskm per vardag, cirka +10 900 per år; körs av befintliga fordon;
->   - bara förlängning av Västra kräver ett sjätte fordon och är utesluten.
+>     +44 fordonskm per vardag, cirka +10 900 per år; körs av befintliga fordon (bara ankomsten 10:35: +14,5);
+>   - alla turer via flygplatsen kräver ett sjätte fordon och är utesluten.
 > - **UA 5 – Linje Västra via Cedersvägen, linje Norra rakt på Västra utfarten ★:** −1 fordonskm per vardag, eftersom
 >   linje Norras väg rakt på är kortare än svängen; inga fler fordon. Varianten med bara linje Norra rakt på ger
 >   −4 fordonskm per vardag.
@@ -57,18 +58,15 @@ Varje UA för sig.*
 | UA | Fordon | Fler fordon? | Fordonskm per vardag | Fordonskm per år |
 |---|---|---|---|---|
 | UA 1a dagens vägar, alla 20 turer – utesluten | 6 | **Ja, +1** | +55 | +14 400 |
-| UA 1a dagens vägar, dagens tidtabell (8 av 20 turer) | 5 | Nej | +22 | +5 800 |
-| UA 1a ★ dagens vägar, Västra och Östra sammanslagna (16 av 20 turer) | 5 | Nej | +44 | +11 500 |
-| UA 1b ★ förlängd Norrgårdsvägen, Västra och Östra sammanslagna (16 av 20 turer) | 5 | Nej | +25 | +6 500 |
+| UA 1a ★ dagens vägar, dagens tidtabell (8 av 20 turer) | 5 | Nej | +22 | +5 800 |
+| UA 1b ★ förlängd Norrgårdsvägen, dagens tidtabell (16 av 20 turer) | 5 | Nej | +25 | +6 500 |
 | UA 2 ★ N2 på linje Östra | 5 | Nej | ±0 | ±0 |
 | UA 3 ★ Linje Norra via Bo-Bil, norra slingan baklänges | 5 | Nej | −8 | −2 200 |
 | UA 4 flygplatsen, alla 20 turer – utesluten | 6 | **Ja, +1** | +34 | +9 000 |
-| UA 4 ★ flygplatsen, Västra och Östra sammanslagna (16 av 20 turer) | 5 | Nej | +27 | +7 200 |
-| UA 4 flygplatsen, dito + Solberget indragen (16 av 20) | 5 | Nej | +27 | +7 200 |
-| UA 4Y flygturerna (3 av 3), Västra och Östra sammanslagna | 5 | Nej | +5 | +1 700 |
+| UA 4 flygplatsen, dagens tidtabell (7 av 20 turer, inget flyg nås) | 5 | Nej | +12 | +3 200 |
+| UA 4 ★ flygturerna (3 av 3), Östra-turen efter 4 min senare | 5 | Nej | +5 | +1 700 |
 | UA 4 extra turer för flygen 07:15, 10:35 och 21:35 (tabell 5.2) | 5 | Nej | +44 | +10 900 |
-| UA 5 ★ svängen till linje Västra, Västra och Östra sammanslagna (17 av 20 Västra-turer) | 5 | Nej | −1 | −200 |
-| UA 5 svängen till linje Västra, dagens drift (16 av 20 Västra-turer) | 5 | Nej | −1 | −200 |
+| UA 5 ★ svängen till linje Västra, dagens tidtabell (16 av 20 Västra-turer) | 5 | Nej | −1 | −200 |
 | UA 5 variant: bara linje Norra rakt på (svängen utan buss) | 5 | Nej | −4 | −1 000 |
 | UA 6 linje Norra i båda riktningarna (22 turer moturs, kräver extra buss) | 6 | **Ja, +1** | +257 | +67 200 |
 | UA 7 kvällstrafik: Norra åt båda hållen efter kl. 18 i stället för Västra | 5 | Nej | −3 | −900 |
@@ -95,16 +93,14 @@ Turen 10:50 ryms i ett uppehåll i omlopp 204, men uppehållet används troligen
 kvällsturen förlänger trafikdygnet för omlopp 204 och 205; anropsstyrd trafik eller taxi kan vara ett
 alternativ för dessa flyg.
 
-**UA 1a och 1b.** Med alla turer via Möckelö Strand ny ryms inte varven Västra + Östra inom timmen, och ett sjätte
-fordon behövs. Med Västra och Östra sammanslagna ryms 16 av 20 turer med dagens fem fordon (avsnitt 4.5). Omvägen är
-2,7 km per tur via dagens vägar (1a) och 1,6 km per tur via förlängd Norrgårdsvägen (1b), vilket ger +44
-respektive +25 fordonskm per vardag. Förlängningen av Norrgårdsvägen sparar alltså cirka 19 fordonskm per
-vardag (cirka 5 000 per år) jämfört med 1a, och ger dessutom större marginal i centrum (minst 7,5 i stället
-för 5,5 minuter per varv) och att Östra kan behålla sina avgångar i pulsen.
+**UA 1a och 1b.** Med alla turer via Möckelö Strand ny hinner bussen inte tillbaka till Östras avgång, och ett
+sjätte fordon behövs. Med dagens tidtabell ryms 8 av 20 turer i 1a och 16 av 20 i 1b med dagens fem fordon.
+Omvägen är 2,7 km per tur via dagens vägar (1a) och 1,6 km per tur via förlängd Norrgårdsvägen (1b), vilket ger +22
+respektive +25 fordonskm per vardag. Förlängningen av Norrgårdsvägen ger alltså dubbelt så många turer för nästan
+samma fordonskilometrar.
 
-**UA 4.** Med alla turer via flygplatsen behövs ett sjätte fordon. Med Västra och Östra sammanslagna ryms 16 av 20
-turer med dagens fem fordon. Omvägen är 1,7 km per tur. Att dra in Solberget på några Östra-turer ger inga fler
-turer och ändrar inte fordonskilometrarna nämnvärt.
+**UA 4.** Med alla turer via flygplatsen behövs ett sjätte fordon. De tre flygturerna ryms med dagens fem fordon om
+de tre Östra-turer som följer avgår 4 minuter senare. Omvägen är 1,7 km per tur, +5 fordonskm per vardag.
 
 **UA 5.** Längs gatunätet är Norras väg rakt på cirka 185 m kortare per tur än svängen, och Västra kör lika mycket
 längre. Eftersom Norra kör fler turer genom svängen än Västra minskar fordonskilometrarna något. Antalet fordon ändras

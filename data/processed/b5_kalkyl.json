@@ -23,8 +23,8 @@
   },
   {
    "scenario": "1a_ryms",
-   "namn": "UA 1a dagens vägar – dagens tidtabell (8 av 20 turer)",
-   "huvudalternativ": false,
+   "namn": "UA 1a ★ dagens vägar – dagens tidtabell (8 av 20 turer)",
+   "huvudalternativ": true,
    "fordon": 5,
    "delta_fordon": 0,
    "fordonskm_vardag": 1309.0,
@@ -34,20 +34,8 @@
    "battre_inv": 178
   },
   {
-   "scenario": "1a_VO",
-   "namn": "UA 1a ★ dagens vägar – V och Ö sammanslagna (16 av 20 turer)",
-   "huvudalternativ": true,
-   "fordon": 5,
-   "delta_fordon": 0,
-   "fordonskm_vardag": 1330.9,
-   "delta_km_vardag": 43.9,
-   "delta_km_ar": 11500,
-   "ny_tackning_inv": 178,
-   "battre_inv": 178
-  },
-  {
    "scenario": "1b",
-   "namn": "UA 1b ★ förlängd Norrgårdsvägen – V och Ö sammanslagna (16 av 20 turer)",
+   "namn": "UA 1b ★ förlängd Norrgårdsvägen – dagens tidtabell (16 av 20 turer)",
    "huvudalternativ": true,
    "fordon": 5,
    "delta_fordon": 0,
@@ -94,33 +82,21 @@
    "battre_inv": 22
   },
   {
-   "scenario": "4_VO",
-   "namn": "UA 4 ★ flygplatsen – V och Ö sammanslagna (16 av 20 turer)",
-   "huvudalternativ": true,
-   "fordon": 5,
-   "delta_fordon": 0,
-   "fordonskm_vardag": 1314.4,
-   "delta_km_vardag": 27.4,
-   "delta_km_ar": 7200,
-   "ny_tackning_inv": 21,
-   "battre_inv": 22
-  },
-  {
-   "scenario": "4_VO_sol",
-   "namn": "UA 4 flygplatsen – dito + Solberget indragen (16 av 20)",
+   "scenario": "4_ryms",
+   "namn": "UA 4 flygplatsen – dagens tidtabell (7 av 20 turer)",
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
-   "fordonskm_vardag": 1314.4,
-   "delta_km_vardag": 27.4,
-   "delta_km_ar": 7200,
+   "fordonskm_vardag": 1299.0,
+   "delta_km_vardag": 12.0,
+   "delta_km_ar": 3200,
    "ny_tackning_inv": 21,
-   "battre_inv": 22
+   "battre_inv": 21
   },
   {
    "scenario": "4_Y",
-   "namn": "UA 4Y flygturerna (3 av 3), V och Ö sammanslagna",
-   "huvudalternativ": false,
+   "namn": "UA 4 ★ flygplatsen – flygturerna (3 av 3), Ö-turen efter några minuter senare",
+   "huvudalternativ": true,
    "fordon": 5,
    "delta_fordon": 0,
    "fordonskm_vardag": 1292.2,
@@ -131,20 +107,8 @@
   },
   {
    "scenario": "5",
-   "namn": "UA 5 ★ svängen till linje V – V och Ö sammanslagna (17 av 20 V-turer)",
+   "namn": "UA 5 ★ svängen till linje V – dagens tidtabell (16 av 20 V-turer)",
    "huvudalternativ": true,
-   "fordon": 5,
-   "delta_fordon": 0,
-   "fordonskm_vardag": 1286.1,
-   "delta_km_vardag": -0.9,
-   "delta_km_ar": -200,
-   "ny_tackning_inv": 0,
-   "battre_inv": 79
-  },
-  {
-   "scenario": "5_ryms",
-   "namn": "UA 5 svängen till linje V – dagens drift (16 av 20 V-turer)",
-   "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
    "fordonskm_vardag": 1285.9,

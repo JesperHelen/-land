@@ -8,8 +8,9 @@ UA (beställarens urval efter granskningen av Fas A, 2026-10-14)
   3   Linje N trafikerar Bo-Bil i stället för Vikingagränd (Maxinge – Bo-Bil – Bolstavägen), så att bussen
       inte behöver vänta vid Nya Godbyvägen.
   4   Linje V till flygplatsen (beställaren 2026-10-14): från Posten upp till terminalen, slinga runt terminalen och
-      tillbaka till Norra Svibyvägen. Varianter: alla turer, V och Ö sammanslagna, sammanslagna med hållplatsen
-      Solberget indragen på linje Ö, och 'Y' – bara de V-turer som behövs för flygen.
+      tillbaka till Norra Svibyvägen. Varianter: alla turer, de turer som ryms med dagens tidtabell och 'Y' – bara de
+      V-turer som behövs för flygen, där den Ö-tur som samma buss kör direkt efter avgår några minuter senare
+      (Y_skift, huvudalternativ).
   5   Linje V tar över svängen Stenhuggarvägen – Cedersvägen – Klintvägen och linje N kör rakt på Västra utfarten
       (operatörens förslag via beställaren 2026-11-15). Linje N: Sjukhuset → Västra macken → Elverksgatan;
       linje V: Åsvägen → Stenhuggarvägen → Cedersvägen → Klintvägen → Tekniska verken. Avfarten till
@@ -53,10 +54,10 @@ Antaganden
 Verifiering (ramen 'inga fler bussar'): se b4_omlopp.py – omloppen följer normen att föraren byter linje
 S ↔ N och Ö ↔ V i centrum. Varje UA prövas med alla turer i dagens tidtabell; om det inte ryms prövas vilka
 turer som ryms, och om det ryms men ger fler varv utan reglering än i dag prövas en robust variant.
-UA på linje V prövas dessutom som genomgående linje V–Ö ('VO', V och Ö sammanslagna): dagens omlopp ligger fast,
-bussen fortsätter direkt som linje Ö (0,5 min) och Ö startar när V har kommit tillbaka. Det enda kravet är att
-varvet V + Ö ryms inom 55 min, dvs. minst 5 min i centrum, helst inom 50 min (beställaren 2026-10-15,
-b4_omlopp.genomgaende_ryms).
+Sammanslagning av linje V och Ö är utesluten (beställaren 2026-12-09); linjerna körs var för sig. För flygturerna
+(UA 4) prövas 'Y_skift': dagens omlopp ligger fast, och den Ö-tur som samma buss kör efter en flygtur avgår så
+mycket senare att vändtiden i centrum blir minst VAND_SEPARAT min (b4_omlopp.genomgaende_ryms med
+genomgang=VAND_SEPARAT, varvet V + Ö minst 5 min i centrum).
 Effekter
   * Täckning: delpunkter 50 m (A2) – avgångar inom 400 m före/efter, klassförändring.
   * Resenärer: korrigerad OD-matris (A1) utlagd på restidsnätet (b4_natverk.py) – berörda resor och
@@ -97,13 +98,13 @@ RESTID_FORLANGNING = 1.0       # min – förlängd Norrgårdsvägen, Möckelö 
 # Utredningsalternativ (UA): titel och huvudalternativ = den mest realistiska driftformen, som visas på kartan.
 # Övriga driftformer redovisas i rapporten (alternativ som kräver fler bussar är uteslutna).
 TITEL = {'1a': 'UA 1a – Möckelö Strand ny via dagens vägar', '1b': 'UA 1b – Möckelö Strand ny via förlängd Norrgårdsvägen',
-         '2': 'UA 2 – N2 på linje Ö', '3': 'UA 3 – Linje N via Bo-Bil', '4': 'UA 4 – Linje V–Ö via flygplatsen',
+         '2': 'UA 2 – N2 på linje Ö', '3': 'UA 3 – Linje N via Bo-Bil', '4': 'UA 4 – Linje V via flygplatsen',
          '5': 'UA 5 – Linje V via Cedersvägen, linje N rakt på Västra utfarten'}
-HUVUD_TEXT = {'1a': 'V och Ö sammanslagna (varv V + Ö inom timmen, ≥ 5 min i centrum)',
-              '1b': 'V och Ö sammanslagna (varv V + Ö inom timmen, ≥ 5 min i centrum)',
+HUVUD_TEXT = {'1a': 'dagens tidtabell, de turer som ryms', '1b': 'dagens tidtabell, de turer som ryms',
               '2': 'alla turer', '3': 'alla turer',
-              '4': 'V och Ö sammanslagna (varv V + Ö inom timmen, ≥ 5 min i centrum)',
-              '5': 'V och Ö sammanslagna (varv V + Ö inom timmen, ≥ 5 min i centrum); linje N alla turer'}
+              '4': 'flygturerna; Ö-turen efter avgår några minuter senare',
+              '5': 'dagens tidtabell, de V-turer som ryms; linje N alla turer'}
+VAND_SEPARAT = 2.0             # min – vändtid före Ö-turen efter en flygtur (linjerna körs var för sig)
 # UA 5 (Axbuss via beställaren 2026-11-15): linje V tar över svängen Stenhuggarvägen – Cedersvägen – Klintvägen och linje N
 # kör rakt på Västra utfarten. Svängen tar enligt operatören "ett par minuter"; tidtabellen ger cirka 1 minut.
 DELTA_SVANG = 2.0              # min per tur – svängen (operatörens uppgift); känslighet 1 min (tidtabellen)
@@ -388,12 +389,12 @@ def alternativ():
     gem = {'linje': 'V', 'typ': 'ny', 'xy': mockelo_, 'hpl_namn': 'Möckelö Strand ny',
            'segment': (HPL['Möckelö Strand'], None), 'genomgaende': [('V', 'Ö')]}
     ut = [{**gem, 'id': '1a', 'namn': 'Linje V till Möckelö Strand ny via dagens vägar', 'kort': '1a Möckelö Strand',
-           'titel': TITEL['1a'], 'huvud': 'VO',
+           'titel': TITEL['1a'], 'huvud': 'ryms',
            'korvag': 'Norrgårdsvägen → befintlig väg → ny hållplats → samma väg tillbaka (efter Möckelö Strand som i dag)',
            'delta': 2 * RESTID_BEFINTLIG_VAG + UPPEHALL,
            'km_tur': 2 * m['langd_befintlig_vag_m'] / 1000},
           {**gem, 'id': '1b', 'namn': 'Linje V till Möckelö Strand ny via förlängd Norrgårdsvägen (slinga)',
-           'titel': TITEL['1b'], 'huvud': 'VO',
+           'titel': TITEL['1b'], 'huvud': 'ryms',
            'kort': '1b Möckelö Strand',
            'korvag': 'Möckelö Strand → förlängd Norrgårdsvägen → ny hållplats → befintlig väg → Norrgårdsvägen',
            'delta': RESTID_FORLANGNING + UPPEHALL + RESTID_BEFINTLIG_VAG - m['tidtabell_mockelo_norrgardsvagen_min'],
@@ -410,7 +411,7 @@ def alternativ():
     import s01_vagdragning as V
     fp = flygplatsen()
     ut.append({'id': '4', 'namn': 'Linje V till flygplatsen', 'kort': '4 V till flygplatsen', 'linje': 'V', 'typ': 'ny',
-               'titel': TITEL['4'], 'huvud': 'VO',
+               'titel': TITEL['4'], 'huvud': 'Y_skift',
                'xy': V.FLYGPLATSEN_XY, 'hpl_namn': 'Flygplatsen', 'segment': (HPL['Posten'], HPL['Källarvägen']),
                'korvag': 'Posten → flygplatsen (slinga runt terminalen) → Norra Svibyvägen → Källarvägen',
                'delta': fp['delta_min_per_tur'], 'km_tur': fp['extra_km_per_tur'], 'genomgaende': [('V', 'Ö')],
@@ -418,7 +419,7 @@ def alternativ():
     sv = svang(); t = O.turer(); H = HPL; xy = _xy()
     ced = [H['Cedersvägen'], H['Klintvägen']]
     ut.append({'id': '5', 'namn': 'Linje V via Cedersvägen, linje N rakt på Västra utfarten', 'kort': '5 Svängen till V',
-               'titel': TITEL['5'], 'huvud': 'VO', 'linje': 'V', 'fran_linje': 'N', 'typ': 'flytta',
+               'titel': TITEL['5'], 'huvud': 'ryms', 'linje': 'V', 'fran_linje': 'N', 'typ': 'flytta',
                **{k: [H[x] for x in v] for k, v in SVANG.items()},
                'korvag': 'Linje V: Åsvägen → Stenhuggarvägen – Cedersvägen – Klintvägen → Tekniska verken; '
                          'linje N: Sjukhuset → Västra utfarten (Västra macken) → Elverksgatan',
@@ -508,8 +509,6 @@ def omlopp_scenarier(f, t, r, ref):
             kor(p + 'ryms', O.turer_som_ryms(t, berorda, d, r, bas=b, varv=vv, referens=ref), d, bas=b)
         elif not bas['robust'] and f['linje'] != 'V':
             kor(p + 'robust', O.turer_som_ryms(t, berorda, d, r, robust=True, bas=b, referens=ref), d, bas=b)
-        if f['linje'] == 'V':
-            vo(p + 'VO', berorda, d, bas=b)
 
     pröva('', f['delta'])
     if flytta:                                                 # variant: bara linje N rakt på, svängen utan buss
@@ -517,18 +516,20 @@ def omlopp_scenarier(f, t, r, ref):
         scen['N']['vo'] = False
     if f.get('delta_konservativ'):
         pröva('konservativ', f['delta_konservativ'])
-    if f.get('solberget'):                                     # dito med Solberget indragen på linje Ö
-        vo('VO_sol', berorda, f['delta'], solberget_delta(t), sol=True)
+    def skift_(namn, kand, d):                                 # Ö-turen efter flygturen avgår senare (ej sammanslagna)
+        v, s_ = O.genomgaende_ryms(t, kand, d, plan0, genomgang=VAND_SEPARAT)
+        kor(namn, v, d, s_, vo=True, fast=plan0)
+        scen[namn]['vo'] = False
+
     if f.get('flygturer'):                                     # 'Y': bara turerna för flygen
         y = list(flygturer(t))
         kor('Y_ryms', O.turer_som_ryms(t, y, f['delta'], r, varv=vv, referens=ref), f['delta'])
-        vo('Y_VO', y, f['delta'])
-        vo('Y_VO_sol', y, f['delta'], solberget_delta(t), sol=True)
+        skift_('Y_skift', y, f['delta'])
     for d in f.get('kansl', []):                               # känslighet för körtiden
         if flytta:
             pröva(f'kansl_{d:g}', d)
-        else:
-            vo(f'kansl_{d:g}_VO', berorda, d)
+        elif f.get('flygturer'):
+            skift_(f'kansl_{d:g}_Y_skift', list(flygturer(t)), d)
     return scen
 
 
@@ -537,7 +538,7 @@ def drift(f, scen):
     genomgående V/Ö om det prövats, annars de turer som ryms."""
     if f.get('huvud') in scen and scen[f['huvud']]['ok']:
         return f['huvud']
-    return 'alla' if scen['alla']['ok'] else ('VO' if 'VO' in scen else 'ryms')
+    return 'alla' if scen['alla']['ok'] else 'ryms'
 
 
 KANSL_OMVAG = [3.0, 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0]      # min/tur – omvägen till flygplatsen (känslighet)
@@ -866,9 +867,6 @@ def main():
         tack.append(p.assign(ua=f['id']))
         andel = len(trafikerar) / max(len(scen['alla']['turer']), 1)
         re = resenarseffekt(f, zoner, mon0, nat0, andel)
-        if scen[val].get('vo'):                                # V och Ö sammanslagna: genomresande sitter kvar
-            re['genomgaende_vo'] = gen_vo
-            re['vardag_inkl_genomgaende'] = round(re['vardag']['resenarsminuter'] + gen_vo['resenarsminuter_vardag'], 1)
         r_ln = rate.get(f['linje'], rate['alla'])
         nara = None
         if f['typ'] == 'ny':
@@ -900,7 +898,7 @@ def main():
             ut['km_n_per_tur'] = f['km_n']; ut['delta_n_min_per_tur'] = f['delta_n']
             ut['ua5'] = ua5_detaljer(f, scen, val, t, zoner, mon0, nat0)
             for d_ in f.get('kansl', []):                      # resenärer med känslighetens körtid
-                k_ = f'kansl_{d_:g}_' + ('VO' if f'kansl_{d_:g}_VO' in scen else 'alla')
+                k_ = f'kansl_{d_:g}_' + ('ryms' if f'kansl_{d_:g}_ryms' in scen else 'alla')
                 a_ = len(scen[k_]['turer']) / max(len(scen['alla']['turer']), 1)
                 ut['ua5'][f'resenarer_kansl_{d_:g}'] = resenarseffekt({**f, 'delta': d_, 'delta_n': -d_}, zoner, mon0,
                                                                       nat0, a_)['vardag']
@@ -925,15 +923,6 @@ def main():
                   f"vo<5={s['nt']['varv_vo_under_marginal']} min_centrum={s['nt']['min_centrum_vo']} "
                   f"omloppstid={s['nt']['omloppstid_h']} km={s['nt']['km']}")
 
-    kansl = kanslighet_ua4(t, O.omlopp_operator(t), pkt, hpl0, xy, res_sol['pastigande_vardag'] or 0.0)
-    res['ua']['4']['kanslighet_solberget'] = kansl
-    pd.DataFrame(kansl).assign(**{k: lambda d_, k=k: d_[k].map(', '.join) for k in ('turer_som_i_dag', 'o_turer_utan_solberget')}) \
-        .to_csv(P / 'b4_kanslighet_ua4.csv', index=False)
-    for r_ in kansl:
-        print(f"   känslighet {r_['urval']:4s} {r_['omvag_min']:.1f} {r_['policy']}: {r_['turer']:2d}/{r_['turer_tot']} "
-              f"Ö utan Solberget {len(r_['o_turer_utan_solberget']):2d}  Ö efter pulsen ≤ {r_['o_max_efter_pulsen_min']} "
-              f"senare i centrum ≤ {r_['o_max_senare_i_centrum_min']}  centrum ≥ {r_['min_centrum_min']}  "
-              f"Solberget sämre {r_['solberget_samre_klass_inv']} utan {r_['solberget_utan_hallplats_inv']}")
     pd.concat(planer).drop(columns=['monster']).to_csv(P / 'b4_omlopp_scenarier.csv', index=False)
     pd.concat(tack).round({'x': 1, 'y': 1, 'bef': 5}).to_csv(P / 'b4_tackning_ua.csv.gz', index=False)
     gpd.GeoDataFrame(geo, crs=C.CRS_METRISK).to_file(P / 'b4_ua.gpkg', layer='ua', driver='GPKG')
