@@ -4,8 +4,9 @@
 
 Gemensamt (PM:ets åtgärd 1): linje Norra kör Godbyvägen norrut via Bo-Bil till Jomala kyrkby och tillbaka på Nya
 Godbyvägen söderut till Maxinge – Hjortronstigen – Doktorsvägen – Sjukhuset – Yrkesgymnasiet – Centrum. Norras slinga
-via Hindersböle tas över av linje Östra, som på väg ut kör Nabben – Godbyvägen – Vikingagränd – Bolstavägen …
-Örtvägen – Lemlandsvägen – Kalmsta. Ingen hållplats utgår.
+via Hindersböle tas över av linje Östra, som på väg ut kör Nabben – Godbyvägen norrut – Vikingavägen – Bolstavägen …
+Örtvägen – Lemlandsvägen – Kalmsta. Vikingagränd (söder om Maxinge, mellan Nya Godbyvägen och Godbyvägen) trafikeras
+inte längre och utgår.
 
   Kjell 1 (förslag A, åtgärd 1):       Norra kör som i dag ut via Polishuset – Vedhuggsvägen och därifrån Godbyvägen.
                                        Alla Östraturer kör via Hindersböle; skolturerna kör från Strandnäs skola direkt
@@ -143,7 +144,7 @@ class Modell:
 def scenarier(n0, o_mon, v0, svans):
     """Nya mönster per scenario: {linje: {gammalt mönster (tuple): nytt mönster (list)}}."""
     iv = n0.index(VEDH)
-    slinga = [VIK] + n0[n0.index('9025302000063301'):n0.index('9025302000061701') + 1]   # Vikingagränd … Lemlandsv.
+    slinga = n0[n0.index('9025302000063301'):n0.index('9025302000061701') + 1]           # Bolstavägen … Lemlandsv.
     nA = n0[:iv + 1] + JOMALA + svans[1:]
     nB = [n0[0], STRH] + JOMALA[1:] + svans[1:]                                       # Österleden direkt
     vB = n0[:iv + 1] + [SJ] + v0[v0.index(SVIBY):]
@@ -400,11 +401,10 @@ def skisser():
         etikett(ax, (5.65, 14.0), 'Nya Godbyvägen', dx=-0.35, ha='right')
 
     def ostra(ax, skol):
-        """Östra ut via Godbyvägen – Vikingagränd – Hindersböle – Lemlandsvägen; skol: 'genvag' eller 'idag'."""
+        """Östra ut via Godbyvägen – Bolstavägen – Hindersböle – Lemlandsvägen; skol: 'genvag' eller 'idag'."""
         linje(ax, [(5.95, 5.75), (6.25, 8.45), (7.05, 8.45), (7.05, 10.6), (7.45, 10.6), (7.6, 9.9), (7.7, 9.3),
                    (7.7, 8.45), (10.2, 8.45)], O_, 'en', z=4.3)
         full(ax, ['O_kalm', 'O_knut', 'O_hem', 'O_hem2'])
-        hpl(ax, (7.25, 10.6)); etikett(ax, (7.25, 10.6), 'Vikingagränd', dx=0.35, dy=0.3)
         streck = dict(color=O_, lw=2.0, ls=(0, (2, 1.6)), zorder=4.35)
         if skol == 'genvag':                     # Strandnäs skola och direkt upp på Godbyvägen
             ax.plot([6.8, 6.8, 7.05], [8.45, 9.05, 9.05], **streck)
@@ -431,7 +431,11 @@ def skisser():
             linje(ax, [(4.45, 8.45), (4.45, 6.9), (5.05, 5.75)], V_, 'en', z=4.2)               # hem som i dag
             full(ax, ['V_sviby', 'V_mockelo', 'V_slinga'])
             hpl(ax, (5.6, 7.0)); etikett(ax, (5.6, 7.0), 'Polishuset', dx=-0.3, ha='right', dy=0.0)
-        ut.append(spara(fig, ax, [h_skol], f'skiss_kjell{nr}.png', ny_hpl=False))
+        # Vikingagränd: söder om Maxinge, mellan Nya Godbyvägen och Godbyvägen – ingen linje passerar längre
+        ax.scatter([6.12], [11.0], s=120, marker='X', color='#55534e', edgecolor='white', lw=0.8, zorder=14)
+        ax.plot([6.12, 7.05], [11.0, 11.75], color='#55534e', lw=0.8, zorder=13.5)          # hänvisningslinje
+        etikett(ax, (7.05, 11.75), 'Vikingagränd', dx=0.0)
+        ut.append(spara(fig, ax, [h_skol], f'skiss_kjell{nr}.png', ny_hpl=False, borttagna=True))
     return ut
 
 

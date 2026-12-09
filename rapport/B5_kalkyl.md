@@ -30,11 +30,11 @@
 > - **UA 8 – Jomalapendeln (kräver extra buss):** pendel Centrum – Maxinge – Jomala kyrkby varje halvtimme:
 >   +424 fordonskm per vardag, cirka +113 000 per år (+33 %), och ett extra fordon. Med varannan tur via
 >   Vesterkalmare +460 fordonskm per vardag.
->   - UA Kjell 1 (Norra till Jomala kyrkby via Polishuset, Östra via Hindersböle): +135 fordonskm per vardag, cirka
->     +35 400 per år; med justerade avgångstider inga fler fordon (med dagens tider två till);
->   - UA Kjell 2 (Norra via Österleden, Västra ut via Polishuset): +139 fordonskm per vardag, cirka +36 400 per år;
+>   - UA Kjell 1 (Norra till Jomala kyrkby via Polishuset, Östra via Hindersböle): +124 fordonskm per vardag, cirka
+>     +32 700 per år; med justerade avgångstider inga fler fordon (med dagens tider två till);
+>   - UA Kjell 2 (Norra via Österleden, Västra ut via Polishuset): +128 fordonskm per vardag, cirka +33 700 per år;
 >     med justerade avgångstider inga fler fordon (med dagens tider ett till);
->   - UA Kjell 3 (som Kjell 2, Östras skolturer som i dag): +123 fordonskm per vardag, cirka +32 600 per år; inga fler
+>   - UA Kjell 3 (som Kjell 2, Östras skolturer som i dag): +117 fordonskm per vardag, cirka +30 700 per år; inga fler
 >     fordon, även med dagens avgångstider.
 >
 > Kilometrarna är vägavstånd längs gatunätet (OSRM).
@@ -74,9 +74,9 @@ Varje UA för sig.*
 | UA 7 kvällstrafik: Norra åt båda hållen efter kl. 18 i stället för Västra | 5 | Nej | −3 | −900 |
 | UA 8A Jomalapendeln varje halvtimme (kräver extra buss) | 6 | **Ja, +1** | +424 | +113 300 |
 | UA 8B Jomalapendeln, varannan tur via Vesterkalmare (kräver extra buss) | 6 | **Ja, +1** | +460 | +122 900 |
-| UA Kjell 1 Norra till Jomala kyrkby via Polishuset, justerade avgångstider | 5 | Nej | +135 | +35 400 |
-| UA Kjell 2 Norra via Österleden, Västra ut via Polishuset, justerade avgångstider | 5 | Nej | +139 | +36 400 |
-| UA Kjell 3 som Kjell 2, Östras skolturer som i dag | 5 | Nej | +123 | +32 600 |
+| UA Kjell 1 Norra till Jomala kyrkby via Polishuset, justerade avgångstider | 5 | Nej | +124 | +32 700 |
+| UA Kjell 2 Norra via Österleden, Västra ut via Polishuset, justerade avgångstider | 5 | Nej | +128 | +33 700 |
+| UA Kjell 3 som Kjell 2, Östras skolturer som i dag | 5 | Nej | +117 | +30 700 |
 
 **Extra turer för flygen (UA 4).** Tre flyg nås inte av dagens Västra-turer. De extra turerna är Västra-turer via
 flygplatsen (32 minuter, 14,5 km längs vägarna) och körs av ett fordon som står stilla, så inget extra fordon

@@ -231,11 +231,11 @@
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
-   "fordonskm_vardag": 1421.7,
-   "delta_km_vardag": 134.7,
-   "delta_km_ar": 35400,
+   "fordonskm_vardag": 1411.4,
+   "delta_km_vardag": 124.4,
+   "delta_km_ar": 32700,
    "ny_tackning_inv": 0,
-   "battre_inv": 885
+   "battre_inv": 658
   },
   {
    "scenario": "K2",
@@ -243,11 +243,11 @@
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
-   "fordonskm_vardag": 1425.5,
-   "delta_km_vardag": 138.5,
-   "delta_km_ar": 36400,
+   "fordonskm_vardag": 1415.2,
+   "delta_km_vardag": 128.2,
+   "delta_km_ar": 33700,
    "ny_tackning_inv": 0,
-   "battre_inv": 1065
+   "battre_inv": 839
   },
   {
    "scenario": "K3",
@@ -255,11 +255,11 @@
    "huvudalternativ": false,
    "fordon": 5,
    "delta_fordon": 0,
-   "fordonskm_vardag": 1410.4,
-   "delta_km_vardag": 123.4,
-   "delta_km_ar": 32600,
+   "fordonskm_vardag": 1403.5,
+   "delta_km_vardag": 116.5,
+   "delta_km_ar": 30700,
    "ny_tackning_inv": 0,
-   "battre_inv": 1021
+   "battre_inv": 839
   }
  ],
  "flyg_extraturer": [

@@ -386,3 +386,8 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
 - 2026-12-08: UA Kjell: vår körtidsmodell borttagen helt (beställaren: kör bara på Kjells tider) – ur ua_kjell.py
   (kalibrering, känslighet) och ur B4, PM och B5. Resultaten oförändrade.
 - 2026-12-08: Principskisser UA Kjell: ingen stjärna för Bo-Bil och ingen "Ny hållplats" i teckenförklaringen. Kryss heter nu "Borttagna hållplatser" i teckenförklaringen (UA 3-skissen, Bo-Bil-kartan).
+- 2026-12-09: UA Kjell rättad efter beställaren: Östra tar Hindersböleslingan "från Vikingavägen" – rakt fram i östra
+  rondellen, Godbyvägen norrut, in på Vikingavägen till Bolstavägen – och trafikerar INTE Vikingagränd. Vikingagränd
+  (söder om Maxinge, mellan Nya Godbyvägen och Godbyvägen) passeras inte av någon linje och utgår (kryss i skisserna,
+  "Borttagna hållplatser"). Östra +2,8 km (skolturer +2,2). Fordon oförändrat (5 med justerade tider; Kjell 3 även
+  dagens). Fordonskm +124 / +128 / +117 per vardag; restid +411 / +436 / +379; 23 inv. förlorar hållplats.

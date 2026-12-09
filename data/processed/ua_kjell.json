@@ -86,16 +86,16 @@
    },
    "Ö skola": {
     "tillagg_min": 3.0,
-    "tillagg_km": 2.98,
+    "tillagg_km": 2.22,
     "tidtabell_min": 31.0,
-    "km": 17.3,
+    "km": 16.6,
     "turer_andrade": 20
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_km": 3.25,
+    "tillagg_km": 2.79,
     "tidtabell_min": 28.0,
-    "km": 17.5,
+    "km": 17.1,
     "turer_andrade": 20
    }
   },
@@ -134,20 +134,20 @@
   ],
   "fordon": 7,
   "fler_fordon": 2,
-  "fordonskm_vardag": 134.7,
-  "fordonskm_ar": 35400,
+  "fordonskm_vardag": 124.4,
+  "fordonskm_ar": 32700,
   "omloppstid_h": 74.7,
   "vandningar_under_rek": 2,
   "min_vandtid": 1.0,
-  "resenarsminuter_vardag": 313.0,
-  "resor_kortare_vardag": 24.0,
+  "resenarsminuter_vardag": 411.0,
+  "resor_kortare_vardag": 23.0,
   "resor_langre_vardag": 81.0,
   "tackning": {
-   "battre_klass_inv": 885,
-   "samre_klass_inv": 438,
+   "battre_klass_inv": 658,
+   "samre_klass_inv": 463,
    "ny_tackning_inv": 0,
-   "forlorad_tackning_inv": 0,
-   "fler_avg_inv": 1048,
+   "forlorad_tackning_inv": 23,
+   "fler_avg_inv": 814,
    "farre_avg_inv": 1110
   },
   "centrum_jomala_kyrka_min": 9.9,
@@ -167,7 +167,7 @@
   "tider_justerade": {
    "fordon": 5,
    "fler_fordon": 0,
-   "fordonskm_vardag": 134.7,
+   "fordonskm_vardag": 124.4,
    "kedjade_vo": false,
    "omloppstid_h": 61.67,
    "min_vandtid": 1.0,
@@ -212,16 +212,16 @@
    },
    "Ö skola": {
     "tillagg_min": 3.0,
-    "tillagg_km": 2.98,
+    "tillagg_km": 2.22,
     "tidtabell_min": 31.0,
-    "km": 17.3,
+    "km": 16.6,
     "turer_andrade": 20
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_km": 3.25,
+    "tillagg_km": 2.79,
     "tidtabell_min": 28.0,
-    "km": 17.5,
+    "km": 17.1,
     "turer_andrade": 20
    },
    "V": {
@@ -262,20 +262,20 @@
   ],
   "fordon": 6,
   "fler_fordon": 1,
-  "fordonskm_vardag": 138.5,
-  "fordonskm_ar": 36400,
+  "fordonskm_vardag": 128.2,
+  "fordonskm_ar": 33700,
   "omloppstid_h": 68.5,
   "vandningar_under_rek": 2,
   "min_vandtid": 1.0,
-  "resenarsminuter_vardag": 335.0,
-  "resor_kortare_vardag": 27.0,
-  "resor_langre_vardag": 96.0,
+  "resenarsminuter_vardag": 436.0,
+  "resor_kortare_vardag": 26.0,
+  "resor_langre_vardag": 97.0,
   "tackning": {
-   "battre_klass_inv": 1065,
-   "samre_klass_inv": 451,
+   "battre_klass_inv": 839,
+   "samre_klass_inv": 477,
    "ny_tackning_inv": 0,
-   "forlorad_tackning_inv": 0,
-   "fler_avg_inv": 1391,
+   "forlorad_tackning_inv": 23,
+   "fler_avg_inv": 1158,
    "farre_avg_inv": 1419
   },
   "vastra": [
@@ -323,7 +323,7 @@
   "tider_justerade": {
    "fordon": 5,
    "fler_fordon": 0,
-   "fordonskm_vardag": 138.5,
+   "fordonskm_vardag": 128.2,
    "kedjade_vo": false,
    "omloppstid_h": 61.62,
    "min_vandtid": 1.0,
@@ -368,9 +368,9 @@
    },
    "Ö": {
     "tillagg_min": 5.0,
-    "tillagg_km": 3.25,
+    "tillagg_km": 2.79,
     "tidtabell_min": 28.0,
-    "km": 17.5,
+    "km": 17.1,
     "turer_andrade": 15
    },
    "V": {
@@ -411,20 +411,20 @@
   ],
   "fordon": 5,
   "fler_fordon": 0,
-  "fordonskm_vardag": 123.4,
-  "fordonskm_ar": 32600,
+  "fordonskm_vardag": 116.5,
+  "fordonskm_ar": 30700,
   "omloppstid_h": 61.57,
   "vandningar_under_rek": 3,
   "min_vandtid": 1.0,
-  "resenarsminuter_vardag": 288.0,
+  "resenarsminuter_vardag": 379.0,
   "resor_kortare_vardag": 26.0,
   "resor_langre_vardag": 89.0,
   "tackning": {
-   "battre_klass_inv": 1021,
-   "samre_klass_inv": 451,
+   "battre_klass_inv": 839,
+   "samre_klass_inv": 475,
    "ny_tackning_inv": 0,
-   "forlorad_tackning_inv": 0,
-   "fler_avg_inv": 1391,
+   "forlorad_tackning_inv": 23,
+   "fler_avg_inv": 1158,
    "farre_avg_inv": 1417
   },
   "vastra": [
@@ -472,7 +472,7 @@
   "tider_justerade": {
    "fordon": 5,
    "fler_fordon": 0,
-   "fordonskm_vardag": 123.4,
+   "fordonskm_vardag": 116.5,
    "kedjade_vo": true,
    "omloppstid_h": 61.67,
    "min_vandtid": 1.0,
