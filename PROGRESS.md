@@ -405,3 +405,4 @@ utan fler bussar) och lägg till i todo. Visualisera omloppen före och efter.
   tabell 4.2/4.5 och kanslighet_ua4 borttagna ur rapporterna; b4_sammanslagning ur kor_alla och GIS. B4 4.2, 4.5
   (kort notis), 4.6, 4.7, 4.12–4.14, PM, B5, skisser UA 1/4, kartor, GIS och presentationen (bild 10, 13, 14)
   uppdaterade.
+- 2026-12-14: Täckningsgrad per ålder och kön (hela utredningsområdet, stadstrafik inom 400 m) för UA Kjell 1–3 (ua_kjell.tackning_grupper): i dag 62,1/69,0/75,3/68,1/70,6/68,5 % (stämmer med beställarens tabell 62/69/75/68/70/68 inom avrundning), Kjell 64,0/70,7/77,2/69,9/72,4/70,3 %, netto +316 invånare. B4 4.11 och PM 3.10.

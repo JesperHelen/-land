@@ -764,6 +764,9 @@ centrum. Förslaget byggs upp i tre åtgärder, där varje åtgärd läggs till 
 - **Restid:** +411, +355 respektive +379 resenärsminuter per vardag för dagens resenärer. Centrum – Maxinge tar 13–15
   i stället för 8 minuter. Centrum – Jomala kyrka tar 8–10 minuter.
 - **Vikingagränd:** 23 invånare förlorar hållplatsen inom 400 m (närmast blir Maxinge och Bo-Bil).
+- **Täckningsgrad (hela utredningsområdet, stadstrafik inom 400 m):** totalt 68,5 → 70,3 %, barn 0–14 år
+  62,1 → 64,0 %, 15–64 år 69,0 → 70,7 %, 65 år och äldre 75,3 → 77,2 %, män 68,1 → 69,9 % och kvinnor
+  70,6 → 72,4 %. Netto +316 invånare (340 längs Godbyvägen och i kyrkbyn, 24 färre vid Vikingagränd).
 
 **Bedömning.** Alla tre stegen ger kyrkbyn linje Norra varje halvtimme utan fler bussar. Åtgärd 2 tar bort de för
 långa skolturerna, och åtgärd 3 kortar Norra så att dagens avgångstider kan behållas. Kjell 3 är därför bäst.

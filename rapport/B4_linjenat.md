@@ -943,6 +943,25 @@ räknad längs gatunätet (OSRM).
   - Sämre får bland andra boende vid Hindersböle, som får Östra i stället för både Norra och Östra (i Kjell 2 och 3
     bara 15 turer). I Kjell 3 gäller det också boende längs Västra utfarten, som bara får södergående stadstrafik.
 
+**Täckningsgrad per befolkningsgrupp.** Andelen av befolkningen i hela utredningsområdet (17 697 invånare i
+befolkningsrutorna) som har en hållplats för stadstrafiken inom 400 m. Ålder och kön är fördelade jämnt inom varje
+1 km-ruta. Kjell 1, 2 och 3 trafikerar samma hållplatser och ger därför samma täckning.
+
+*Tabell. Andel av befolkningen nära stadstrafiken (hållplats inom 400 m), i dag och med UA Kjell 1–3.*
+
+| | 0–14 år | 15–64 år | 65 år och äldre | Män | Kvinnor | Totalt |
+|---|---|---|---|---|---|---|
+| I dag | 62,1 % | 69,0 % | 75,3 % | 68,1 % | 70,6 % | 68,5 % |
+| UA Kjell 1–3 | 64,0 % | 70,7 % | 77,2 % | 69,9 % | 72,4 % | 70,3 % |
+| Förändring | +1,9 | +1,7 | +1,9 | +1,8 | +1,8 | +1,8 procentenheter |
+
+- **Netto +316 invånare** får stadstrafik inom 400 m (12 123 → 12 439). 340 tillkommer längs Godbyvägen och i Jomala
+  kyrkby (Strandnäs hotell, Bo-Bil, Dalkarbyvägen, Vikingahallen, Jomala församlingshem och Jomala kyrka), varav cirka
+  56 barn 0–14 år. 24 invånare vid Vikingagränd förlorar stadstrafiken.
+- **Barn 0–14 år** har lägst täckning både i dag och efter, men ökar lika mycket som övriga grupper.
+- Hållplatserna längs Godbyvägen trafikeras redan i dag av landsbygdslinjerna 1–4. Räknas all busstrafik är
+  vinsten därför mindre; ökningen gäller stadstrafiken med halvtimmestrafik.
+
 *Tabell. UA Kjell 1, 2 och 3 (typvardag).*
 
 | | UA Kjell 1 – Östra tar Hindersböleslingan | UA Kjell 2 – Skolturerna separata | UA Kjell 3 – Västra ut via Strandgatan |

@@ -311,8 +311,40 @@ def berakna():
                                 'vandningar_under_rek': no['vandningar_under_rek'], 'forskjutning': st}
         res[k] = r; planer[k] = po; turer_[k] = u
     res['norra_centrum_maxinge_idag_min'] = round(sum(nat.akt[p] for p in zip(n0[:n0.index(MX)], n0[1:n0.index(MX) + 1])), 1)
+    res['tackning_grupper'] = tackning_grupper(t, sc, H)
     json.dump(res, open(P / 'ua_kjell.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=float)
     return res, pl0, planer, turer_
+
+
+GRUPPER = {'Ald_0_14': '0–14 år', 'Ald_15_64': '15–64 år', 'Ald_65_x': '65 år och äldre', 'Man': 'Män',
+           'Kvinnor': 'Kvinnor', 'Tot_bef': 'Totalt'}
+
+
+def tackning_grupper(t, sc, H):
+    """Andel av befolkningen i hela utredningsområdet (befolkningsrutorna) med stadstrafikens hållplats inom 400 m,
+    per ålder och kön – i dag och per scenario. Ålder och kön fördelas jämnt inom varje 1 km-ruta (som befolkningen)."""
+    import data_las as D
+    from scipy.spatial import cKDTree
+    b = D.befolkning().drop(columns='geometry').set_index('ruta_id')
+    p = pd.read_csv(P / 'a2_delpunkter.csv.gz')
+    andel = b[list(GRUPPER)].div(b.Tot_bef.replace(0, np.nan), axis=0).fillna(0)
+    for g in GRUPPER:
+        p[g] = p.bef * p.ruta_id.map(andel[g])
+    xy = np.column_stack([p.x, p.y])
+
+    def tackt(stopp):
+        s_ = [x for x in stopp if x in H.index]
+        d, _ = cKDTree(H.loc[s_, ['x', 'y']].to_numpy(float)).query(xy)
+        return d <= C.TACKNING_M
+    stopp0 = set().union(*[set(m) for m in t.monster])
+    ut = {}
+    for k, st in [('idag', stopp0)] + [(k, set().union(*[set(sc[k].get(l, {}).get(m, list(m)))
+                                                          for m, l in zip(t.monster, t.linje)])) for k in sc]:
+        m = tackt(st)
+        ut[k] = {GRUPPER[g]: round(float(100 * p.loc[m, g].sum() / p[g].sum()), 1) for g in GRUPPER}
+        ut[k]['invanare'] = int(round(p.loc[m, 'Tot_bef'].sum()))
+    ut['befolkning'] = {GRUPPER[g]: int(round(p[g].sum())) for g in GRUPPER}
+    return ut
 
 
 def kedjeplan(ut):
