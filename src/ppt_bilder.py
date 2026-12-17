@@ -28,7 +28,7 @@ def _spara_ppt(behall=(), loc='lower right'):
             h, l = lg.legend_handles, [t.get_text() for t in lg.get_texts()]
             par = [(a, b) for a, b in zip(h, l) if b not in LINJER or b in behall]
             lg.remove()
-            K.teckenforklaring(ax, [a for a, _ in par], loc=loc, fontsize=7.4)
+            K.teckenforklaring(ax, [a for a, _ in par], loc=loc, fontsize=9)
             leg = ax.get_legend()
             for t, (_, b) in zip(leg.get_texts(), par):
                 t.set_text(b)

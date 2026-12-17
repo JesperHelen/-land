@@ -72,12 +72,31 @@ def infobox(ax, rader, loc=(0.025, 0.975)):
             bbox=dict(boxstyle='round,pad=0.55', facecolor='white', edgecolor='#d6d5d0', lw=0.6, alpha=0.95))
 
 
-def forklaring_tackning(extra=()):
-    h = [Patch(facecolor=BATTRE, alpha=0.85, label='Bättre tillgänglighet'),
-         Patch(facecolor=SAMRE, alpha=0.85, label='Sämre tillgänglighet'),
-         Patch(facecolor=OTACKT, alpha=0.7, label='Ingen hållplats inom 400 m')]
+def forklaring_tackning(extra=(), uts=None, sid=None):
+    """Teckenförklaring för täckningskartorna – bara det som syns i kartutsnittet uts (x0, x1, y0, y1): sämre
+    tillgänglighet bara om den finns i scenariot sid, och bara de linjer som passerar utsnittet."""
+    import s01_vagdragning as V
+    inom = lambda xy: uts is None or bool(((xy[:, 0] >= uts[0]) & (xy[:, 0] <= uts[1]) &
+                                           (xy[:, 1] >= uts[2]) & (xy[:, 1] <= uts[3])).any())
+    samre = True
+    if sid is not None:
+        import tackningsytor as T
+        import geopandas as gpd
+        f = T.forandring(gpd.read_file(P / 'b4_systemeffekter_ytor.gpkg', layer='ytor'), sid)
+        f = f[f.forandring == 'Sämre']
+        if uts is not None and len(f):
+            f = f.cx[uts[0]:uts[1], uts[2]:uts[3]]
+        samre = len(f) > 0
+    h = [Patch(facecolor=BATTRE, alpha=0.85, label='Bättre tillgänglighet')]
+    if samre:
+        h.append(Patch(facecolor=SAMRE, alpha=0.85, label='Sämre tillgänglighet'))
+    h.append(Patch(facecolor=OTACKT, alpha=0.7, label='Ingen hållplats inom 400 m'))
     h += list(extra)
-    h += [Line2D([], [], color=C.FARG_LINJE[l], lw=2, label=C.NAMN_LINJE[l]) for l in C.STADSLINJER]
+    sg = V.segmentgeometri(); kl = V.linjekedjor()
+    for l in C.STADSLINJER:
+        syns = any(inom(np.asarray(sg[s_])) for k in kl.get(l, []) for s_ in k)
+        if syns and C.NAMN_LINJE[l] not in {x.get_label() for x in h}:
+            h.append(Line2D([], [], color=C.FARG_LINJE[l], lw=2.5, label=C.NAMN_LINJE[l]))
     h += [Line2D([], [], marker='o', ls='', markerfacecolor='white', markeredgecolor='#1f1f1e', label='Hållplats')]
     return h
 
@@ -122,21 +141,21 @@ def fig_mockelo():
     ax.add_patch(plt.Circle((nx, ny_), C.TACKNING_M, facecolor='none', edgecolor=BLA, lw=1.0, ls='--', zorder=5))
     ax.scatter([nx], [ny_], s=220, marker='*', color=BLA, edgecolor='white', lw=0.8, zorder=8)
     ax.annotate(f"Förlängd Norrgårdsvägen\n(planerad, {sv(m['restid_forlangning_min'], 0)} min) – UA 1b",
-                xy=tuple(pl.mean(axis=0)), xytext=(-10, 0), textcoords='offset points', fontsize=6.8,
+                xy=tuple(pl.mean(axis=0)), xytext=(-10, 0), textcoords='offset points', fontsize=8.6,
                 color=K.TEXT, ha='right', va='center', zorder=9, path_effects=K.HALO)
     kb = bef[int(len(bef) * 0.55)]
     ax.annotate(f"Befintlig väg, bl.a. Möckelövägen ({sv(m['restid_befintlig_vag_min'], 0)} min):\nUA 1a fram och tillbaka,\nUA 1b tillbaka (slinga)",
-                xy=tuple(kb), xytext=(10, 0), textcoords='offset points', fontsize=6.8,
+                xy=tuple(kb), xytext=(10, 0), textcoords='offset points', fontsize=8.6,
                 color=K.TEXT, ha='left', va='center', zorder=9, path_effects=K.HALO)
     hinder = K.punkt_hinder(ax, [nx], [ny_], px=12)
-    K.placera_etiketter(ax, etik + [('Möckelö Strand ny', (nx, ny_), 70)], fontsize=6.8, undvik=hinder)
+    K.placera_etiketter(ax, etik + [('Möckelö Strand ny', (nx, ny_), 70)], fontsize=8.6, undvik=hinder)
     kalla = {'osrm': 'OSRM', 'skiss': 'beställarens skiss'}.get(m['kalla_befintlig_vag'], 'schematisk')
     extra = [Line2D([], [], marker='*', ls='', color=BLA, markersize=12, label='Ny hållplats'),
              Line2D([], [], color=fv, lw=2.4, label='Väg till ny hållplats'),
              Line2D([], [], color=fv, lw=2.4, ls=(0, (3, 2)), label='Förlängd Norrgårdsvägen (UA 1b)'),
              Line2D([], [], color=FARG_VO, lw=3, label='Västra'),
              Patch(facecolor='none', edgecolor=BLA, ls='--', label='400 m runt ny hållplats')]
-    lg = K.teckenforklaring(ax, forklaring_tackning(extra), loc='lower left', fontsize=6.8)
+    lg = K.teckenforklaring(ax, forklaring_tackning(extra, uts, '1b'), loc='lower left', fontsize=9)
     lg.set_bbox_to_anchor((1.02, 0.0), transform=ax.transAxes)
     K.ram(ax)
     return K.spara(fig, 'b4_2_mockelo_karta.png')
@@ -166,7 +185,7 @@ def fig_n2():
         f"Ombordvarande: +{sv(f['resenarer']['vardag']['resenarsminuter'], 0)} resenärsminut per vardag"], loc=(0.03, 0.975))
     extra = [Line2D([], [], marker='*', ls='', color=BLA, markersize=12, label='Ny hållplats N2'),
              Patch(facecolor='none', edgecolor=BLA, ls='--', label='400 m runt N2')]
-    lg = K.teckenforklaring(ax, forklaring_tackning(extra), loc='lower left', fontsize=6.8)
+    lg = K.teckenforklaring(ax, forklaring_tackning(extra, uts, '2'), loc='lower left', fontsize=9)
     lg.set_bbox_to_anchor((1.02, 0.0), transform=ax.transAxes)
     K.ram(ax)
     return K.spara(fig, 'b4_4_n2_karta.png')
