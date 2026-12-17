@@ -140,6 +140,9 @@ def skolresor():
 
 
 # ---------------------------------------------------------------- kartor (två paneler, FM och EM)
+FS_ETIKETT, FS_FORKLARING, FS_TITEL = 10.0, 10.5, 13.0     # större text så att kartorna går att läsa i rapport och bild
+
+
 def _cirklar(ax, v, vmax, rmax, farg, kant, n_etik=8):
     for z in v.sort_values(ascending=False).index:
         if v[z] <= 0 or z not in POS:
@@ -148,18 +151,22 @@ def _cirklar(ax, v, vmax, rmax, farg, kant, n_etik=8):
         ax.add_patch(plt.Circle(POS[z], max(r, 22), facecolor=farg, edgecolor=kant, lw=0.6, alpha=0.78, zorder=8))
     st = [z for z in v.sort_values(ascending=False).index if z in POS and v[z] > 0][:n_etik]
     K.placera_etiketter(ax, [(z.replace('Centrum, Nygatan', 'Centrum'), POS[z], rmax * math.sqrt(v[z] / vmax))
-                             for z in st], fontsize=6.4, undvik=[K.ruta_axes(ax, 0.0, 0.0, 0.4, 0.2)])
+                             for z in st], fontsize=FS_ETIKETT, undvik=[K.ruta_axes(ax, 0.0, 0.0, 0.45, 0.22)])
 
 
 def _forklaring(ax, vmax, rmax, varden, titel, kant):
+    """Storlekscirklar bredvid varandra (störst till vänster) med värdet under varje cirkel."""
     x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
-    bx = x0 + 0.06 * (x1 - x0); by = y0 + 0.05 * (y1 - y0)
-    ax.text(bx, by + 2.5 * rmax, titel, fontsize=7.0, color=K.TEXT, zorder=21, path_effects=K.HALO)
-    for v in varden:
+    bx = x0 + 0.06 * (x1 - x0); by = y0 + 0.07 * (y1 - y0)
+    ax.text(bx, by + 2 * rmax + 0.025 * (y1 - y0), titel, fontsize=FS_FORKLARING, color=K.TEXT, zorder=21,
+            path_effects=K.HALO)
+    x = bx
+    for v in sorted(varden, reverse=True):
         r = rmax * math.sqrt(v / vmax)
-        ax.add_patch(plt.Circle((bx + rmax, by + r), r, facecolor='none', edgecolor=kant, lw=0.7, zorder=21))
-        ax.text(bx + 2 * rmax + 60, by + 2 * r, f'{v:g}'.replace('.', ','), fontsize=6.6, va='center', color=K.TEXT,
-                zorder=21, path_effects=K.HALO)
+        ax.add_patch(plt.Circle((x + r, by + r), r, facecolor='none', edgecolor=kant, lw=0.8, zorder=21))
+        ax.text(x + r, by - 0.012 * (y1 - y0), f'{v:g}'.replace('.', ','), fontsize=FS_FORKLARING, ha='center',
+                va='top', color=K.TEXT, zorder=21, path_effects=K.HALO)
+        x += 2 * r + max(0.035 * (x1 - x0), 2 * rmax * 0.25)
 
 
 def karta(fm, em, titlar, enhet, namn, farg='#495057', kant='#212529', uts='tatort', varden=None, rmax=360):
@@ -170,6 +177,7 @@ def karta(fm, em, titlar, enhet, namn, farg='#495057', kant='#212529', uts='tato
     fig, axs = plt.subplots(1, 2, figsize=(10.4, 10.2))
     for ax, v, t in zip(axs, (fm, em), titlar):
         K.ny_karta(uts, ax=ax, titel=t)
+        ax.title.set_fontsize(FS_TITEL)
         K.rita_linjer(ax, alpha=0.45, lw=1.2, zorder=3)
         _cirklar(ax, v, vmax, rmax, farg, kant)
     _forklaring(axs[0], vmax, rmax, varden, enhet, kant)
